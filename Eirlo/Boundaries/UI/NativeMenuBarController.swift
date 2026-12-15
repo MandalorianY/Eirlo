@@ -30,7 +30,7 @@ final class NativeMenuBarController: NSObject, NSMenuDelegate {
         configureStatusItem()
 
         let startingMenu = NSMenu()
-        startingMenu.addItem(withTitle: "Starting Eirlo…", action: nil, keyEquivalent: "")
+        startingMenu.addItem(withTitle: String(localized: "Starting Eirlo…"), action: nil, keyEquivalent: "")
         startingMenu.addItem(.separator())
         startingMenu.addItem(makeQuitItem())
         statusItem.menu = startingMenu
@@ -186,6 +186,8 @@ final class NativeMenuBarController: NSObject, NSMenuDelegate {
 
     private func configureMenu() {
         menu.delegate = self
+        // AppKit would otherwise re-enable the updater just because it has a target.
+        menu.autoenablesItems = false
         menu.minimumWidth = MenuBarView.width
 
         menu.addItem(contentItem)
@@ -213,7 +215,7 @@ final class NativeMenuBarController: NSObject, NSMenuDelegate {
 
     private func makeDashboardItem() -> NSMenuItem {
         let item = NSMenuItem(
-            title: "Open Dashboard",
+            title: String(localized: "Open Dashboard"),
             action: #selector(openDashboard(_:)),
             keyEquivalent: "d"
         )
@@ -226,7 +228,7 @@ final class NativeMenuBarController: NSObject, NSMenuDelegate {
 
     private func makeCheckForUpdatesItem() -> NSMenuItem {
         let item = NSMenuItem(
-            title: "Check for Updates…",
+            title: String(localized: "Check for Updates…"),
             action: #selector(checkForUpdates(_:)),
             keyEquivalent: ""
         )
@@ -245,7 +247,7 @@ final class NativeMenuBarController: NSObject, NSMenuDelegate {
 
     private func makeQuitItem() -> NSMenuItem {
         let item = NSMenuItem(
-            title: "Quit Eirlo",
+            title: String(localized: "Quit Eirlo"),
             action: #selector(quit(_:)),
             keyEquivalent: "q"
         )
@@ -288,7 +290,7 @@ struct MenuBarTemperaturePresentation: Equatable {
 
     static func visible(temperature: Double?, unit: TemperatureUnit) -> Self {
         guard let temperature else {
-            return Self(title: "—", color: .secondaryLabelColor, accessibilityValue: "Temperature unavailable")
+            return Self(title: "—", color: .secondaryLabelColor, accessibilityValue: String(localized: "Temperature unavailable"))
         }
         return Self(
             title: unit.formatted(temperature),

@@ -77,13 +77,13 @@ extension DashboardController {
         let descriptions = fans.compactMap { fan -> String? in
             guard let profile = profiles.first(where: { $0.fanID == fan.id }) else { return nil }
             let setting = switch profile.mode {
-            case .automatic: "System"
-            case .fixed: "\(min(max(profile.fixedRPM, fan.minimumRPM), fan.maximumRPM).formatted()) RPM"
-            case .curve: "Curve"
+            case .automatic: String(localized: "System")
+            case .fixed: String(localized: "\(min(max(profile.fixedRPM, fan.minimumRPM), fan.maximumRPM).formatted()) RPM")
+            case .curve: String(localized: "Curve")
             }
-            return fans.count == 1 ? setting : "\(fan.name) · \(setting)"
+            return fans.count == 1 ? setting : String(localized: "\(fan.displayName) · \(setting)")
         }
-        return descriptions.isEmpty ? "Adjust a fan to start" : descriptions.joined(separator: "\n")
+        return descriptions.isEmpty ? String(localized: "Set a fan speed to get started") : descriptions.joined(separator: "\n")
     }
 
     var primaryDecision: FanControlDecision? {

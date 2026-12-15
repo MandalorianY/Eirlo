@@ -5,6 +5,26 @@ import XCTest
 
 @MainActor
 final class TelemetryPresentationTests: XCTestCase {
+    func testLiveMenuBarHidesStaleReadingUntilFreshDataReturns() {
+        let controller = DashboardController(gateway: TestHardwareGateway(), repository: InMemoryPresetRepository())
+        var snapshot = ThermalSnapshot.fixture
+        let sensor = snapshot.sensors[0]
+        controller.monitorMenuBarTemperature(.sensor(sensor.id))
+        defer { controller.monitorMenuBarTemperature(nil) }
+
+        controller.publishMenuBarTemperature(from: snapshot)
+        XCTAssertEqual(controller.menuBarTemperature, sensor.temperature)
+        snapshot.sensors[0] = Sensor(id: sensor.id, name: sensor.name, category: sensor.category,
+                                     temperature: sensor.temperature, isStale: true)
+        controller.publishMenuBarTemperature(from: snapshot)
+        XCTAssertNil(controller.menuBarTemperature)
+        XCTAssertEqual(MenuBarTemperaturePresentation.visible(temperature: controller.menuBarTemperature, unit: .celsius).title, "—")
+
+        snapshot.sensors[0] = sensor
+        controller.publishMenuBarTemperature(from: snapshot)
+        XCTAssertEqual(controller.menuBarTemperature, sensor.temperature)
+    }
+
     func testMenuBarDeduplicatesThePresentationAndDetectsColorAndUnitChanges() {
         let first = MenuBarTemperaturePresentation.visible(temperature: 63.2, unit: .celsius)
         let second = MenuBarTemperaturePresentation.visible(temperature: 63.4, unit: .celsius)

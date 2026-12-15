@@ -1,8 +1,20 @@
 import Foundation
 
 extension HardwareControlAccess {
+    func permitsPreset(_ kind: PresetKind) -> Bool {
+        kind == .system || isEnabled
+    }
+
+    // Use the same System Settings section name in instructions and in the animated example.
+    static var backgroundActivityTitle: String {
+        if #available(macOS 27, *) {
+            return String(localized: "Background App Activity")
+        }
+        return String(localized: "App Background Activity")
+    }
+
     static var approvalMessage: String {
-        "Approve Eirlo Fan Helper under Login Items in System Settings."
+        String(localized: "In System Settings, go to General → Login Items & Extensions and allow Eirlo under \(HardwareControlAccess.backgroundActivityTitle).")
     }
 
     static var localHelperMessage: String {
@@ -17,9 +29,9 @@ extension HardwareControlAccess {
 extension FanModeKind {
     var displayName: String {
         switch self {
-        case .automatic: "System"
-        case .fixed: "Fixed"
-        case .curve: "Smart"
+        case .automatic: String(localized: "System")
+        case .fixed: String(localized: "Fixed")
+        case .curve: String(localized: "Smart")
         }
     }
 }
@@ -90,38 +102,38 @@ extension Preset {
 extension ThermalSource {
     var title: String {
         switch self {
-        case .smart: "Smart CPU + GPU"
-        case .cpu: "CPU hottest"
-        case .gpu: "GPU hottest"
-        case .hottest: "Hottest sensor"
-        case .sensor: "Specific sensor"
+        case .smart: String(localized: "Smart CPU + GPU")
+        case .cpu: String(localized: "Highest CPU temperature")
+        case .gpu: String(localized: "Highest GPU temperature")
+        case .hottest: String(localized: "Hottest sensor")
+        case .sensor: String(localized: "Specific sensor")
         }
     }
 
     var detail: String {
         switch self {
-        case .smart: "CPU and GPU are evaluated independently; the higher cooling demand wins."
-        case .cpu: "Uses the hottest valid CPU thermal zone."
-        case .gpu: "Uses the hottest valid GPU thermal zone."
-        case .hottest: "Uses the hottest valid sensor in the Mac."
-        case .sensor: "Uses one raw hardware sensor."
+        case .smart: String(localized: "Eirlo checks the CPU and GPU separately and uses whichever needs more cooling.")
+        case .cpu: String(localized: "Uses the hottest valid CPU thermal zone.")
+        case .gpu: String(localized: "Uses the hottest valid GPU thermal zone.")
+        case .hottest: String(localized: "Uses the hottest valid sensor in the Mac.")
+        case .sensor: String(localized: "Uses one raw hardware sensor.")
         }
     }
 }
 
 extension FanControlDecision {
     var title: String {
-        isEmergency ? "Critical heat protection" : "\(controllingSource) is driving cooling"
+        isEmergency ? String(localized: "Critical heat protection") : String(localized: "\(HardwareLabel.sensor(controllingSource)) is driving cooling")
     }
 
     var detail: String {
-        "\(Int(temperature.rounded()))° · target \(targetRPM.formatted()) RPM"
+        String(localized: "\(Int(temperature.rounded()))° · target \(targetRPM.formatted()) RPM")
     }
 }
 
 extension DashboardController {
     var selectedPresetName: String {
-        selectedPreset?.name ?? "Personalised"
+        selectedPreset?.displayName ?? String(localized: "Personalised")
     }
 
     var fanControlProgressTitle: String? {
@@ -132,16 +144,16 @@ extension DashboardController {
     var criticalWarningMessage: String? {
         switch issue {
         case .systemThermalProtectionRestoredSystem:
-            "macOS is controlling the fans while the Mac cools down. Eirlo will resume your fan settings when thermal conditions improve."
+            String(localized: "macOS is controlling the fans while the Mac cools down. Eirlo will resume your fan settings when thermal conditions improve.")
         case .systemControlUnconfirmed:
-            "Eirlo is still trying to return fan control to macOS."
+            String(localized: "Eirlo is still trying to return fan control to macOS.")
         default: nil
         }
     }
 
     func title(for source: ThermalSource) -> String {
         guard case .sensor(let sensorID) = source else { return source.title }
-        return telemetry.sensorInventory.first(where: { $0.id == sensorID })?.name ?? "Unavailable sensor"
+        return telemetry.sensorInventory.first(where: { $0.id == sensorID })?.displayName ?? String(localized: "Unavailable sensor")
     }
 
     func menuTemperatureTitle(for source: ThermalSource) -> String {
@@ -154,6 +166,6 @@ extension DashboardController {
 
     func detail(for source: ThermalSource) -> String {
         guard case .sensor = source else { return source.detail }
-        return "Advanced: control this fan from one raw sensor only."
+        return String(localized: "Advanced: control this fan from one raw sensor only.")
     }
 }

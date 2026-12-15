@@ -26,14 +26,20 @@ struct OverviewScreen: View {
 }
 
 private struct OverviewContentPane: View {
+    @Environment(DashboardController.self) private var controller
+    @State private var showsGuide = false
+
     var body: some View {
         DashboardPage {
             OverviewHeader()
-            OverviewControlAccess()
+            OverviewControlAccess(showsGuide: $showsGuide)
             OverviewIssueSection()
             OverviewCoolingSection()
-            OverviewPresetSection()
+            if controller.telemetry.hasFans {
+                OverviewPresetSection()
+            }
         }
+        .sheet(isPresented: $showsGuide) { QuickStartGuide(startAtSetup: true) }
     }
 }
 
@@ -48,6 +54,7 @@ private struct OverviewHeader: View {
 }
 
 private struct OverviewControlAccess: View {
+    @Binding var showsGuide: Bool
     @Environment(DashboardController.self) private var controller
 
     var body: some View {
@@ -62,15 +69,19 @@ private struct OverviewControlAccess: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(requiresApproval
                      ? HardwareControlAccess.approvalMessage
-                     : "Enable fan control to use cooling presets, fixed speeds, and custom curves.")
+                     : String(localized: "Enable fan control to use cooling presets, fixed speeds, and custom curves."))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(controller.controlAccess.setupActionTitle) {
-                    Task { await controller.requestControlAccess() }
+                HStack {
+                    Button(controller.controlAccess.setupActionTitle) {
+                        Task { await controller.requestControlAccess() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("overview.enableControl")
+                    Button("Show me how") { showsGuide = true }
+                        .accessibilityIdentifier("overview.setupGuide")
                 }
-                .buttonStyle(.borderedProminent)
-                .accessibilityIdentifier("overview.enableControl")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .cardSurface()
@@ -102,8 +113,9 @@ private struct OverviewPresetSection: View {
         let fan = selectedFan
         VStack(alignment: .leading, spacing: 12) {
             OverviewSectionHeading(
-                title: "Quick cooling",
-                subtitle: fan.map { "Apply a preset to \($0.name)" } ?? "Apply a preset to all fans"
+                title: String(localized: "Quick cooling"),
+                subtitle: fan.map { String(localized: "Apply a preset to \($0.displayName)") }
+                    ?? (fans.count == 1 ? String(localized: "Apply a preset to this fan") : String(localized: "Apply a preset to all fans"))
             )
             if fans.count > 1 {
                 fanScope
@@ -126,7 +138,7 @@ private struct OverviewPresetSection: View {
                             controller.requestPreset(preset.id)
                         }
                     }
-                    .disabled(preset.kind != .system && !controller.controlAccess.isEnabled)
+                    .disabled(!controller.controlAccess.permitsPreset(preset.kind))
                 }
             }
         }
@@ -140,31 +152,36 @@ private struct OverviewPresetSection: View {
     }
 
     private var fanScope: some View {
-        HStack(spacing: 12) {
-            Picker("Cooling scope", selection: $controlsFansSeparately) {
-                Text("All fans").tag(false)
-                Text("Separate fans").tag(true)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { scopePickers }
+            VStack(alignment: .leading, spacing: 8) { scopePickers }
+        }
+    }
+
+    @ViewBuilder private var scopePickers: some View {
+        Picker("Cooling scope", selection: $controlsFansSeparately) {
+            Text("All fans").tag(false)
+            Text("Separate fans").tag(true)
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+        .accessibilityIdentifier("preset.scope")
+
+        if selectedFan != nil {
+            Picker("Fan to adjust", selection: Binding {
+                selectedFan?.id
+            } set: {
+                selectedFanID = $0
+            }) {
+                ForEach(fans) { fan in
+                    Text(fan.displayName).tag(Optional(fan.id))
+                }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
             .fixedSize()
-            .accessibilityIdentifier("preset.scope")
-
-            if selectedFan != nil {
-                Picker("Fan to cool", selection: Binding {
-                    selectedFan?.id
-                } set: {
-                    selectedFanID = $0
-                }) {
-                    ForEach(fans) { fan in
-                        Text(fan.name).tag(Optional(fan.id))
-                    }
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
-                .accessibilityIdentifier("preset.fan")
-            }
+            .accessibilityIdentifier("preset.fan")
         }
     }
 
@@ -304,7 +321,7 @@ private struct OverviewSectionHeading: View {
     }
 }
 
-private struct OverviewBackground: View {
+struct OverviewBackground: View {
     var body: some View {
         LinearGradient(
             colors: [Color(nsColor: .windowBackgroundColor), .cyan.opacity(0.035), .purple.opacity(0.025)],

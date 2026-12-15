@@ -22,7 +22,7 @@ final class ControllerPresentationTests: XCTestCase {
 
         XCTAssertEqual(
             sources.map(\.title),
-            ["Smart CPU + GPU", "CPU hottest", "GPU hottest", "Hottest sensor", "Specific sensor"]
+            ["Smart CPU + GPU", "Highest CPU temperature", "Highest GPU temperature", "Hottest sensor", "Specific sensor"]
         )
         XCTAssertTrue(sources.allSatisfy { !$0.detail.isEmpty })
     }

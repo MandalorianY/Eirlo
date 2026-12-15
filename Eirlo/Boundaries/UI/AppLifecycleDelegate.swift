@@ -43,6 +43,11 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         dashboardProcess = DashboardProcess(controller: controller, settings: applicationSettings)
         let isUITesting = CommandLine.arguments.contains("--uitesting")
         let isMenuBarOnlyUITesting = CommandLine.arguments.contains("--uitesting-menu-bar-only")
+        #if DEBUG
+        if isUITesting && !CommandLine.arguments.contains("--uitesting-quick-start") {
+            AppPreferences.store.set(true, forKey: AppPreferenceKey.hasOpenedDashboard)
+        }
+        #endif
         if isUITesting {
             NSApplication.shared.setActivationPolicy(.accessory)
         }
@@ -129,7 +134,11 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
-        controller?.refreshControlAccess()
+        if let windowRemote {
+            windowRemote.send(.refreshControlAccess)
+        } else {
+            controller?.refreshControlAccess()
+        }
     }
 
     #if !EIRLO_DASHBOARD_PROCESS
@@ -139,7 +148,7 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
     }
     #endif
 
-    private func openDashboard(isUserInitiated: Bool = false) {
+    private func openDashboard(isUserInitiated: Bool = false, showQuickStart: Bool = false) {
         guard !isTerminating else { return }
         #if EIRLO_DASHBOARD_PROCESS
         guard let controller, let applicationSettings else { return }
@@ -150,7 +159,7 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         }
 
         AppLog.lifecycle.notice("Opening dashboard window")
-        let content = DashboardView()
+        let content = DashboardView(showQuickStart: showQuickStart)
             .environment(controller)
             .environment(applicationSettings)
             .defaultAppStorage(AppPreferences.store)
@@ -203,7 +212,7 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         .environment(applicationSettings)
         .defaultAppStorage(AppPreferences.store)
         let window = NSWindow(contentViewController: NSHostingController(rootView: content))
-        window.title = "Settings"
+        window.title = String(localized: "Settings")
         window.styleMask = [.titled, .closable, .miniaturizable]
         window.setContentSize(NSSize(width: 700, height: 540))
         window.center()
@@ -240,9 +249,9 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
                 applicationSettings?.receiveWindowState(state)
             case .preferences(let changes):
                 for change in changes { change.apply(to: AppPreferences.store) }
-            case .show(let window, let id):
+            case .show(let window, let id, let showQuickStart):
                 switch window {
-                case .overview: openDashboard(isUserInitiated: true)
+                case .overview: openDashboard(isUserInitiated: true, showQuickStart: showQuickStart)
                 case .settings: openSettings()
                 }
                 windowRemote?.send(.presented(id))
@@ -252,6 +261,10 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         }
         remote.onClose = { [weak self] in
             guard let self, !isTerminating else { return }
+            // A modal guide must not keep the dashboard alive after its owner exits.
+            for window in [dashboardWindowController?.window, settingsWindowController?.window] {
+                if let sheet = window?.attachedSheet { window?.endSheet(sheet) }
+            }
             NSApplication.shared.terminate(nil)
         }
         remote.start()

@@ -14,6 +14,30 @@ struct SettingsScreen: View {
             SettingsHeader()
 
             VStack(spacing: 0) {
+                SettingsRowLabel(
+                    title: "Language",
+                    detail: String(localized: "Quit Eirlo from the menu bar, then reopen it to change languages."),
+                    systemImage: "globe"
+                ) {
+                    SelectionMenu(
+                        title: "Language",
+                        selection: Binding(
+                            get: { applicationSettings.language },
+                            set: { applicationSettings.setLanguage($0) }
+                        ),
+                        selectedTitle: applicationSettings.language.title
+                    ) {
+                        ForEach(AppLanguage.allCases, id: \.self) { language in
+                            Text(language.title).tag(language)
+                        }
+                    }
+                    .frame(width: SettingsLayout.controlWidth)
+                    .accessibilityIdentifier("settings.language")
+                }
+
+                Divider()
+                    .padding(.leading, SettingsLayout.dividerInset)
+
                 TemperatureUnitRow(temperatureUnit: synchronized($temperatureUnit) { .temperatureUnit($0.rawValue) })
 
                 Divider()
@@ -29,7 +53,7 @@ struct SettingsScreen: View {
             .cardSurface(padding: 0)
 
             SettingsSection(
-                title: "Temperatures inside the menu",
+                title: "Temperatures in the menu",
                 systemImage: "square.grid.2x2"
             ) {
                 MenuTemperatureLayoutEditor(configuration: synchronized($menuTemperatureConfiguration) {
@@ -62,7 +86,7 @@ struct SettingsScreen: View {
     private var liveTemperature: Double? {
         guard showsLiveMenuBarTemperature else { return nil }
         let source = ThermalSource(storedID: menuBarTemperatureSourceID) ?? .smart
-        return controller.previewReading(for: source)?.temperature
+        return controller.previewReading(for: source)?.liveTemperature
     }
 
     private var temperatureSources: Set<ThermalSource> {
@@ -103,11 +127,12 @@ private struct LaunchAtLoginRow: View {
 
     var body: some View {
         SettingsRowLabel(
-            title: "Launch at login",
-            detail: errorMessage ?? "Open Eirlo automatically when you sign in to your Mac.",
+            title: "Open at Login",
+            detail: errorMessage ?? String(localized: "Open Eirlo automatically when you sign in to your Mac."),
             systemImage: "macbook.and.iphone"
         ) {
             Toggle("Launch Eirlo at login", isOn: $isEnabled)
+                .toggleStyle(.switch)
                 .labelsHidden()
                 .accessibilityIdentifier("settings.launchAtLogin")
         }
@@ -115,6 +140,7 @@ private struct LaunchAtLoginRow: View {
 }
 
 struct CurrentVersionRow: View {
+    let supportsUpdates: Bool
     let canCheckForUpdates: Bool
     let lastCheckDate: Date?
     let checkForUpdates: () -> Void
@@ -132,18 +158,27 @@ struct CurrentVersionRow: View {
     }
 
     private var lastCheckDescription: String {
-        guard let lastCheckDate else { return "No update check has been completed yet." }
-        return "Last checked \(lastCheckDate.formatted(date: .abbreviated, time: .shortened))."
+        guard supportsUpdates else { return String(localized: "Update checks are disabled in this build.") }
+        guard let lastCheckDate else { return String(localized: "Eirlo hasn’t checked for updates yet.") }
+        return String(localized: "Last checked \(lastCheckDate.formatted(date: .abbreviated, time: .shortened)).")
     }
 }
 
 private struct SettingsHeader: View {
+    @State private var showsGuide = false
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            DashboardPageTitle("Settings")
-            Text("Choose how Eirlo presents live temperature data.")
-                .foregroundStyle(.secondary)
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                DashboardPageTitle("Settings")
+                Text("Choose your language, menu bar readings and startup options.")
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button("Quick start", systemImage: "book") { showsGuide = true }
+                .accessibilityIdentifier("settings.quickStart")
         }
+        .sheet(isPresented: $showsGuide) { QuickStartGuide() }
     }
 }
 
@@ -153,20 +188,20 @@ private struct TemperatureUnitRow: View {
     var body: some View {
         SettingsRowLabel(
             title: "Temperature unit",
-            detail: "Used throughout the dashboard and menu bar.",
+            detail: String(localized: "Applies to the dashboard and menu bar."),
             systemImage: "thermometer.medium"
         ) {
             SelectionMenu(
                 title: "Temperature unit",
                 selection: $temperatureUnit,
-                selectedTitle: "\(temperatureUnit.name) (\(temperatureUnit.symbol))"
+                selectedTitle: temperatureUnit.displayName
             ) {
                 ForEach(TemperatureUnit.allCases) { unit in
-                    Text("\(unit.name) (\(unit.symbol))")
+                    Text(unit.displayName)
                         .tag(unit)
                 }
             }
-            .frame(width: SettingsLayout.controlWidth)
+            .frame(width: SettingsLayout.controlWidth, alignment: .trailing)
             .accessibilityIdentifier("settings.temperatureUnit")
         }
     }
@@ -183,19 +218,11 @@ private struct LiveTemperatureRow: View {
         SettingsRowLabel(
             title: "Temperature beside the menu bar icon",
             detail: isEnabled
-                ? "Showing \(controller.title(for: source)) beside the fan icon."
-                : "Off. The menu bar shows the fan icon only.",
+                ? String(localized: "Showing \(controller.title(for: source)) beside the fan icon.")
+                : String(localized: "Only the fan icon appears in the menu bar."),
             systemImage: "menubar.rectangle"
         ) {
             VStack(alignment: .trailing, spacing: 10) {
-                ThermalSourcePicker(
-                    selection: $source,
-                    recommendedSources: controller.recommendedSources,
-                    sensors: controller.telemetry.sensorInventory
-                )
-                    .frame(width: SettingsLayout.controlWidth)
-                    .accessibilityIdentifier("settings.liveTemperatureSource")
-
                 HStack(spacing: 14) {
                     MenuBarTemperaturePreview(
                         temperature: temperature,
@@ -204,8 +231,18 @@ private struct LiveTemperatureRow: View {
                     )
 
                     Toggle("Show live menu bar temperature", isOn: $isEnabled)
+                        .toggleStyle(.switch)
                         .labelsHidden()
                         .accessibilityIdentifier("settings.liveTemperature")
+                }
+                if isEnabled {
+                    ThermalSourcePicker(
+                        selection: $source,
+                        recommendedSources: controller.recommendedSources,
+                        sensors: controller.telemetry.sensorInventory
+                    )
+                    .frame(width: SettingsLayout.controlWidth, alignment: .trailing)
+                    .accessibilityIdentifier("settings.liveTemperatureSource")
                 }
             }
         }
@@ -248,8 +285,8 @@ private struct MenuBarTemperaturePreview: View {
     }
 
     private var accessibilityValue: String {
-        guard isEnabled else { return "Off" }
-        guard let temperature else { return "Temperature unavailable" }
+        guard isEnabled else { return String(localized: "Off") }
+        guard let temperature else { return String(localized: "Temperature unavailable") }
         return temperatureUnit.accessibilityValue(temperature)
     }
 }

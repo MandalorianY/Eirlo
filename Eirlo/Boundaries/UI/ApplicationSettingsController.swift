@@ -13,6 +13,8 @@ final class ApplicationSettingsController {
     private let windowRemote: DashboardRemote
     private(set) var launchesAtLogin = false
     private(set) var launchAtLoginError: String?
+    private(set) var language = AppLanguage.system
+    private(set) var supportsUpdates = false
     private(set) var canCheckForUpdates = false
     private(set) var lastUpdateCheckDate: Date?
 
@@ -23,11 +25,14 @@ final class ApplicationSettingsController {
     func receiveWindowState(_ state: DashboardSettingsState) {
         if launchesAtLogin != state.launchesAtLogin { launchesAtLogin = state.launchesAtLogin }
         if launchAtLoginError != state.launchAtLoginError { launchAtLoginError = state.launchAtLoginError }
+        if language != state.language { language = state.language }
+        if supportsUpdates != state.supportsUpdates { supportsUpdates = state.supportsUpdates }
         if canCheckForUpdates != state.canCheckForUpdates { canCheckForUpdates = state.canCheckForUpdates }
         if lastUpdateCheckDate != state.lastUpdateCheckDate { lastUpdateCheckDate = state.lastUpdateCheckDate }
     }
 
     func changeWindowPreference(_ change: DashboardPreferenceChange) { windowRemote.send(.preference(change)) }
+    func setLanguage(_ language: AppLanguage) { windowRemote.send(.language(language)) }
     func checkForUpdates() { windowRemote.send(.checkForUpdates) }
     func setLaunchesAtLogin(_ enabled: Bool) { windowRemote.send(.launchAtLogin(enabled)) }
     func refreshLaunchAtLoginStatus() { windowRemote.send(.refreshLogin) }
@@ -47,6 +52,10 @@ final class ApplicationSettingsController {
     private(set) var launchesAtLogin = false
     private(set) var launchAtLoginRequiresApproval = false
     private(set) var launchAtLoginError: String?
+    private(set) var language = AppLanguage.selection(
+        in: AppPreferences.store, domain: AppPreferences.domain
+    )
+    let supportsUpdates = Bundle.main.object(forInfoDictionaryKey: "EirloUpdatesEnabled") as? String == "YES"
     private(set) var canCheckForUpdates: Bool
     private(set) var lastUpdateCheckDate: Date?
 
@@ -62,10 +71,15 @@ final class ApplicationSettingsController {
         )
         self.updaterController = updaterController
         self.loginItemService = loginItemService
-        canCheckForUpdates = !CommandLine.arguments.contains("--uitesting")
+        canCheckForUpdates = supportsUpdates && !CommandLine.arguments.contains("--uitesting")
             && ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil
         lastUpdateCheckDate = updaterController.updater.lastUpdateCheckDate
         refreshLaunchAtLoginStatus()
+    }
+
+    func setLanguage(_ language: AppLanguage) {
+        language.save(in: AppPreferences.store)
+        self.language = language
     }
 
     func checkForUpdates() {
@@ -116,7 +130,7 @@ final class ApplicationSettingsController {
         )
 
         if isEnabled, launchAtLoginRequiresApproval {
-            launchAtLoginError = "Approve Eirlo in System Settings → General → Login Items."
+            launchAtLoginError = String(localized: "Allow Eirlo to open at login in System Settings → General → Login Items & Extensions.")
             SMAppService.openSystemSettingsLoginItems()
         }
     }

@@ -427,7 +427,7 @@ final class ControllerFailureTests: XCTestCase {
         }
         XCTAssertEqual(
             FanControlClientError.requestTimedOut.localizedDescription,
-            "Eirlo's fan-control helper did not respond before the safety deadline."
+            "Eirlo’s fan control helper didn’t respond within the safety time limit."
         )
     }
 

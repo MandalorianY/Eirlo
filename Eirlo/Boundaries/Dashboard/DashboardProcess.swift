@@ -34,6 +34,11 @@ final class DashboardProcess {
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.createsNewApplicationInstance = true
             configuration.arguments = ["--dashboard-endpoint", session.listener.path, String(getpid())]
+            // The dashboard has its own bundle ID; use the menu process's active
+            // language even if a different one is queued for the next launch.
+            if let language = Bundle.main.preferredLocalizations.first {
+                configuration.arguments += ["-AppleLanguages", "(\(language))"]
+            }
             if CommandLine.arguments.contains("--uitesting") {
                 configuration.arguments.append("--uitesting")
             }
@@ -83,7 +88,7 @@ final class DashboardProcess {
         observe(session)
         channel.send(DashboardMessage.preferences(DashboardPreferenceChange.current(in: AppPreferences.store)))
         for (window, id) in session.pendingWindows {
-            channel.send(DashboardMessage.show(window, requestID: id))
+            channel.send(presentation(window, id: id))
         }
     }
 
@@ -99,7 +104,13 @@ final class DashboardProcess {
         if let application = session.application {
             NSApplication.shared.yieldActivation(to: application)
         }
-        session.channel?.send(DashboardMessage.show(window, requestID: id))
+        session.channel?.send(presentation(window, id: id))
+    }
+
+    private func presentation(_ window: DashboardWindow, id: UUID) -> DashboardMessage {
+        // Only the menu bar process owns the first-open flag. Mark it on .presented, not on launch.
+        let firstOpen = window == .overview && !AppPreferences.store.bool(forKey: AppPreferenceKey.hasOpenedDashboard)
+        return .show(window, requestID: id, showQuickStart: firstOpen)
     }
 
     func stop() {
@@ -182,6 +193,8 @@ final class DashboardProcess {
         switch action {
         case .refresh:
             await controller.refresh()
+        case .refreshControlAccess:
+            controller.refreshControlAccess()
         case .enableControl:
             await controller.requestControlAccess()
         case .preset(let id, let fanID):
@@ -208,6 +221,8 @@ final class DashboardProcess {
             }
         case .refreshLogin:
             settings.refreshLaunchAtLoginStatus()
+        case .language(let language):
+            settings.setLanguage(language)
         case .launchAtLogin(let enabled):
             settings.setLaunchesAtLogin(enabled)
         case .checkForUpdates:

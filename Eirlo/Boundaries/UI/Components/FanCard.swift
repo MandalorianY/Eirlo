@@ -12,15 +12,15 @@ struct FanCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text(fan.name)
+                Text(fan.displayName)
                     .font(.headline)
                 Spacer(minLength: 0)
-                Picker("\(fan.name) mode", selection: selection) {
+                Picker("\(fan.displayName) mode", selection: selection) {
                     Text("System").tag(ControlSelection.mode(.automatic))
                     Text("Fixed RPM").tag(ControlSelection.mode(.fixed))
-                    Text("Custom").tag(ControlSelection.mode(.curve))
+                    Text("Custom curve").tag(ControlSelection.mode(.curve))
                     ForEach(availablePresets) { preset in
-                        Text(preset.name).tag(ControlSelection.preset(preset.id))
+                        Text(preset.displayName).tag(ControlSelection.preset(preset.id))
                     }
                 }
                 .pickerStyle(.menu)

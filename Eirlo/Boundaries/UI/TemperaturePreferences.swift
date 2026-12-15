@@ -2,19 +2,19 @@ import Foundation
 
 @MainActor
 enum AppPreferences {
-    static let store: UserDefaults = {
+    static let domain: String = {
         #if DEBUG
         if CommandLine.arguments.contains("--uitesting") {
-            // A separate suite also isolates SwiftUI AppStorage, which can
-            // bypass volatile argument-domain overrides for existing values.
-            return UserDefaults(suiteName: "\(AppLog.subsystem).uitesting.\(UUID())")!
+            return "\(AppLog.subsystem).uitesting.\(UUID())"
         }
         if ProcessInfo.processInfo.environment["EIRLO_USE_SIMULATION"] == "1" {
-            return UserDefaults(suiteName: "\(AppLog.subsystem).simulation")!
+            return "\(AppLog.subsystem).simulation"
         }
         #endif
-        return .standard
+        return AppLog.subsystem
     }()
+
+    static let store: UserDefaults = domain == AppLog.subsystem ? .standard : UserDefaults(suiteName: domain)!
 }
 
 enum AppPreferenceKey {
@@ -140,9 +140,13 @@ enum TemperatureUnit: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .celsius: "Celsius"
-        case .fahrenheit: "Fahrenheit"
+        case .celsius: String(localized: "Celsius")
+        case .fahrenheit: String(localized: "Fahrenheit")
         }
+    }
+
+    var displayName: String {
+        String(localized: "\(name) (\(symbol))")
     }
 
     var symbol: String {
@@ -161,12 +165,17 @@ enum TemperatureUnit: String, CaseIterable, Identifiable {
 
     func formatted(_ celsius: Double, includesUnit: Bool = false) -> String {
         let value = Int(value(fromCelsius: celsius).rounded())
-        return includesUnit ? "\(value)\(symbol)" : "\(value)°"
+        let number = value.formatted(.number.grouping(.never))
+        return includesUnit ? String(localized: "\(number)\(symbol)") : "\(number)°"
     }
 
     func accessibilityValue(_ celsius: Double) -> String {
         let value = Int(value(fromCelsius: celsius).rounded())
-        return "\(value) degrees \(name)"
+        switch value {
+        case 0: return String(localized: "0 degrees \(name)")
+        case -1, 1: return String(localized: "\(value) degree \(name)")
+        default: return String(localized: "\(value) degrees \(name)")
+        }
     }
 
     @MainActor static var saved: Self {

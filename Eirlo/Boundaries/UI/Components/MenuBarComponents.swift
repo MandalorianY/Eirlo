@@ -6,6 +6,7 @@ final class MenuFanRowView: NSStackView {
     private var scope: FanSpeedScope
 
     private let title = NSTextField(labelWithString: "")
+    private let current = NSTextField(labelWithString: "")
     private let gauge = MenuFanGauge()
     private let progress = MenuFanProgressView()
     private let target = NSTextField(labelWithString: "")
@@ -24,12 +25,15 @@ final class MenuFanRowView: NSStackView {
 
         title.font = .systemFont(ofSize: NSFont.systemFontSize, weight: .semibold)
         target.alignment = .right
-        for field in [target, queued, minimum, maximum] {
+        for field in [current, target, queued, minimum, maximum] {
             field.textColor = .secondaryLabelColor
             field.font = .monospacedDigitSystemFont(ofSize: NSFont.smallSystemFontSize, weight: .regular)
         }
 
-        let header = makeMenuStack([gauge, title, NSView(), progress], orientation: .horizontal, spacing: 12)
+        // The title already exposes the speed to VoiceOver.
+        current.setAccessibilityElement(false)
+        let readings = makeMenuStack([title, current], spacing: 3)
+        let header = makeMenuStack([gauge, readings, NSView(), progress], orientation: .horizontal, spacing: 12)
         let caption = NSTextField(labelWithString: String(localized: "Target"))
         caption.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         let readout = makeMenuStack([caption, NSView(), queued, target], orientation: .horizontal, spacing: 6)
@@ -59,6 +63,8 @@ final class MenuFanRowView: NSStackView {
         self.scope = scope
         title.stringValue = scope.title
         title.setAccessibilityValue(scope.currentSpeedLabel)
+        current.stringValue = scope.currentSpeedLabel
+        current.isHidden = progressTitle != nil
         gauge.fraction = scope.speedFraction
         progress.update(title: progressTitle)
         slider.isEnabled = !controller.isPreparingFanControl && controller.controlAccess.isEnabled

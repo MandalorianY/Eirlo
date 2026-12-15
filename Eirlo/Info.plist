@@ -38,6 +38,8 @@
 	<true/>
 	<key>SUVerifyUpdateBeforeExtraction</key>
 	<true/>
+	<key>EirloUpdatesEnabled</key>
+	<string>$(EIRLO_UPDATES_ENABLED)</string>
 	<key>SUFeedURL</key>
 	<string>$(EIRLO_UPDATE_FEED_URL)</string>
 	<key>SUPublicEDKey</key>

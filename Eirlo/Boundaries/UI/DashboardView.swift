@@ -7,6 +7,11 @@ struct DashboardView: View {
     @Environment(DashboardController.self) private var controller
     @State private var selectedSection: DashboardSection = .overview
     @State private var isApplying = false
+    @State private var showsQuickStart: Bool
+
+    init(showQuickStart: Bool = false) {
+        _showsQuickStart = State(initialValue: showQuickStart)
+    }
 
     var body: some View {
         NavigationSplitView {
@@ -43,13 +48,16 @@ struct DashboardView: View {
                         .accessibilityIdentifier("toolbar.refresh")
                     }
                 }
-                ToolbarItem {
-                    CoolingPresetMenu(applyPreset: applyPreset)
-                        .disabled(isApplying || controller.isPreparingFanControl)
+                if controller.telemetry.hasFans {
+                    ToolbarItem {
+                        CoolingPresetMenu(applyPreset: applyPreset)
+                            .disabled(isApplying || controller.isPreparingFanControl)
+                    }
                 }
             }
         }
         .navigationSplitViewStyle(.balanced)
+        .sheet(isPresented: $showsQuickStart) { QuickStartGuide() }
         .frame(minWidth: Self.minimumWidth, minHeight: Self.minimumHeight)
         .monitoringTelemetry(id: "dashboard", demand: selectedSection == .overview ? .full : .none)
     }

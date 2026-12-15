@@ -12,6 +12,9 @@ final class EirloUITests: XCTestCase {
     private func launchApp(opensDashboard: Bool = true, arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        if !arguments.contains("-AppleLanguages") {
+            app.launchArguments += ["-AppleLanguages", "(en)"]
+        }
         app.launchArguments.append(contentsOf: arguments)
         if !opensDashboard {
             app.launchArguments.append("--uitesting-menu-bar-only")
@@ -22,6 +25,63 @@ final class EirloUITests: XCTestCase {
         let dashboard = dashboardApp
         XCTAssertTrue(dashboard.windows["dashboard"].waitForExistence(timeout: 7))
         return dashboard
+    }
+
+    func testFrenchMenuAndDashboardUseTheSameLanguage() {
+        continueAfterFailure = false
+        let app = launchApp(opensDashboard: false, arguments: ["-AppleLanguages", "(fr)"])
+        defer { app.terminate() }
+        let icon = app.menuBars.statusItems["Eirlo"]
+        XCTAssertTrue(icon.waitForExistence(timeout: 5))
+        icon.click()
+        let open = app.menuItems["menubar.openDashboard"]
+        XCTAssertTrue(open.waitForExistence(timeout: 3))
+        XCTAssertEqual(open.title, "Ouvrir le tableau de bord")
+        XCTAssertFalse(app.menuItems["menubar.checkForUpdates"].isEnabled)
+        open.click()
+        let dashboard = dashboardApp
+        XCTAssertTrue(dashboard.staticTexts["Températures et ventilation"].waitForExistence(timeout: 7))
+        XCTAssertTrue(dashboard.staticTexts["Capteurs"].exists)
+        XCTAssertEqual(dashboard.buttons["preset.balanced"].label, "Équilibré")
+        dashboard.staticTexts["sidebar.settings"].click()
+        let language = dashboard.menuButtons["settings.language"]
+        XCTAssertTrue(language.waitForExistence(timeout: 3))
+        XCTAssertTrue(dashboard.staticTexts["Ouvrir avec la session"].exists)
+        let window = dashboard.windows["dashboard"]
+        XCTAssertTrue(window.frame.contains(language.frame))
+        XCTAssertFalse(language.frame.intersects(dashboard.staticTexts["sidebar.settings"].frame))
+        captureScreenshot(window, name: "Settings-French")
+        language.click()
+        language.menuItems["简体中文"].click()
+        let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", "简体中文"), object: language)
+        XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 3), .completed)
+    }
+
+    func testChineseQuickStartAndSettings() {
+        continueAfterFailure = false
+        let app = launchApp(arguments: ["-AppleLanguages", "(zh-Hans)", "--uitesting-quick-start"])
+        defer { app.terminate() }
+        XCTAssertTrue(app.staticTexts["在菜单栏中找到 Eirlo"].waitForExistence(timeout: 5))
+        app.descendants(matching: .any)["guide.skip"].click()
+        XCTAssertTrue(app.staticTexts["温度概览"].waitForExistence(timeout: 3))
+        app.staticTexts["sidebar.settings"].click()
+        XCTAssertTrue(app.staticTexts["语言"].waitForExistence(timeout: 3))
+        app.staticTexts["sidebar.about"].click()
+        XCTAssertTrue(app.staticTexts["此版本已停用更新检查。"].waitForExistence(timeout: 3))
+        app.buttons["about.reviewReport"].click()
+        let copy = app.buttons["about.copyReport"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 3))
+        XCTAssertEqual(copy.label, "拷贝诊断信息")
+        let report = app.descendants(matching: .any).matching(identifier: "about.reportContent").firstMatch
+        XCTAssertTrue(report.waitForExistence(timeout: 3))
+        let content = report.value as? String ?? report.label
+        XCTAssertTrue(content.contains("机型：模拟环境"), content)
+        let cancel = app.buttons["取消"]
+        XCTAssertFalse(copy.frame.intersects(cancel.frame))
+        XCTAssertTrue(app.windows["dashboard"].frame.contains(copy.frame))
+        captureScreenshot(app.windows["dashboard"], name: "Diagnostics-Chinese")
+        cancel.click()
+        XCTAssertTrue(copy.waitForNonExistence(timeout: 3))
     }
 
     func testDashboardWindowOpensAndClosesIndependentlyOfStatusMenu() {
@@ -137,6 +197,92 @@ final class EirloUITests: XCTestCase {
         XCTAssertFalse(app.progressIndicators.firstMatch.exists)
     }
 
+    func testQuickStartSkipsOnceAndReplaysFromSettings() {
+        continueAfterFailure = false
+        let app = launchApp(arguments: ["--uitesting-quick-start", "--uitesting-control-setup"])
+        let skip = app.descendants(matching: .any)["guide.skip"]
+        let next = app.buttons["guide.next"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 4))
+        let temperature = app.descendants(matching: .any)["guide.liveTemperature"]
+        XCTAssertTrue(temperature.exists)
+        temperature.click()
+        captureScreenshot(app, name: "Quick-start-menu")
+        skip.click()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 2))
+        XCTAssertFalse(app.buttons["preset.performance"].isEnabled)
+
+        app.windows["dashboard"].buttons[XCUIIdentifierCloseWindow].click()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+        let menu = XCUIApplication()
+        menu.menuBars.statusItems["Eirlo"].click()
+        menu.menuItems["menubar.openDashboard"].click()
+        XCTAssertTrue(app.buttons["overview.enableControl"].waitForExistence(timeout: 5))
+        XCTAssertFalse(skip.exists)
+        app.staticTexts["sidebar.settings"].click()
+        app.buttons["settings.quickStart"].click()
+        XCTAssertTrue(next.waitForExistence(timeout: 2))
+        XCTAssertEqual((temperature.value as? NSNumber)?.intValue, 1)
+        next.click()
+        XCTAssertTrue(app.buttons["guide.enableControl"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.descendants(matching: .any)["guide.accessStatus"].exists)
+        captureScreenshot(app, name: "Quick-start-approval")
+        XCTAssertEqual(next.label, "Skip setup")
+        next.click()
+
+        let slider = app.sliders["guide.temperature"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 2))
+        let output = app.staticTexts["guide.output"]
+        let initialValue = output.value as? String
+        XCTAssertNotNil(initialValue)
+        slider.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).click()
+        XCTAssertNotEqual(output.value as? String, initialValue)
+        let adjusted = output.value as? String
+        app.typeKey(.leftArrow, modifierFlags: [])
+        XCTAssertNotEqual(output.value as? String, adjusted)
+        let keyboardValue = output.value as? String
+        // The example plot sits between the fan gauge and the slider.
+        app.sheets.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0.57)).click()
+        let chartValue = output.value as? String
+        XCTAssertNotEqual(chartValue, keyboardValue)
+        captureScreenshot(app, name: "Quick-start-curve")
+        app.buttons["guide.back"].click()
+        XCTAssertTrue(app.buttons["guide.enableControl"].waitForExistence(timeout: 2))
+        next.click()
+        XCTAssertTrue(output.waitForExistence(timeout: 2))
+        XCTAssertEqual(output.value as? String, chartValue)
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(slider.waitForNonExistence(timeout: 2))
+        app.staticTexts["sidebar.overview"].click()
+        XCTAssertFalse(app.buttons["preset.performance"].isEnabled)
+    }
+
+    func testQuickStartClosesWhenMenuBarAppQuits() {
+        continueAfterFailure = false
+        let app = launchApp(arguments: ["--uitesting-quick-start"])
+        XCTAssertTrue(app.buttons["guide.skip"].waitForExistence(timeout: 4))
+        XCUIApplication().terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 5))
+    }
+
+    func testSetupGuideReflectsSimulatedApproval() {
+        continueAfterFailure = false
+        let app = launchApp(arguments: ["--uitesting-control-setup"])
+        app.buttons["overview.setupGuide"].click()
+        let enable = app.buttons["guide.enableControl"]
+        XCTAssertTrue(enable.waitForExistence(timeout: 2))
+        enable.click()
+        XCTAssertTrue(app.staticTexts["Fan control is available"].waitForExistence(timeout: 3))
+        XCTAssertFalse(enable.exists)
+        app.buttons["guide.permissionLocation"].click()
+        XCTAssertEqual(app.buttons["guide.permissionLocation"].label, "Show presets")
+        app.buttons["guide.next"].click()
+        XCTAssertTrue(app.sliders["guide.temperature"].waitForExistence(timeout: 2))
+        app.buttons["guide.next"].click()
+        XCTAssertTrue(app.sliders["guide.temperature"].waitForNonExistence(timeout: 2))
+        XCTAssertTrue(app.buttons["preset.performance"].isEnabled)
+        XCTAssertTrue(app.buttons["preset.system"].isSelected)
+    }
+
     func testFanControlSetupKeepsMonitoringAvailable() {
         let app = launchApp(arguments: ["--uitesting-control-setup"])
         let enableControl = app.buttons["overview.enableControl"]
@@ -156,6 +302,34 @@ final class EirloUITests: XCTestCase {
         XCTAssertFalse(enableControl.exists)
     }
 
+    func testCurveSetupUnlocksActionsWithoutDiscardingEdits() {
+        continueAfterFailure = false
+        let app = launchApp(arguments: ["--uitesting-control-setup"])
+        app.staticTexts["Fan curves"].click()
+        let apply = app.buttons["curve.apply"]
+        let save = app.buttons["preset.save"]
+        XCTAssertTrue(apply.waitForExistence(timeout: 3))
+        XCTAssertFalse(apply.isEnabled)
+        XCTAssertFalse(save.isEnabled)
+        let preset = app.menuButtons["curve.preset"]
+        preset.click()
+        XCTAssertTrue(preset.menuItems["System"].isEnabled)
+        XCTAssertFalse(preset.menuItems["Performance"].isEnabled)
+        app.typeKey(.escape, modifierFlags: [])
+
+        app.buttons["curve.addPoint"].click()
+        let count = app.staticTexts["curve.pointCount"]
+        XCTAssertEqual(count.value as? String, "5 of 25 points")
+        app.buttons["curve.setup"].click()
+        app.buttons["guide.enableControl"].click()
+        XCTAssertTrue(app.staticTexts["Fan control is available"].waitForExistence(timeout: 3))
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(apply.wait(for: \.isEnabled, toEqual: true, timeout: 2))
+        XCTAssertTrue(save.isEnabled)
+        XCTAssertEqual(count.value as? String, "5 of 25 points")
+        XCTAssertEqual(preset.value as? String, "System")
+    }
+
     func testLocalFanControlDoesNotOfferInAppSetup() {
         let app = launchApp(arguments: ["--uitesting-local-helper-unavailable"])
         XCTAssertTrue(app.staticTexts["CPU package"].waitForExistence(timeout: 5))
@@ -167,6 +341,11 @@ final class EirloUITests: XCTestCase {
         let menuApp = XCUIApplication()
         menuApp.menuBars.statusItems["Eirlo"].click()
         XCTAssertTrue(menuApp.staticTexts.matching(identifier: unavailable).firstMatch.exists)
+        menuApp.menuItems["menubar.preset"].click()
+        let performance = menuApp.buttons["menubar.preset.option.Performance"]
+        XCTAssertTrue(performance.waitForExistence(timeout: 2))
+        XCTAssertFalse(performance.isEnabled)
+        XCTAssertTrue(menuApp.buttons["menubar.preset.option.System"].isEnabled)
     }
 
     func testCurveResetKeepsTheStartingPreset() {
@@ -195,9 +374,9 @@ final class EirloUITests: XCTestCase {
 
         let source = app.menuButtons["curve.sensorSlot.source.smart"]
         source.click()
-        source.menuItems["CPU hottest"].click()
+        source.menuItems["Highest CPU temperature"].click()
         let cpu = app.menuButtons["curve.sensorSlot.source.cpu"]
-        XCTAssertEqual(cpu.value as? String, "CPU hottest")
+        XCTAssertEqual(cpu.value as? String, "Highest CPU temperature")
         XCTAssertTrue(cpuDot.exists)
         XCTAssertFalse(smartDot.exists)
         XCTAssertFalse(gpuDot.exists)
@@ -215,7 +394,7 @@ final class EirloUITests: XCTestCase {
             predicate: NSPredicate(format: "isEnabled == true"), object: reset
         )
         XCTAssertEqual(XCTWaiter.wait(for: [editorReady], timeout: 3), .completed)
-        XCTAssertEqual(cpu.value as? String, "CPU hottest")
+        XCTAssertEqual(cpu.value as? String, "Highest CPU temperature")
         XCTAssertEqual(reset.label, "Reset to Performance")
         app.buttons["curve.apply"].click()
         XCTAssertEqual(reset.label, "Reset to Performance")
@@ -310,8 +489,8 @@ final class EirloUITests: XCTestCase {
         XCTAssertFalse(pointSensor.exists)
         addSensor.click()
         addSensor.click()
-        XCTAssertEqual(cpu.value as? String, "CPU hottest")
-        XCTAssertEqual(gpu.value as? String, "GPU hottest")
+        XCTAssertEqual(cpu.value as? String, "Highest CPU temperature")
+        XCTAssertEqual(gpu.value as? String, "Highest GPU temperature")
 
         cpuPoint.click()
         XCTAssertEqual(pointCount.value as? String, "5 of 25 points")
@@ -326,16 +505,16 @@ final class EirloUITests: XCTestCase {
         XCTAssertEqual(gpuPoint.value as? String, "Selected")
         XCTAssertTrue(app.staticTexts["curve.liveSensor.source.gpu"].exists)
 
-        XCTAssertEqual(pointSensor.value as? String, "GPU hottest")
+        XCTAssertEqual(pointSensor.value as? String, "Highest GPU temperature")
         pointSensor.click()
-        pointSensor.menuItems["CPU hottest"].click()
-        XCTAssertEqual(pointSensor.value as? String, "CPU hottest")
+        pointSensor.menuItems["Highest CPU temperature"].click()
+        XCTAssertEqual(pointSensor.value as? String, "Highest CPU temperature")
         XCTAssertEqual(cpuPoint.value as? String, "Selected")
         XCTAssertTrue(app.staticTexts["curve.liveSensor.source.gpu"].exists)
         XCTAssertEqual(pointCount.value as? String, "7 of 25 points")
 
         cpu.click()
-        XCTAssertFalse(cpu.menuItems["GPU hottest"].exists)
+        XCTAssertFalse(cpu.menuItems["Highest GPU temperature"].exists)
         cpu.menuItems["Wi-Fi proximity"].click()
         let wifi = app.menuButtons["curve.sensorSlot.source.sensor.airport"]
         let wifiLegend = app.staticTexts["curve.liveSensor.source.sensor.airport"]
@@ -502,6 +681,20 @@ final class EirloUITests: XCTestCase {
         XCTAssertEqual(addPoint.value as? String, "5 points")
     }
 
+    func testLiveTemperatureSourceFollowsSwitch() {
+        continueAfterFailure = false
+        let app = launchApp()
+        app.staticTexts["sidebar.settings"].click()
+        let toggle = app.descendants(matching: .any)["settings.liveTemperature"]
+        let source = app.descendants(matching: .any)["settings.liveTemperatureSource"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 2))
+        XCTAssertFalse(source.exists)
+        toggle.click()
+        XCTAssertTrue(source.waitForExistence(timeout: 2))
+        toggle.click()
+        XCTAssertTrue(source.waitForNonExistence(timeout: 2))
+    }
+
     func testKeyboardNavigationShowsCoreDashboardScreens() {
         continueAfterFailure = false
         let app = launchApp()
@@ -545,7 +738,7 @@ final class EirloUITests: XCTestCase {
         app.typeKey(.downArrow, modifierFlags: [])
         XCTAssertTrue(app.descendants(matching: .any)["screen.about"].waitForExistence(timeout: 2))
         XCTAssertTrue(preset.isEnabled)
-        XCTAssertTrue(app.staticTexts["Quiet, clear thermal control for your Mac."].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Monitor temperatures and adjust your Mac’s fans."].waitForExistence(timeout: 2))
         XCTAssertTrue(app.descendants(matching: .any)["about.version"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["settings.checkForUpdates"].waitForExistence(timeout: 2))
         captureScreenshot(app, name: "UX-keyboard-about")
@@ -558,7 +751,7 @@ final class EirloUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [hittable], timeout: 5), .completed)
     }
 
-    private func captureScreenshot(_ app: XCUIApplication, name: String) {
+    private func captureScreenshot(_ app: XCUIElement, name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways

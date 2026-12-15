@@ -24,30 +24,32 @@ struct CurrentCurveTargetOverlay: View {
             .accessibilityHidden(true)
         }
 
-        ForEach(Array(markers.enumerated()), id: \.element.sensor.id) { index, marker in
-            let overlapCount = markers.prefix(index).count { other in
-                hypot(marker.position.x - other.position.x, marker.position.y - other.position.y) < 10
-            }
-            let diameter = CGFloat(11 + overlapCount * 6)
-            Circle()
-                .fill(overlapCount == 0 ? marker.sensor.color : .clear)
-                .overlay {
-                    Circle().strokeBorder(
-                        overlapCount == 0 ? .white.opacity(0.85) : marker.sensor.color,
-                        lineWidth: overlapCount == 0 ? 1 : 2
-                    )
-                }
-                .frame(width: diameter, height: diameter)
-                .position(marker.position)
-                .accessibilityLabel("\(marker.sensor.name) cooling target")
-                .accessibilityValue(
-                    "\(temperatureUnit.accessibilityValue(marker.temperature)), \(marker.targetRPM.formatted()) RPM"
-                )
-                .accessibilityIdentifier("curve.liveDot.\(marker.sensor.id)")
+        ForEach(markers) { marker in
+            dot(for: marker)
         }
     }
 
-    private struct Marker {
+    private func dot(for marker: Marker) -> some View {
+        let overlapCount = marker.overlapCount
+        let diameter = CGFloat(11 + overlapCount * 6)
+        let border: Color = overlapCount == 0 ? .white.opacity(0.85) : marker.sensor.color
+        return Circle()
+            .fill(overlapCount == 0 ? marker.sensor.color : Color.clear)
+            .overlay {
+                Circle().strokeBorder(border, lineWidth: overlapCount == 0 ? 1 : 2)
+            }
+            .frame(width: diameter, height: diameter)
+            .position(marker.position)
+            .accessibilityLabel("\(marker.sensor.name) cooling target")
+            .accessibilityValue(
+                "\(temperatureUnit.accessibilityValue(marker.temperature)), \(marker.targetRPM.formatted()) RPM"
+            )
+            .accessibilityIdentifier("curve.liveDot.\(marker.id)")
+    }
+
+    private struct Marker: Identifiable {
+        var id: String { sensor.id }
+        let overlapCount: Int
         let sensor: CurveSensorReading
         let position: CGPoint
         let temperature: Double
@@ -60,19 +62,26 @@ struct CurrentCurveTargetOverlay: View {
         let start = min(max(first.temperature, temperatureRange.lowerBound), temperatureRange.upperBound)
         let end = min(max(last.temperature, start), temperatureRange.upperBound)
 
-        return sensors.compactMap { sensor in
-            guard let temperature = sensor.temperature else { return nil }
+        var result: [Marker] = []
+        for sensor in sensors {
+            guard let temperature = sensor.temperature else { continue }
             let plotTemperature = min(max(temperature, start), end)
             let target = controller.evaluator.targetRPM(for: plotTemperature, curve: curve)
             let rpm = min(max(target, rpmRange.lowerBound), rpmRange.upperBound)
-            guard let x = proxy.position(forX: plotTemperature), let y = proxy.position(forY: rpm) else { return nil }
-            return Marker(
+            guard let x = proxy.position(forX: plotTemperature), let y = proxy.position(forY: rpm) else { continue }
+            let position = CGPoint(x: plotFrame.minX + x, y: plotFrame.minY + y)
+            let overlapCount = result.count { other in
+                hypot(position.x - other.position.x, position.y - other.position.y) < 10
+            }
+            result.append(Marker(
+                overlapCount: overlapCount,
                 sensor: sensor,
-                position: CGPoint(x: plotFrame.minX + x, y: plotFrame.minY + y),
+                position: position,
                 temperature: temperature,
                 targetRPM: rpm
-            )
+            ))
         }
+        return result
     }
 }
 
@@ -136,7 +145,7 @@ private struct CurveSensorReading: Identifiable {
             let title = controller.menuTemperatureTitle(for: source)
             return Self(
                 id: source.id,
-                name: usesSourceNames || source == .smart ? title : reading?.name ?? title,
+                name: usesSourceNames || source == .smart ? title : reading.map { HardwareLabel.sensor($0.name) } ?? title,
                 color: colors[source, default: .cyan],
                 temperature: reading?.temperature
             )
