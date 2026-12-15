@@ -1,0 +1,118 @@
+name: Draft release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.created && !github.event.deleted && !github.event.forced)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.tag.outputs.commit }}
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a stable tag on main matching the app version
+        id: tag
+        shell: bash
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            tag=$(python3 Scripts/release_policy.py "$GITHUB_REF_NAME")
+          else
+            tag=$(python3 Scripts/release_policy.py)
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: validate
+    uses: ./.github/workflows/ci.yml
+    with:
+      candidate: ${{ needs.validate.outputs.tag }}
+
+  provenance:
+    needs: build
+    if: github.event_name == 'push' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: assets
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: assets/*
+
+  draft:
+    if: >-
+      !cancelled() && github.event_name == 'push' && needs.validate.result == 'success' &&
+      needs.build.result == 'success' && (github.event.repository.private || needs.provenance.result == 'success')
+    needs: [validate, build, provenance]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # No source checkout or execution of downloaded code in the write-enabled job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: assets
+      - name: Create an unpublished draft with generated notes
+        working-directory: assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VALIDATED_COMMIT: ${{ needs.validate.outputs.commit }}
+        run: |
+          tag=$GITHUB_REF_NAME
+          version=${tag#v}
+          dmg="Eirlo-$version-arm64.dmg"
+          source="Eirlo-$version-source.tar.gz"
+          sbom="Eirlo-$version.cdx.json"
+          files=("$dmg" "$dmg.sha256" "$source" "$source.sha256" "$sbom" "$sbom.sha256")
+          for file in "$dmg" "$source" "$sbom"; do
+            sha256sum "$file" | diff -u "$file.sha256" -
+          done
+          # A tag could have moved while CI was running. Never replace a draft or release.
+          sha=$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$tag" --jq .sha)
+          test "$sha" = "$VALIDATED_COMMIT"
+          existing=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$existing"; then
+            echo "::error::A draft or release already exists for $tag. Review it before retrying."
+            exit 1
+          fi
+          gh release create "$tag" --draft --verify-tag --target "$sha" \
+            --title "Eirlo $version" --generate-notes \
+            --notes "**Not notarized.** This Apple silicon DMG is ad hoc signed, not Developer ID signed. macOS may block it. For local testing only on macOS 26 or later. This build reads real sensors; it includes no privileged installer and has live updates disabled. Do not replace an existing helper-managed installation. Built from $sha." \
+            "${files[@]}"
+          # The published release endpoint cannot read a draft by tag. Use its ID.
+          id=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
+            jq -ser --arg tag "$tag" 'add | map(select(.draft and .tag_name == $tag)) |
+              if length == 1 then .[0].id else error("Missing or duplicate draft") end')
+          manifest=$(gh api "repos/$GH_REPO/releases/$id/assets")
+          test "$(jq length <<< "$manifest")" = "${#files[@]}"
+          for file in "${files[@]}"; do
+            asset=$(jq -er --arg file "$file" '.[] | select(.name == $file and .state == "uploaded") | .id' <<< "$manifest")
+            gh api "repos/$GH_REPO/releases/assets/$asset" -H 'Accept: application/octet-stream' | cmp "$file" -
+          done

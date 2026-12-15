@@ -4,50 +4,219 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  macos:
-    runs-on: macos-26
-    timeout-minutes: 25
+  security:
+    uses: ./.github/workflows/security.yml
+
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - run: ruby Scripts/check-docs.rb
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - run: |
+          test -s _site/index.html
+          test -s _site/compatibility.html
+          cmp docs/appcast.xml _site/appcast.xml
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docs-only: ${{ steps.scope.outputs.docs-only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install workflow and shell linters
+        env:
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 -o actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "$ACTIONLINT_SHA256  actionlint.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf actionlint.tar.gz -C "$RUNNER_TEMP/bin" actionlint
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          if ! command -v zsh || ! command -v shellcheck || ! command -v jq; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends zsh shellcheck jq
+          fi
+      - name: Check workflows, scripts and Swift file sizes
+        run: make lint
+      - name: Identify documentation-only pull requests
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Diff the tested merge commit against its base. Missing history runs the full job.
+          if git diff --quiet --no-renames "$BASE_SHA" HEAD -- . \
+            ':(exclude,top,glob)*.md' ':(exclude,glob)docs/**/*.md' ':(exclude,glob)docs/screenshots/*.png'; then
+            echo 'docs-only=true' >> "$GITHUB_OUTPUT"
+            echo 'Documentation only: macOS tests and preview packaging skipped.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  macos:
+    needs: lint
+    if: needs.lint.outputs.docs-only != 'true'
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      EIRLO_REAL_HARDWARE_TESTS: '0'
+      EIRLO_SPM_DIR: ${{ github.workspace }}/.derived-spm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install verified tools
+        run: bash Scripts/install-ci-tools.sh
+      - name: Swift style and correctness
+        run: swiftlint lint --strict --no-cache --reporter github-actions-logging
+      - name: Report Swift formatting changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --diff-filter=ACMR -z "$BASE_SHA" HEAD -- '*.swift' |
+            xargs -0 xcrun swift-format lint --configuration '{"indentation":{"spaces":4},"lineLength":120,"indentSwitchCaseLabels":true}' -- 2> "$RUNNER_TEMP/style.log"
+          head -50 "$RUNNER_TEMP/style.log"
+      - name: Record build environment
+        id: tools
+        run: |
+          # Use only the hosted image's default stable Xcode.
+          xcode-select -p
+          sw_vers
+          swift --version
+          xcodegen --version
+          xcodebuild -version
+          echo "xcode=$(xcodebuild -version | awk '/Build version/ {print $3}')" >> "$GITHUB_OUTPUT"
       - name: Check project generation
         run: make check-project
-      - name: Check production Swift file sizes
-        run: make check-lines
-      - name: Run unit tests with simulated hardware
-        run: make test-unit
+      - name: Restore locked Swift packages
+        id: spm
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .derived-spm
+          key: spm-${{ runner.os }}-${{ runner.arch }}-${{ steps.tools.outputs.xcode }}-${{ hashFiles('Eirlo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+      - name: Run simulated unit tests and enforce file coverage
+        shell: bash
+        run: make test-unit-coverage | tee "$RUNNER_TEMP/unit.log"
       - name: Exercise helper recovery with file-backed fake hardware
         run: make test-disasters
-      - name: Build and verify the preview ZIP
-        run: make package
-      - name: Upload the ARM64 preview ZIP
+      - name: Build and verify the local ZIP and disk image
+        run: |
+          make dmg
+          git diff --exit-code HEAD -- Eirlo.xcodeproj
+          cd .derived-package
+          shasum -a 256 -c Eirlo-preview-arm64.zip.sha256 Eirlo-local-arm64.dmg.sha256
+      - name: Check package licenses, performance and size
+        shell: bash
+        run: |
+          python3 Scripts/check-packages.py
+          python3 Scripts/check-budgets.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test release verification with a temporary Sparkle key
+        run: ./Scripts/test-update-verification.sh
+      - name: Stage the tested DMG and matching source for a tag
+        if: inputs.candidate != ''
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: ./Scripts/stage-tag.sh "$CANDIDATE" "$RUNNER_TEMP/release-assets"
+      - name: Pass only the verified release files to the draft job
+        if: inputs.candidate != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: .derived-package/Eirlo-preview-arm64.zip
+          name: release-assets
+          path: ${{ runner.temp }}/release-assets/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+      - name: Cache dependencies from successful main builds only
+        if: inputs.candidate == '' && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.spm.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .derived-spm
+          key: ${{ steps.spm.outputs.cache-primary-key }}
+      - name: Retain the local disk image on main only
+        if: inputs.candidate == '' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: .derived-package/Eirlo-local-arm64.dmg
           archive: false
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+      - name: Summarize tests, coverage and local DMG checksum
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          {
+            echo '### Eirlo · simulated hardware'
+            python3 Scripts/report-tests.py unit
+            for report in .test-results/Disasters-*/results.json; do
+              jq -r '"- Helper recovery: \(map(select(.passed)) | length)/\(length) passed"' "$report"
+            done
+            if [[ -f "$RUNNER_TEMP/unit.log" ]]; then
+              echo '~~~text'
+              sed -n '/^Coverage gate:/,/^Coverage policy passed\./p' "$RUNNER_TEMP/unit.log"
+              echo '~~~'
+            fi
+            if [[ -f .derived-package/Eirlo-local-arm64.dmg ]]; then
+              echo "- Local DMG SHA-256: $(shasum -a 256 .derived-package/Eirlo-local-arm64.dmg | cut -d' ' -f1)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect redacted Eirlo crash metadata
+        if: failure()
+        run: python3 Scripts/diagnostics.py
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macOS-test-results
           path: |
+            .test-results/diagnostics.json
             .test-results/*.xcresult
             .test-results/Disasters-*/results.json
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7
+
+  required:
+    name: Eirlo CI
+    if: always()
+    needs: [lint, pages, security, macos]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Reject failed, cancelled or unexpectedly skipped checks
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '.lint.result == "success" and .security.result == "success" and .pages.result == "success"
+            and (.macos.result == "success" or (.lint.outputs["docs-only"] == "true" and .macos.result == "skipped"))' <<< "$RESULTS"

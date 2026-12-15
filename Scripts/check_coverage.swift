@@ -37,7 +37,7 @@ private enum GateError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .usage:
-            "Usage: check_coverage.swift <result.xcresult> [coverage-policy.json]"
+            "Usage: check_coverage.swift <result.xcresult> [coverage-policy.json] [--unit]"
         case .commandFailed(let message):
             "xccov failed: \(message)"
         case .policyFailed(let message):
@@ -73,7 +73,9 @@ private func percentage(_ value: Double) -> String {
 }
 
 private func run() throws {
-    let arguments = CommandLine.arguments
+    var arguments = CommandLine.arguments
+    let unitOnly = arguments.last == "--unit"
+    if unitOnly { arguments.removeLast() }
     guard arguments.count == 2 || arguments.count == 3 else { throw GateError.usage }
     let resultPath = arguments[1]
     let policyPath = arguments.count == 3
@@ -91,9 +93,15 @@ private func run() throws {
     }
 
     var failures: [String] = []
-    print("Coverage gate: \(target.name)")
+    print("Coverage gate: \(target.name) (\(unitOnly ? "unit tests, file thresholds only" : "full suite"))")
     print("  Overall \(percentage(target.lineCoverage)) (\(target.coveredLines)/\(target.executableLines))")
-    if target.lineCoverage + 0.000_000_1 < policy.minimumTargetCoverage {
+    if unitOnly {
+        // Informational reference from the pre-CI migration run, not the full-suite floor.
+        let reference = 5487.0 / 8757.0
+        print(String(format: "  Change vs unit reference (62.66%%): %+.2f percentage points",
+                     (target.lineCoverage - reference) * 100))
+    }
+    if !unitOnly, target.lineCoverage + 0.000_000_1 < policy.minimumTargetCoverage {
         failures.append(
             "Overall \(percentage(target.lineCoverage)) is below \(percentage(policy.minimumTargetCoverage))."
         )
