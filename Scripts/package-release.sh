@@ -25,7 +25,16 @@ if ! security find-identity -v -p codesigning | awk -v identity="$identity" -v t
   exit 69
 fi
 
+if [[ "$(git branch --show-current)" != main ]]; then
+  echo "Stage releases from main only." >&2
+  exit 65
+fi
 source_commit="$(git rev-parse HEAD)"
+candidate="$(python3 Scripts/release_policy.py)"
+if [[ "$(git rev-parse "refs/tags/$candidate^{commit}")" != "$source_commit" ]]; then
+  echo "The signed build must match the release tag." >&2
+  exit 65
+fi
 if [[ -n "$(git status --porcelain)" ]]; then
   echo "Build a public release from a clean, committed checkout." >&2
   exit 65
@@ -36,7 +45,7 @@ xcodegen generate
 xcodebuild -project Eirlo.xcodeproj -scheme Eirlo -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath "$derived_data" \
   -disableAutomaticPackageResolution ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
-  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$identity" DEVELOPMENT_TEAM="$team" build
+  EIRLO_UPDATES_ENABLED=YES CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$identity" DEVELOPMENT_TEAM="$team" build
 if [[ "$(git rev-parse HEAD)" != "$source_commit" || -n "$(git status --porcelain)" ]]; then
   echo "The source checkout changed during the build." >&2
   exit 65
@@ -44,6 +53,7 @@ fi
 
 product="$derived_data/Build/Products/Release/Eirlo.app"
 info="$product/Contents/Info.plist"
+[[ "$(plutil -extract EirloUpdatesEnabled raw "$info")" == YES ]]
 version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$info")"
 build="$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$info")"
 minimum_os="$(/usr/libexec/PlistBuddy -c 'Print LSMinimumSystemVersion' "$info")"
@@ -111,19 +121,17 @@ enclosure='/rss/channel/item/enclosure'
 [[ "$(xmllint --xpath "string($enclosure/@url)" "$stage/release/appcast.xml")" == "$download_prefix/$archive" ]]
 signature="$(xmllint --xpath "string($enclosure/@*[local-name()='edSignature'])" "$stage/release/appcast.xml")"
 "$SPARKLE_BIN_DIR/sign_update" --account "$EIRLO_SPARKLE_ACCOUNT" --verify "$stage/release/$archive" "$signature"
+xcrun swift Scripts/verify-update.swift "$stage/release/appcast.xml" "$stage/release/$archive" "$download_prefix/$archive"
 
-source_name="Eirlo-$version-source"
-source_tree="$stage/$source_name"
-mkdir -p "$source_tree/Dependencies"
-git archive --prefix=Eirlo/ "$source_commit" | tar -xf - -C "$source_tree"
-printf 'Eirlo %s\n' "$source_commit" > "$source_tree/Revisions.txt"
-for package in Sparkle macos-smc-fan swift-log; do
-  checkout="$derived_data/SourcePackages/checkouts/$package"
-  revision="$(git -C "$checkout" rev-parse HEAD)"
-  git -C "$checkout" archive --prefix="Dependencies/$package/" "$revision" | tar -xf - -C "$source_tree"
-  printf '%s %s\n' "$package" "$revision" >> "$source_tree/Revisions.txt"
-done
-COPYFILE_DISABLE=1 tar -czf "$stage/release/$source_name.tar.gz" -C "$stage" "$source_name"
+"$root/Scripts/archive-source.sh" "$version" "$source_commit" "$derived_data/SourcePackages" "$stage/release"
+
+EIRLO_SPM_DIR="$derived_data/SourcePackages" python3 Scripts/check-packages.py "$version" "$stage/release/Eirlo-$version.cdx.json"
+(
+  cd "$stage/release"
+  for file in "Eirlo-$version-source.tar.gz" "Eirlo-$version.cdx.json"; do
+    shasum -a 256 "$file" > "$file.sha256"
+  done
+)
 
 cat > "$stage/release/eirlo.rb" <<CASK
 cask "eirlo" do
