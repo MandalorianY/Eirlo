@@ -1,0 +1,135 @@
+# Eirlo testing strategy
+
+This strategy follows Atlassian's practical testing taxonomy: use many fast
+unit tests, targeted integration and functional tests, a small number of
+end-to-end and acceptance flows, explicit performance checks, build smoke
+tests, and focused exploratory testing.
+
+Reference: [The different types of software testing](https://www.atlassian.com/continuous-delivery/software-testing/types-of-software-testing)
+
+Coverage reference: [Determining how much code your tests cover](https://developer.apple.com/documentation/xcode/determining-how-much-code-your-tests-cover)
+
+## Test layers by ECB component
+
+| ECB component | Unit | Integration | Functional / acceptance | Performance | Smoke / exploratory |
+| --- | --- | --- | --- | --- | --- |
+| Entities: `Sensor`, `ThermalSource`, `Fan`, `FanCurve`, `Preset`, `ThermalSnapshot` | Formatting, limits, source Codable, stable IDs, safe default profiles | Codable round trips through repositories | A saved preset reproduces all fan profiles | Decode and enumerate large sensor catalogs | Unknown sensor names, missing history, zero fans |
+| Controls: resolver, evaluator, validator, safety policy, smart engine | Group aggregation, interpolation, monotonic curves, stale data, emergency override, hysteresis, asymmetric ramps | Controller sends the winning CPU/GPU demand to the gateway and holds the last acknowledged target through sensor outages | Smart mode explains the winning source | 100,000 curve evaluations in XCTest measure block | Invalid sensors, rapid spikes, oscillation and extreme temperatures |
+| Control: `DashboardController` | Selection, favorites, errors, preset state | Controller + fake gateway + repository | Bootstrap, apply fixed RPM, apply preset, save preset, restore Auto | Refresh loop stays responsive with many sensors | Sleep/wake, rapid preset switching, app termination |
+| Boundary: simulated hardware | Deterministic range invariants | Read snapshot → command → next snapshot | The test fan visibly moves toward the requested target | Polling cadence and history memory cap | Run without helper or physical fan access |
+| Boundary: real SMC and privileged helper | Pure fan-index, finite-RPM, range-clamp, and watchdog policies | Opt-in read-only probe checks the physical SMC inventory | A separately supervised write check proves the signed helper changes RPM and restores Auto | Sensor scan and XPC round-trip budgets before release | Physical thermal bench with independent temperature monitor |
+| Boundary: preset persistence | Codable formats | Isolated UserDefaults and in-memory repository round trips | Custom preset saves and deletes without affecting built-ins | 500-preset load/save budget before release | Missing and corrupt JSON fail closed to defaults |
+| Boundary: SwiftUI dashboard | View state remains in controller tests | UI test launches the full built app | Navigate Overview → Fan curves → Settings → About; edit and save a fan curve | XCTest calculation benchmark; Instruments before release | Keyboard navigation, VoiceOver, small window, light/dark mode |
+| Boundary: menu-bar window | Menu state derives from controller | UI automation opens the actual status item | CPU/GPU temperatures, direct fan slider, and dashboard button exist | Idle CPU and memory sampling before release | Notch/limited menu-bar space, close/reopen dashboard |
+
+## Automated suites
+
+- `EntityTests`: entity invariants and defaults.
+- `ControlUnitTests`: curve calculation and hard safety rules.
+- `BoundaryIntegrationTests`: simulated hardware and repository interaction.
+- `DashboardFunctionalTests`: business outcomes across ECB layers.
+- `ControllerFailureTests`: sensor, helper-access, and fan-write failures fail visibly and safely.
+- `ControllerPresentationTests`: menu and dashboard presentation state maps to the live controller.
+- `HelperSafetyTests`: privileged-helper input validation, clamping, and watchdog expiry.
+- `XPCClientIntegrationTests`: anonymous XPC transport checks for cancellation,
+  shared-connection loss, disconnects, timeouts, late replies, and reconnection
+  without replaying fan writes. The fixture never touches physical fans.
+- `make test-disasters`: process-level crash, freeze, blocked-I/O, journal,
+  signature, and restoration tests against the production helper service with
+  fake SMC hardware. See [failure analysis and limits](docs/disaster-recovery.md).
+- `PersistenceIntegrationTests`: isolated UserDefaults round trips and corrupt-data fallback.
+- `RealHardwareIntegrationTests`: explicit, read-only physical Apple SMC inventory check.
+- `SafetyBranchTests`: invalid, missing, stale, future, and critical temperature branches.
+- `PerformanceAndSmokeTests`: wall-clock, CPU, and memory metrics for curve
+  interpolation, source resolution, complete decisions, and bootstrap smoke.
+- `EnergyPolicyTests`: hidden System mode performs no polling, custom control
+  retains safety monitoring, and helper writes are coalesced until heartbeat.
+- `EirloUITests`: keyboard navigation covers the core dashboard screens. The
+  curve editor flow saves a preset with Command-S, and the menu-bar preset
+  flow covers restoring a manual fan target. The helper startup test checks
+  menu temperatures and opening the dashboard from the menu bar. A separate
+  test covers firmware handoff. Navigation checks the temperature
+  block editor, and `TemperaturePreferencesTests` covers block bounds.
+  Screenshots are retained as `.xcresult` attachments. Debug UI runs use a
+  fresh presentation-preference suite to isolate the user's saved sensor
+  choices without changing their persistent preferences.
+
+Run the normal suite and enforce coverage:
+
+```sh
+make test
+```
+
+The normal scheme sets `EIRLO_USE_SIMULATION=1`. That makes unit, integration,
+functional, performance, smoke, acceptance, and UI tests deterministic and
+prevents unattended fan writes.
+
+Fast developer loop without UI automation, also used by GitHub Actions:
+
+```sh
+make test-unit
+```
+
+The command writes an `.xcresult` to `.test-results/`. GitHub Actions retains
+the result bundle when a run fails.
+
+Run the separate physical SMC test (read-only; it never calls the helper):
+
+```sh
+make test-real
+```
+
+This suite also measures cold and cached real-SMC snapshot latency. For an
+end-to-end process benchmark including CPU, RSS, wakeups, physical footprint,
+VM regions, memory pressure, and a stack sample, use:
+
+```sh
+./Scripts/benchmark-background.sh --pid <pid> --duration 20 --warmup 0
+```
+
+## Code coverage policy
+
+Coverage collection is enabled on the shared `Eirlo` scheme. `make test`
+writes a persistent `.xcresult`, extracts Apple's line coverage with `xccov`,
+and fails if `Scripts/coverage-policy.json` is not satisfied.
+
+The policy has two levels:
+
+1. A 65% floor for the whole app target catches broad regressions while
+   allowing declarative SwiftUI, lifecycle glue, and hardware-only branches.
+2. Higher file gates (mostly 90–95%) cover entities and controls that decide
+   whether a physical fan can be changed. The evaluator's 88% file floor
+   accounts for a compiler-emitted defensive fallback; its behavior branches
+   are directly tested.
+
+Third-party SMC packages are reported but not counted as Eirlo coverage. The
+imperative XPC/SMC adapter is checked by integration, signature, static-analysis,
+and supervised hardware gates; its extracted command and watchdog policy is
+covered at 95% or higher. This follows Apple's warning that coverage finds
+untested code but does not by itself prove test quality.
+
+## Physical fan-control release gate
+
+Normal launches use `SystemHardwareGateway`. The test scheme and UI test
+launcher opt into `SimulatedHardwareGateway`. Release validation on additional
+Mac model families still requires all of these gates:
+
+1. Helper is signed, notarized for distribution, and installed using `SMAppService`.
+2. XPC accepts only validated fan IDs, modes, and clamped RPM values.
+3. Watchdog restores automatic control after UI crash, helper timeout, logout,
+   shutdown, uninstall, and sleep transitions.
+4. Emergency policy wins over fixed RPM and user curves.
+5. Independent temperature measurement confirms sensor readings and cooling.
+6. Automatic Apple control is restored before every test ends.
+
+Never run write tests unattended. Start with read-only enumeration, then a
+short bounded RPM test while an operator watches temperatures and fan response.
+
+## Exploratory charter
+
+Keep each manual session under two hours and record model, OS build, power
+state, ambient temperature, active preset, and failures. Concentrate on rapid
+mode changes, sleep/wake, closing and reopening the dashboard, corrupt preset
+data, inaccessible sensors, helper loss, keyboard-only use, VoiceOver, and
+window resizing. Every discovered defect receives a lower-level regression
+test where possible.

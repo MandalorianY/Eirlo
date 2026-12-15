@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a change to monitoring, cooling or the developer experience.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe your workflow and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      description: Include alternatives and any effect on System control or accessibility.
+    validations:
+      required: true
