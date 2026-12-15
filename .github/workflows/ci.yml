@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Check project generation
+        run: make check-project
+      - name: Check production Swift file sizes
+        run: make check-lines
+      - name: Run unit tests with simulated hardware
+        run: make test-unit
+      - name: Exercise helper recovery with file-backed fake hardware
+        run: make test-disasters
+      - name: Build and verify the preview ZIP
+        run: make package
+      - name: Upload the ARM64 preview ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: .derived-package/Eirlo-preview-arm64.zip
+          archive: false
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macOS-test-results
+          path: |
+            .test-results/*.xcresult
+            .test-results/Disasters-*/results.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
