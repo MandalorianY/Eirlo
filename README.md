@@ -31,6 +31,12 @@ EIRLO_USE_SIMULATION=1 .derived/Build/Products/Debug/Eirlo.app/Contents/MacOS/Ei
 
 Click the fan icon in the menu bar and choose **Open Dashboard**. Simulation uses separate preferences and works only in Debug builds. No Apple Developer account is required.
 
+The first time you open the dashboard, **Quick start** shows you the menu bar, optional fan control setup and a practice curve. Choose **Skip guide** or press Escape at any time. To replay it, open **Settings → Quick start**.
+
+**Language:** Eirlo follows macOS by default. In **Settings → Language**, choose **English**, **Français** or **简体中文**. Quit Eirlo from the menu bar and reopen it to apply the change. Closing just the dashboard won’t restart the menu bar.
+
+On a real Mac, temperature monitoring needs no helper. If macOS asks you to approve fan control, go to **System Settings → General → Login Items & Extensions** and enable the Eirlo helper under **App Background Activity** or **Background App Activity**, depending on your macOS version. **Open at Login** is separate and optional.
+
 ![Eirlo dashboard showing two fan speeds, cooling presets and temperature sensors](docs/screenshots/overview.png)
 
 *All screenshots use simulated data. The speeds and temperatures are examples, not recommendations.*
@@ -59,13 +65,21 @@ The blue sliders set targets. The readings beside the fan icons show current spe
 
 ## Build a curve around your workload
 
-Assign a sensor to each point. This nine-point curve combines **Smart CPU + GPU** (blue), **CPU hottest** (orange) and **GPU hottest** (purple). The selected point sets a target of 5,003 RPM when the GPU reaches 80°C.
+Assign a sensor to each point. This nine-point curve combines **Smart CPU + GPU** (blue), **Highest CPU temperature** (orange) and **Highest GPU temperature** (purple). The selected point sets a target of 5,003 RPM when the GPU reaches 80°C.
 
 ![Fan curve editor with nine color-coded points and the GPU threshold selected](docs/screenshots/curves.png)
 
 With **Smart CPU + GPU**, Eirlo calculates the cooling demand for each source and uses the higher demand. You can also choose a specific sensor for a point.
 
 ## Compatibility and troubleshooting
+
+| Hardware | Temperature monitoring | Fan control |
+| --- | --- | --- |
+| Apple silicon Mac with built-in fans, macOS 26+ | Available sensors vary by model | Experimental; requires a supported fan and approved helper |
+| Fanless Apple silicon Mac, macOS 26+ | Available sensors only | Not applicable |
+| Intel Mac or macOS before 26 | Unsupported | Unsupported |
+
+[Recorded hardware checks](docs/compatibility.md) distinguish monitoring results from supervised control and recovery tests.
 
 ### Can I monitor temperatures without controlling the fans?
 
@@ -82,6 +96,14 @@ Real fan control is experimental. It requires a detected built-in fan and an aut
 ### How do I return control to macOS?
 
 Select **System** and confirm the handoff before quitting, upgrading or uninstalling. If Eirlo can’t confirm the change, don’t assume it succeeded. See [recovery behavior and limits](docs/disaster-recovery.md).
+
+### How do I uninstall Eirlo?
+
+Turn off **Open at Login** if enabled. If you used fan control, choose **System** and confirm the handoff first. Quit Eirlo from the menu bar. If you only monitored temperatures, move the app to the Trash. If you installed the local helper, use `"./Install Eirlo.command" --uninstall` from the same trusted, extracted ZIP and account that installed it. For a source install, follow [helper removal](CONTRIBUTING.md#optional-supervised-hardware-work). If removal stops for recovery, do not delete the helper or its recovery files.
+
+### How do I report a problem?
+
+Choose **About → Review report** to preview a short diagnostic summary. **Copy diagnostics** puts it on your clipboard, not on GitHub. Review it before sharing and include the steps that led to the problem. [What Eirlo stores and shares](PRIVACY.md).
 
 ### Does Eirlo keep polling when I close the dashboard?
 
@@ -113,6 +135,9 @@ The menu bar process owns cooling decisions even when the dashboard closes. The 
 | `make check-project` | Regenerate the project and check for uncommitted project differences. |
 | `make check-lines` | Check the production Swift file length limit. |
 | `make package` | Build and verify an ad hoc ARM64 preview ZIP without installing it. |
+| `make dmg` | Build and verify a local disk image at `.derived-package/Eirlo-local-arm64.dmg` without a Developer ID. |
+
+The local DMG contains an ad hoc signed monitoring build, not a simulator or a notarized download. It does not install a helper or receive updates. Don’t replace an existing helper-managed installation with it. For a first look without accessing hardware, use the [simulator](#quick-start).
 
 For published builds, see [Releases](https://github.com/MandalorianY/Eirlo/releases). CI previews aren’t notarized releases. Maintainers should follow the [release guide](RELEASING.md) for signing, hardware checks, source archives and rollback.
 

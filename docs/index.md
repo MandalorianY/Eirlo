@@ -6,9 +6,21 @@ Check CPU and GPU temperatures from the menu bar. Choose a cooling preset, adjus
 
 **Requires macOS 26 or later.** Fanless Macs support monitoring only. Fan control is experimental.
 
-[Build and try Eirlo in simulation](https://github.com/MandalorianY/Eirlo#quick-start) · [Releases](https://github.com/MandalorianY/Eirlo/releases)
+**Build from source.** There’s no notarized download yet. With Xcode 26 or newer and XcodeGen installed, follow the [Quick start](https://github.com/MandalorianY/Eirlo#quick-start) to try the app using simulated readings. No developer account or privileged helper is needed.
 
 ![Eirlo dashboard with simulated temperatures and fan speeds](screenshots/overview.png)
+
+## Try a fan curve
+
+Open **Fan curves**, select a point and choose a sensor. In simulation you can explore how the target speed changes without adjusting a real fan.
+
+![Fan curve editor showing simulated temperature thresholds](screenshots/curves.png)
+
+## Language and support
+
+Choose English, Français or 简体中文 in **Settings → Language**, then quit and reopen Eirlo. The menu bar and dashboard use the same language.
+
+[Compatibility](compatibility.md) · [Privacy](https://github.com/MandalorianY/Eirlo/blob/main/PRIVACY.md) · [Troubleshooting and removal](https://github.com/MandalorianY/Eirlo#compatibility-and-troubleshooting)
 
 ## Background resource use
 

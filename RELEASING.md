@@ -1,24 +1,55 @@
 # Releasing Eirlo
 
-GitHub Releases hosts the Apple silicon ZIPs that Homebrew installs. Sparkle verifies the signature of notarized releases against the key embedded in Eirlo.
+Eirlo has no public binary release yet. Until a Developer ID is available, share the [source build instructions](README.md#quick-start) rather than advertising an unnotarized download.
+
+## Local DMG without a Developer ID
+
+Run `make dmg` on a Mac with Xcode and XcodeGen. It builds the Release app, verifies the internal ZIP, creates the disk image, mounts it read-only, compares the contents with the staged app and ejects it. It does not launch Eirlo or run the helper installer.
+
+```sh
+make dmg
+(cd .derived-package && shasum -a 256 -c Eirlo-local-arm64.dmg.sha256)
+```
+
+The DMG contains the ad hoc signed app, an Applications shortcut and a readme. The separate ZIP’s privileged installer script is intentionally omitted. Use a clean test Mac, not an existing helper-managed installation. This build reads real sensors and has no live updates. Use the Debug simulator for hardware-free testing.
+
+A DMG is a container, not proof of publisher identity. A checksum detects changes but does not replace [Developer ID signing and notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). macOS may block a downloaded copy. Do not instruct users to disable security checks. Keep the ad hoc image in the unpublished draft only, out of public releases, Homebrew and Sparkle.
+
+## Draft a release from a tag
+
+The [tag workflow](.github/workflows/release.yml) needs no Apple credentials. Set both version fields in `project.yml` higher than previous stable releases, regenerate the project, and add a nonempty `## MAJOR.MINOR.PATCH` section to the changelog.
+
+**Rehearse first:** Actions → Draft release → Run workflow → main. This exercises the same build and packaging checks, retains the six files for one day, and never creates a tag, attestation or release.
+
+First commit the version, regenerated Xcode project, changelog and workflows to `main`. Wait for CI to pass. From a clean checkout, use the exact `MARKETING_VERSION` in [project.yml](project.yml), for example:
+
+```sh
+git fetch origin main --tags
+git tag -a v0.1.0 origin/main -m "Eirlo 0.1.0"
+git push origin refs/tags/v0.1.0
+```
+
+Only new, stable `vMAJOR.MINOR.PATCH` tags on commits reachable from `main` qualify. The workflow reuses CI on the tagged commit, including coverage, fake-hardware recovery and DMG checks. Only the final job has repository contents write access. For public repositories the provenance job separately attests the candidate files, not a future notarized ZIP. It rechecks the remote tag and checksums, then creates a **draft**, not a public release. The automatically generated notes flag the unnotarized build. CI downloads each draft asset again and compares its bytes with the local copy. Review these six attachments:
+
+- `Eirlo-<VERSION>-arm64.dmg` and its `.sha256` file.
+- `Eirlo-<VERSION>-source.tar.gz` and its `.sha256` file, including the tagged source and locked dependencies.
+- `Eirlo-<VERSION>.cdx.json` (CycloneDX inventory of pinned Swift packages) and its `.sha256` file.
+
+Do not publish this draft as-is. It does not update Pages, Sparkle or Homebrew. If a job fails, inspect the run and any partial draft before retrying. The workflow will not replace an existing release or draft. Remove only an incomplete, unpublished draft before rerunning the workflow. Do not move a tag to new code; use a new version.
 
 ## Source publication checklist
 
 - Review the full history for credentials and personal information. Run `gitleaks git --log-opts=--all --redact`. Verify license notices and dependency pins in the proposed source snapshot.
 - Require a passing CI run on the exact candidate. Check the README setup from a fresh clone without local signing overrides. Update the changelog and record any skipped checks.
-- Get explicit approval for public visibility. Once available, enable private vulnerability reporting, verify the form from another account and protect main with pull requests and the CI job named `macos`. Verify Dependabot alerts and review pinned Actions updates.
+- Get explicit approval for public visibility. Once available, enable private vulnerability reporting, verify the form from another account and require pull requests and the aggregate `Eirlo CI` check on `main`. Restrict creation of `v*` tags to release maintainers; prohibit updates and deletions. Enable required full SHA pinning under Actions settings when available. GitHub rulesets require a supported plan for private repositories. Confirm CODEOWNERS can review before requiring a non-author approval. Verify Dependabot alerts and review pinned Actions updates.
 - Review Swift packages in project.yml and Package.resolved manually, including licenses and changes to hardware access. Rebuild and rerun recovery tests after updating. Do not auto-merge dependency changes.
 - Keep source publication separate from shipping binaries. Do not promote a PR artifact. Before distributing any build, verify installation, upgrade or replacement, and removal on a supervised machine with independent monitoring. Stop if returning to System cannot be confirmed.
 
-## Publish a preview without Developer ID
+## One release channel
 
-Run `make package` from the commit you plan to release. It prints the preview tag, such as `v0.1.0-preview.1`, and stages the ZIP, SHA-256 checksum, and Homebrew cask in `.derived-package/`. Increase the build number for each new preview.
+Publish only signed, notarized builds from `main` as `v<VERSION>`. GitHub Releases hosts the download, GitHub Pages serves the single signed Sparkle feed from `docs/appcast.xml`, and the Homebrew cask points to the same download. Do not tag local builds or publish an additional cask or feed.
 
-Create a GitHub prerelease at that tag and attach `Eirlo-preview-arm64.zip` and `Eirlo-preview-arm64.zip.sha256`. Include the corresponding source and verify the ZIP URL works without authentication. For Homebrew, copy the generated `eirlo-preview.rb` into `Casks/` in the tap. Users can install with `brew install --cask mandaloriany/tap/eirlo-preview` or open **Install Eirlo.command** from the ZIP. Both channels use the same installer. Test installation, fan control and return to **System** on a supported Mac before announcing the preview.
-
-For a manual preview upgrade, select **System**, quit Eirlo, then open the new **Install Eirlo.command**. It updates the daemon at its existing path to retain background approval. To remove the app and helper, run `"./Install Eirlo.command" --uninstall` from the installed version's ZIP after quitting.
-
-For a notarized release, use `make package-release` on the signing Mac with the credentials below.
+`make package` verifies an ad hoc ZIP for internal testing. Its update check is disabled. Only `make package-release` opts into the live feed. Never distribute the internal ZIP as a release. See [local setup and removal](CONTRIBUTING.md#optional-supervised-hardware-work).
 
 ## One-time setup
 
@@ -31,7 +62,7 @@ For a notarized release, use `make package-release` on the signing Mac with the 
 ## Prepare a release
 
 1. Set `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in [project.yml](project.yml), run `make generate`, and commit the changes. Every subsequent release needs a new version and a higher build number.
-2. Run `make test`, `make test-disasters` and `make test-real`. Build the distributable on the signing Mac.
+2. Run `make test`, `make test-disasters` and `make test-real`. Build the distributable on the signing Mac with the matching stable tag fetched and checked against the current commit on main.
 
    ```sh
    EIRLO_DEVELOPER_ID='Developer ID Application: YOUR NAME (YOURTEAMID)' \
@@ -46,10 +77,18 @@ For a notarized release, use `make package-release` on the signing Mac with the 
 3. On a clean supported Mac with a fan, move the app to Applications and confirm Gatekeeper accepts it. Check that monitoring works before approval, then enable the helper and verify that one preset changes RPM and **System** restores macOS control. Check sleep/wake and quitting with an active preset. Check monitoring on a fanless Mac if available. Record the Mac models and macOS versions used.
 4. For releases after the first, verify a signed Sparkle upgrade from the previous release using a staging feed on a test Mac. Select **System** before testing an upgrade from a version that predates the handoff check. Check that the dashboard opens and the helper can still return control to macOS after upgrade. If the helper executable or daemon plist changed, verify that the `SMAppService` registration works with the updated bundle. For versions with the handoff check, verify that an unconfirmed restore keeps the currently installed app in place. [Apple guidance on daemon re-registration](https://developer.apple.com/forums/thread/783539)
 
+## Verify public downloads
+
+The read-only **Verify public release** workflow runs for a public repository only. It never uploads files, launches the app or needs release secrets.
+
+- Publishing a stable GitHub release checks the public ZIP and checksum, Developer ID signature, stapled ticket, app version, update settings, source revision, SBOM and checksums. Reproduce with `./Scripts/verify-release.sh --assets v<VERSION>`.
+- Pushing `docs/appcast.xml` to `main` additionally checks the Pages site, waits for the published feed to match the committed bytes, and verifies both Sparkle signatures, the download URL, size and build number. Run `./Scripts/verify-release.sh` or dispatch the workflow on `main` to repeat this check.
+- Wait for both stages before announcing a release. These checks do not replace supervised installation, upgrade and removal tests.
+
 ## Publish
 
-1. Create a GitHub release tagged `v<VERSION>` from the exact commit you built. Attach `Eirlo-<VERSION>.zip`, its `.sha256` file, and `Eirlo-<VERSION>-source.tar.gz`. Include user-visible changes and the hardware tested. Keep the source archive available alongside the binary for each release.
-2. Confirm the versioned ZIP URL works without authentication. Copy the generated `appcast.xml` to [docs/appcast.xml](docs/appcast.xml), commit it to `main`, and confirm the published feed shows the release. Keep versioned assets available because their URLs are embedded in the feed. If you need to withdraw a build, replace the feed with the previous signed feed and publish a fix under a new version and build number.
+1. Confirm the draft tag points to the exact commit built on the signing Mac. Remove the ad hoc DMG, its checksum and the local-testing notice. Replace the draft source archive, SBOM and their checksums with the matching files from the signed build. Attach `Eirlo-<VERSION>.zip` and its `.sha256` file. Review the generated notes, add the hardware tested, then publish manually. Keep the source archive available alongside the binary for each release.
+2. Confirm the versioned ZIP URL works without authentication. Copy the generated `appcast.xml` to [docs/appcast.xml](docs/appcast.xml), commit it to `main`, and confirm the published feed shows the release. Before announcing it, compare the response from `https://mandaloriany.github.io/Eirlo/appcast.xml` byte for byte with the signed file and run **Check for Updates** in the notarized app. Keep versioned assets available because their URLs are embedded in the feed. If you need to withdraw a build, replace the feed with the previous signed feed and publish a fix under a new version and build number.
 3. Copy the generated `eirlo.rb` into the locally checked-out tap. Audit and smoke-test the cask before pushing. Test installation, upgrade, and uninstall on a supported Mac, including refusal while recovery is pending. Select **System** and quit before disabling background permission or uninstalling, then confirm the helper is no longer running.
 
    ```sh

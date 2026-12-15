@@ -36,7 +36,9 @@ Coverage reference: [Determining how much code your tests cover](https://develop
   without replaying fan writes. The fixture never touches physical fans.
 - `make test-disasters`: process-level crash, freeze, blocked-I/O, journal,
   signature, and restoration tests against the production helper service with
-  fake SMC hardware. See [failure analysis and limits](docs/disaster-recovery.md).
+  fake SMC hardware. Run separately from UI tests on the same Mac: XCTest can
+  attribute deliberate fixture crashes to the app under test.
+  See [failure analysis and limits](docs/disaster-recovery.md).
 - `PersistenceIntegrationTests`: isolated UserDefaults round trips and corrupt-data fallback.
 - `RealHardwareIntegrationTests`: explicit, read-only physical Apple SMC inventory check.
 - `SafetyBranchTests`: invalid, missing, stale, future, and critical temperature branches.
@@ -64,14 +66,21 @@ The normal scheme sets `EIRLO_USE_SIMULATION=1`. That makes unit, integration,
 functional, performance, smoke, acceptance, and UI tests deterministic and
 prevents unattended fan writes.
 
-Fast developer loop without UI automation, also used by GitHub Actions:
+Fast developer loop without UI automation:
 
 ```sh
 make test-unit
 ```
 
-The command writes an `.xcresult` to `.test-results/`. GitHub Actions retains
-the result bundle when a run fails.
+GitHub Actions runs `make test-unit-coverage`. This runs the same simulated
+tests once and checks every file threshold in `Scripts/coverage-policy.json`
+against that run’s `.xcresult`. The unit-only overall percentage is informational:
+the whole-app floor requires UI automation and is still enforced by `make test`.
+The XCTest reporter requires a matching result bundle and compares test identifiers with the zero-argument XCTest methods declared in the selected suite. Only `RealHardwareIntegrationTests` may skip, and those tests must never run hardware checks in simulation. Keep one XCTestCase class per test file. The focused run and its result checker both use `Scripts/ui-smoke.txt`.
+
+The weekly quality job runs the full simulated suite. The manual smoke run covers keyboard navigation, onboarding, localized labels, control geometry and screenshots for review. Failed CI runs retain results, any helper recovery report and allowlisted Eirlo crash metadata for seven days.
+
+`python3 Scripts/check-budgets.py` reads the most recent unit metrics and packaged files. It limits median CPU time, elapsed time and peak process memory for the three synthetic benchmarks, and caps the DMG at 12 MiB and the app at 30 MiB. These conservative ceilings are not measurements of battery use or the physical helper. Review runner variance before adjusting them.
 
 Run the separate physical SMC test (read-only; it never calls the helper):
 

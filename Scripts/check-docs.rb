@@ -2,7 +2,7 @@ require 'yaml'
 require 'uri'
 errors = []
 Dir['*.md', 'docs/**/*.md'].each do |file|
-  File.read(file).scan(/\]\(([^\s)]+)\)/).flatten.each do |link|
+  File.read(file, encoding: 'UTF-8').scan(/\]\(([^\s)]+)\)/).flatten.each do |link|
     next if link.match?(%r{^(https?://|mailto:)})
     path, fragment = link.split('#', 2)
     target = path.empty? ? file : File.expand_path(URI::DEFAULT_PARSER.unescape(path), File.dirname(file))
@@ -11,12 +11,12 @@ Dir['*.md', 'docs/**/*.md'].each do |file|
       next
     end
     next unless fragment && target.end_with?('.md')
-    headings = File.readlines(target).grep(/^#+ /).map { |h| h.downcase.sub(/^#+ /,'').strip.gsub(/[^\p{L}\d _-]/,'').tr(' ','-') }
+    headings = File.readlines(target, encoding: 'UTF-8').grep(/^#+ /).map { |h| h.downcase.sub(/^#+ /,'').strip.gsub(/[^\p{L}\d _-]/,'').tr(' ','-') }
     errors << "#{file}: missing heading #{link}" unless headings.include?(fragment)
   end
 end
 Dir['.github/ISSUE_TEMPLATE/*.yml'].each do |file|
-  form = YAML.safe_load(File.read(file))
+  form = YAML.safe_load(File.read(file, encoding: 'UTF-8'))
   next if File.basename(file) == 'config.yml'
   ids = []
   %w[name description body].each { |key| form.fetch(key) }
@@ -34,7 +34,7 @@ abort errors.join("\n") unless errors.empty?
 puts 'Checked local Markdown links and issue forms.'
 
 Dir['.github/workflows/*.{yml,yaml}'].each do |workflow|
-  jobs = YAML.safe_load(File.read(workflow)).fetch('jobs')
+  jobs = YAML.safe_load(File.read(workflow, encoding: 'UTF-8')).fetch('jobs')
   jobs.each_value do |job|
     ([job] + Array(job['steps'])).each do |step|
       action = step['uses']
