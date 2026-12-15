@@ -1,0 +1,32 @@
+name: Verify public release
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [docs/appcast.xml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.repository.private == false && github.event.release.prerelease != true
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public downloads without credentials
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # Publishing the signed feed follows publishing the ZIP. A manual run checks both.
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            ./Scripts/verify-release.sh --assets "$RELEASE_TAG"
+          else
+            ./Scripts/verify-release.sh
+          fi

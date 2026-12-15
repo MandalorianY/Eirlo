@@ -1,19 +1,26 @@
-.PHONY: help generate check-project build test test-unit test-disasters test-real coverage package package-release reinstall check-lines clean clean-generated
+.PHONY: help generate check-project check lint build test test-unit test-unit-coverage test-disasters test-real coverage package dmg package-release reinstall check-lines clean clean-generated
 
 PACKAGE_DIR := .derived-package
 PACKAGE_APP := $(PACKAGE_DIR)/Build/Products/Release/Eirlo.app
 HELPER_PLIST := io.pelagia.eirlo.smcfanhelper.plist
+UNIT_RESULT := .test-results/Unit-$(shell date +%Y%m%d-%H%M%S-$$$$).xcresult
+# CI reuses dependency downloads across the three isolated build directories.
+PACKAGE_FLAGS := -disableAutomaticPackageResolution $(if $(EIRLO_SPM_DIR),-clonedSourcePackagesDirPath "$(EIRLO_SPM_DIR)")
 
 help:
 	@printf '%s\n' \
 		'make build           Build the Debug app' \
 		'make test-unit       Run simulated XCTest cases without UI automation' \
+		'make test-unit-coverage  Run simulated unit tests and enforce file coverage' \
 		'make test-disasters  Exercise helper crashes and hangs with fake SMC' \
 		'make test            Run the full simulated suite and check coverage' \
 		'make test-real       Run the opt-in read-only physical hardware probe' \
 		'make check-lines     Check production Swift files stay under 400 lines' \
+		'make check           Run local lint, docs, SwiftLint and simulated unit coverage' \
+		'make lint            Check GitHub Actions and scripts (actionlint, shellcheck, zsh)' \
 		'make check-project   Check that the generated Xcode project matches Git' \
 		'make package         Build and verify an ad hoc ARM64 preview ZIP' \
+		'make dmg             Create a verified local DMG (no Developer ID, no notarization)' \
 		'make reinstall       Rebuild, quit, and replace the installed local preview and helper' \
 		'make package-release Stage the signed, notarized release (see RELEASING.md)' \
 		'make clean-generated Remove local build and test output'
@@ -23,6 +30,27 @@ generate:
 
 check-project: generate
 	git diff --exit-code -- Eirlo.xcodeproj
+	plutil -lint Dashboard-Info.plist Eirlo/Info.plist FanHelper/*.plist
+	xmllint --noout --nonet docs/appcast.xml Eirlo.xcodeproj/xcshareddata/xcschemes/*.xcscheme
+
+check: lint
+	ruby Scripts/check-docs.rb
+	bash Scripts/install-ci-tools.sh .derived-ci-tools
+	.derived-ci-tools/swiftlint-bin/swiftlint lint --strict --no-cache
+	PATH="$(CURDIR)/.derived-ci-tools/xcodegen/bin:$$PATH" $(MAKE) test-unit-coverage
+
+lint: check-lines
+	actionlint
+	python3 -m py_compile Scripts/*.py
+	python3 -m unittest discover -s Scripts -p 'test_*.py'
+	python3 Scripts/check-localizations.py
+	@set -e; for script in Scripts/*.sh; do \
+		case "$$(head -n 1 "$$script")" in \
+			*'/bash') bash -n "$$script"; shellcheck "$$script" ;; \
+			*'/zsh') zsh -n "$$script" ;; \
+			*) echo "Unknown script interpreter: $$script" >&2; exit 1 ;; \
+		esac; \
+	done
 
 build: generate
 	xcodebuild -project Eirlo.xcodeproj -scheme Eirlo -configuration Debug -derivedDataPath .derived build
@@ -34,12 +62,17 @@ test-unit: generate
 	mkdir -p .test-results
 	EIRLO_REAL_HARDWARE_TESTS=0 xcodebuild -quiet -project Eirlo.xcodeproj -scheme Eirlo \
 		-destination 'platform=macOS' -derivedDataPath .derived-unit-tests \
-		-disableAutomaticPackageResolution -only-testing:EirloTests \
-		-resultBundlePath ".test-results/Unit-$$(date +%Y%m%d-%H%M%S)-$$$$.xcresult" test
+		$(PACKAGE_FLAGS) -only-testing:EirloTests -enableCodeCoverage YES \
+		-resultBundlePath "$(UNIT_RESULT)" test
+
+test-unit-coverage: test-unit
+	python3 Scripts/report-tests.py unit "$(UNIT_RESULT)"
+	python3 Scripts/check-localizations.py .derived-unit-tests
+	xcrun swift Scripts/check_coverage.swift "$(UNIT_RESULT)" Scripts/coverage-policy.json --unit
 
 test-disasters: generate
 	xcodebuild -quiet -project Eirlo.xcodeproj -scheme HelperRecoveryFixture -configuration Debug \
-		-derivedDataPath .derived -disableAutomaticPackageResolution build
+		-derivedDataPath .derived $(PACKAGE_FLAGS) build
 	python3 Scripts/test-helper-disasters.py
 
 test-real: generate
@@ -53,7 +86,7 @@ coverage:
 package: generate
 	xcodebuild -quiet -project Eirlo.xcodeproj -scheme Eirlo -configuration Release \
 		-destination 'generic/platform=macOS' -derivedDataPath "$(PACKAGE_DIR)" \
-		-disableAutomaticPackageResolution ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+		$(PACKAGE_FLAGS) ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
 		CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- EIRLO_APP_HARDENED_RUNTIME=NO build
 	codesign --verify --deep --strict "$(PACKAGE_APP)"
 	test "$$(lipo -archs "$(PACKAGE_APP)/Contents/MacOS/Eirlo")" = arm64
@@ -64,6 +97,9 @@ package: generate
 	test -f "$(PACKAGE_APP)/Contents/Resources/LICENSE"
 	test -f "$(PACKAGE_APP)/Contents/Resources/ThirdPartyNotices.txt"
 	./Scripts/package-preview.sh "$(PACKAGE_APP)" "$(PACKAGE_DIR)"
+
+dmg: package
+	./Scripts/package-dmg.sh "$(PACKAGE_APP)" "$(PACKAGE_DIR)"
 
 package-release:
 	./Scripts/package-release.sh

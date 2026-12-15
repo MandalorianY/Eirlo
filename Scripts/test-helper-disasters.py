@@ -13,6 +13,9 @@ import time
 import traceback
 import uuid
 
+if not __debug__:
+    sys.exit("Recovery checks require assertions. Disable Python optimization before running.")
+
 ROOT = Path(__file__).resolve().parent.parent
 BUILT_FIXTURE = ROOT / ".derived/Build/Products/Debug/HelperRecoveryFixture"
 BUILT_WATCHDOG = BUILT_FIXTURE.with_name("HelperRecoveryWatchdog")

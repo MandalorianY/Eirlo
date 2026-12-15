@@ -1,0 +1,12 @@
+included: [Eirlo, EirloTests, EirloUITests, FanHelper, FanWatchdog, SharedSMC]
+only_rules:
+  - force_try
+  - force_cast
+  - duplicate_imports
+  - unused_closure_parameter
+  - empty_count
+  - fatal_error_message
+  - trailing_whitespace
+  - vertical_whitespace
+  - unused_optional_binding
+  - return_arrow_whitespace
