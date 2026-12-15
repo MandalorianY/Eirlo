@@ -21,7 +21,10 @@ struct SettingsScreen: View {
                 ) {
                     SelectionMenu(
                         title: "Language",
-                        selection: Binding(get: { applicationSettings.language }, set: applicationSettings.setLanguage),
+                        selection: Binding(
+                            get: { applicationSettings.language },
+                            set: { applicationSettings.setLanguage($0) }
+                        ),
                         selectedTitle: applicationSettings.language.title
                     ) {
                         ForEach(AppLanguage.allCases, id: \.self) { language in
