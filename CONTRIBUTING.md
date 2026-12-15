@@ -27,9 +27,24 @@ Keep commits focused. Describe user-visible changes in [the changelog](CHANGELOG
 
 For documentation, check links and the diff. For code, run `make test-unit` or the affected XCTest cases. For helper recovery changes also run `make test-disasters` in a logged-in macOS session. It uses isolated user launchd jobs and fake SMC data; see [recovery scenarios](docs/disaster-recovery.md). Run UI tests only for changed interactions, using the filters in [AGENTS.md](AGENTS.md).
 
-Run `make help` to list the common commands. Use `make test-unit` for the quick simulated suite and `make test` for unit tests, UI tests, and coverage. `make test-real` runs the separate read-only hardware probe on a fan-equipped physical Mac. Share the Mac model and macOS version for hardware findings.
+For one local preflight, install `brew install actionlint jq shellcheck` and run `make check`. The first run downloads the same pinned XcodeGen and SwiftLint versions as GitHub Actions to `.derived-ci-tools`. Each run rechecks the archive hashes. It runs lint, Python checks, local documentation validation, SwiftLint and simulated unit coverage. UI, helper recovery and packaging remain separate. Run `make help` to list the common commands. Use `make test-unit` for the quick simulated suite and `make test` for unit tests, UI tests, and coverage. `make test-real` runs the separate read-only hardware probe on a fan-equipped physical Mac. Share the Mac model and macOS version for hardware findings.
 
-GitHub Actions checks project generation, runs `make test-unit` and `make test-disasters`, and runs `make package` on pull requests and pushes to `main`. The latter verifies the ARM64 app bundle and writes `.derived-package/Eirlo-preview-arm64.zip`. You can download the same preview from a successful CI run. Treat PR artifacts as untrusted. Never run their installer with administrator privileges. Simulation is Debug-only, not available in the Release preview.
+### Localization
+
+Add user-facing text to [the shared string catalog](Eirlo/Resources/Localizable.xcstrings) in English, French and Simplified Chinese. Use SwiftUI literal keys or `String(localized:)` for AppKit and computed strings. Keep stored IDs, hardware matching and user-entered names independent of translations. After `make build`, run `python3 Scripts/check-localizations.py .derived` to compare both targets’ extracted strings with the catalog.
+
+### GitHub Actions
+
+- **lint** runs `make lint` on Linux. To reproduce it on macOS, install `brew install actionlint jq shellcheck`. It checks workflows, shell and Python scripts, localization and production Swift file sizes, then runs the Python checks via unittest discovery.
+- **macos** runs `make check-project`, `make test-unit-coverage`, `make test-disasters` and `make dmg` using one Xcode version: the stable default on the macOS 26 runner. Only PRs limited to root Markdown, documentation Markdown and screenshot PNGs skip this job. It applies the pinned SwiftLint rules, checks package licenses against the app notices, and enforces the simulated performance and size budgets. Swift-format diagnostics on PRs are advisory; SwiftLint formatting rules are blocking.
+- **security** checks all Git history with redaction and audits workflow security offline. Public PRs also get dependency review. The weekly run reports upstream changes without merging them.
+- **pages** validates local Markdown links, issue forms and action pins, then builds Pages without deployment and checks the appcast bytes.
+- **Eirlo CI** is the aggregate check to require in branch protection. It requires the preceding jobs and permits a skipped macOS job only for a confirmed docs-only PR.
+- **Simulated quality** runs weekly with full coverage and static analysis, and on demand with focused English, French and Chinese UI checks or the full suite. CodeQL runs for public repositories. No physical fan tests run in any workflow.
+
+The macOS job verifies the unpacked ZIP and read-only DMG without launching either. It also checks that the public update verifier rejects modified archives and feeds using a disposable test key. Ordinary pushes to `main` retain the local DMG for seven days. Release staging uses a separate one-day artifact. Compare `shasum -a 256 Eirlo-local-arm64.dmg` with the run summary to check integrity, not developer identity. The DMG has no installer script, no simulation mode and no live updates. It is not a public release. Never run a PR artifact’s installer with administrator privileges.
+
+Pushing a stable version tag on a commit from `main` runs the same checks and prepares an [unpublished release draft](RELEASING.md#draft-a-release-from-a-tag). A push to `main` alone never creates a release.
 
 If the Xcode UI runner hangs at launch with ad hoc signing, regenerate the project and run `./Scripts/run-tests-with-coverage.sh CODE_SIGN_IDENTITY="<Apple Development identity>" DEVELOPMENT_TEAM="<team ID>"`. The UI suite uses simulated hardware with either signature.
 
