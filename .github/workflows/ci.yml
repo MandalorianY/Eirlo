@@ -61,9 +61,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bin"
           tar -xzf actionlint.tar.gz -C "$RUNNER_TEMP/bin" actionlint
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          if ! command -v zsh || ! command -v shellcheck; then
+          if ! command -v zsh || ! command -v shellcheck || ! command -v jq; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends zsh shellcheck
+            sudo apt-get install -y --no-install-recommends zsh shellcheck jq
           fi
       - name: Check workflows, scripts and Swift file sizes
         run: make lint
