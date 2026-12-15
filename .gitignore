@@ -1,0 +1,65 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Xcode build output and local user settings
+build/
+DerivedData/
+/.derived*/
+/Debug.local.xcconfig
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager cache and local configuration
+.build/
+.swiftpm/
+# Keep the application's Package.resolved and shared Xcode schemes tracked.
+
+# Generated test, coverage, benchmark, and Instruments output
+/.test-results/
+/.performance-results/
+*.xcresult
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+*.trace
+
+# Local release archives and distribution artifacts
+/release-archives/
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+*.ipa
+*.dmg
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.sample
+*.p12
+*.pfx
+*.keychain
+*.keychain-db
+*.mobileprovision
+*.provisionprofile
+
+# Python caches from project and tooling scripts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+skills-lock.json
+.agents/*
+
+# Editor-local settings and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

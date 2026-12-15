@@ -1,0 +1,315 @@
+name: Eirlo
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+
+options:
+  minimumXcodeGenVersion: "2.38.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  deploymentTarget:
+    macOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    SDKROOT: macosx
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+    EIRLO_APP_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+  configs:
+    Release:
+      CODE_SIGN_STYLE: Automatic
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle.git
+    from: 2.9.4
+  macos-smc-fan:
+    url: https://github.com/agoodkind/macos-smc-fan.git
+    revision: 31a1feae0c4999ebd8cdddfbd90d2c98182091b8
+
+targets:
+  Eirlo:
+    type: application
+    platform: macOS
+    sources:
+      - path: Eirlo
+        excludes:
+          - Boundaries/UI/DashboardView.swift
+          - Boundaries/UI/DashboardSection.swift
+          - Boundaries/UI/Screens
+          - Boundaries/UI/Components/CurrentCurveTargetOverlay.swift
+          - Boundaries/UI/Components/DashboardPage.swift
+          - Boundaries/UI/Components/FanCard.swift
+          - Boundaries/UI/Components/FanControlProgress.swift
+          - Boundaries/UI/Components/FanCurveChart.swift
+          - Boundaries/UI/Components/FanCurveGuidance.swift
+          - Boundaries/UI/Components/MenuTemperatureLayoutEditor.swift
+          - Boundaries/UI/Components/PresetTile.swift
+          - Boundaries/UI/Components/SelectionMenu.swift
+          - Boundaries/UI/Components/SettingsSection.swift
+          - Boundaries/UI/Components/SidebarView.swift
+          - Boundaries/UI/Components/ThermalSourcePicker.swift
+      - SharedSMC
+      - path: LICENSE
+        buildPhase: resources
+    dependencies:
+      - target: EirloDashboard
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+      - target: io.pelagia.eirlo.smcfanhelper
+        embed: false
+      - package: Sparkle
+        product: Sparkle
+      - package: macos-smc-fan
+        product: SMCKit
+      - package: macos-smc-fan
+        product: SMCFanKit
+    settings:
+      base:
+        PRODUCT_NAME: Eirlo
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo
+        PRODUCT_MODULE_NAME: Eirlo
+        ENABLE_HARDENED_RUNTIME: $(EIRLO_APP_HARDENED_RUNTIME)
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Eirlo/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        EIRLO_UPDATE_FEED_URL: https://mandaloriany.github.io/Eirlo/appcast.xml
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_OBJC_BRIDGING_HEADER: Eirlo/Eirlo-Bridging-Header.h
+      configs:
+        Release:
+          DEAD_CODE_STRIPPING: YES
+    postBuildScripts:
+      - name: Embed privileged fan helper
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/EirloFanHelper
+          - $(BUILT_PRODUCTS_DIR)/EirloWatchdog
+          - $(SRCROOT)/FanHelper/io.pelagia.eirlo.smcfanhelper.plist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/EirloFanHelper
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/EirloWatchdog
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchDaemons/io.pelagia.eirlo.smcfanhelper.plist
+        script: |
+          set -eu
+          APP_CONTENTS="${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}"
+          DAEMON_DIRECTORY="${APP_CONTENTS}/Library/LaunchDaemons"
+          mkdir -p "${DAEMON_DIRECTORY}"
+          # Never overwrite the inode of a running signed executable.
+          STAGING=$(mktemp -d "${APP_CONTENTS}/MacOS/.fan-helper.XXXXXX")
+          trap 'rm -rf "${STAGING}"' EXIT
+          cp "${BUILT_PRODUCTS_DIR}/EirloFanHelper" "${STAGING}/EirloFanHelper"
+          cp "${SRCROOT}/FanHelper/io.pelagia.eirlo.smcfanhelper.plist" "${DAEMON_DIRECTORY}/io.pelagia.eirlo.smcfanhelper.plist"
+          SIGNING_IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          codesign --force --sign "${SIGNING_IDENTITY}" --options runtime "${STAGING}/EirloFanHelper"
+          cp -p "${BUILT_PRODUCTS_DIR}/EirloWatchdog" "${STAGING}/EirloWatchdog"
+          WATCHDOG_CDHASH=$(otool -X -P "${STAGING}/EirloFanHelper" | plutil -extract EirloWatchdogCDHash raw -o - -- -)
+          codesign --verify --strict -R="identifier \"io.pelagia.eirlo.watchdog\" and cdhash H\"${WATCHDOG_CDHASH}\"" "${STAGING}/EirloWatchdog"
+          mv -f "${STAGING}/EirloFanHelper" "${APP_CONTENTS}/MacOS/EirloFanHelper"
+          mv -f "${STAGING}/EirloWatchdog" "${APP_CONTENTS}/MacOS/EirloWatchdog"
+
+
+  EirloDashboard:
+    type: application
+    platform: macOS
+    sources:
+      - path: Eirlo
+        excludes:
+          - AppComposition.swift
+          - Boundaries/Hardware
+      - Eirlo/Boundaries/Hardware/HardwareGateway.swift
+      - SharedSMC
+      - path: LICENSE
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: EirloDashboard
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.dashboard
+        PRODUCT_MODULE_NAME: EirloDashboard
+        ENABLE_HARDENED_RUNTIME: $(EIRLO_APP_HARDENED_RUNTIME)
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Dashboard-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SKIP_INSTALL: YES
+        OTHER_SWIFT_FLAGS: $(inherited) -DEIRLO_DASHBOARD_PROCESS
+      configs:
+        Release:
+          DEAD_CODE_STRIPPING: YES
+
+  EirloWatchdog:
+    type: tool
+    platform: macOS
+    sources:
+      - FanWatchdog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.watchdog
+        GENERATE_INFOPLIST_FILE: YES
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_OBJC_BRIDGING_HEADER: FanWatchdog/WatchdogLog.h
+        # Xcode's linker driver adds Foundation even though the watchdog never uses it.
+        OTHER_LDFLAGS: $(inherited) -Wl,-dead_strip_dylibs
+        SKIP_INSTALL: YES
+
+  io.pelagia.eirlo.smcfanhelper:
+    type: tool
+    platform: macOS
+    sources:
+      - FanHelper
+      - FanWatchdog/WatchdogProtocol.swift
+      - SharedSMC
+    dependencies:
+      - target: EirloWatchdog
+      - package: macos-smc-fan
+        product: SMCKit
+      - package: macos-smc-fan
+        product: SMCFanKit
+    settings:
+      base:
+        PRODUCT_NAME: EirloFanHelper
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.smcfanhelper
+        INFOPLIST_FILE: $(DERIVED_FILE_DIR)/EirloFanHelper-Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS:
+          - $(inherited)
+          - -sectcreate
+          - __TEXT
+          - __launchd_plist
+          - $(SRCROOT)/FanHelper/io.pelagia.eirlo.smcfanhelper.plist
+      configs:
+        Release:
+          DEAD_CODE_STRIPPING: YES
+    preBuildScripts:
+      - name: Pin watchdog code hash
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/EirloWatchdog
+          - $(SRCROOT)/FanHelper/Helper-Info.plist
+        outputFiles:
+          - $(DERIVED_FILE_DIR)/EirloFanHelper-Info.plist
+        script: |
+          set -eu
+          WATCHDOG_CDHASH=$(codesign -d --verbose=4 "${SCRIPT_INPUT_FILE_0}" 2>&1 | sed -n 's/^CDHash=//p')
+          if ! printf '%s\n' "${WATCHDOG_CDHASH}" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo 'error: Could not read the watchdog code signature hash.' >&2
+            exit 1
+          fi
+          mkdir -p "${DERIVED_FILE_DIR}"
+          cp "${SCRIPT_INPUT_FILE_1}" "${SCRIPT_OUTPUT_FILE_0}"
+          plutil -insert EirloWatchdogCDHash -string "${WATCHDOG_CDHASH}" "${SCRIPT_OUTPUT_FILE_0}"
+
+  EirloTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - EirloTests
+      - FanHelper/ClientIdentityValidator.swift
+    dependencies:
+      - target: Eirlo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Eirlo.app/Contents/MacOS/Eirlo
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  HelperRecoveryFixture:
+    type: tool
+    platform: macOS
+    sources:
+      - Scripts/Fixtures/HelperRecovery
+      - FanHelper/ClientIdentityValidator.swift
+      - FanHelper/HelperFanHardware.swift
+      - FanHelper/HelperProcessWatchdog.swift
+      - FanHelper/EirloFanControlService.swift
+      - FanWatchdog/WatchdogProtocol.swift
+      - SharedSMC
+    dependencies:
+      - package: macos-smc-fan
+        product: SMCKit
+      - package: macos-smc-fan
+        product: SMCFanKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.recovery-fixture
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+
+  HelperRecoveryWatchdog:
+    type: tool
+    platform: macOS
+    sources:
+      - Scripts/Fixtures/HelperRecoveryWatchdog
+      - FanWatchdog/WatchdogMonitor.swift
+      - FanWatchdog/WatchdogProtocol.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.recovery-watchdog
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_OBJC_BRIDGING_HEADER: FanWatchdog/WatchdogLog.h
+        OTHER_LDFLAGS: $(inherited) -Wl,-dead_strip_dylibs
+        SKIP_INSTALL: YES
+
+  EirloUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - EirloUITests
+    dependencies:
+      - target: Eirlo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.pelagia.eirlo.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+
+schemes:
+  HelperRecoveryFixture:
+    build:
+      targets:
+        HelperRecoveryFixture: all
+        HelperRecoveryWatchdog: all
+  Eirlo:
+    build:
+      targets:
+        Eirlo: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      environmentVariables:
+        EIRLO_USE_SIMULATION: "1"
+      targets:
+        - EirloTests
+        - EirloUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+  EirloRealHardware:
+    build:
+      targets:
+        Eirlo: all
+    test:
+      config: Debug
+      gatherCoverageData: false
+      environmentVariables:
+        EIRLO_USE_SIMULATION: "1"
+        EIRLO_REAL_HARDWARE_TESTS: "1"
+      targets:
+        - EirloTests

@@ -1,0 +1,27 @@
+{
+  "target": "Eirlo.app",
+  "minimumTargetCoverage": 0.65,
+  "files": {
+    "DashboardController+ControlRequests.swift": 0.75,
+    "DashboardController+FanControl.swift": 0.75,
+    "DashboardController+Lifecycle.swift": 0.75,
+    "DashboardController+Monitoring.swift": 0.75,
+    "DashboardController+Presentation.swift": 0.75,
+    "DashboardController+Profiles.swift": 0.75,
+    "DashboardController.swift": 0.75,
+    "DashboardState.swift": 0.75,
+    "Fan.swift": 0.95,
+    "FanCommandCadence.swift": 0.95,
+    "FanCommandPolicy.swift": 0.95,
+    "FanControlEngine.swift": 0.95,
+    "FanCurve.swift": 0.90,
+    "FanCurveEvaluator.swift": 0.88,
+    "FanCurveValidator.swift": 0.95,
+    "FanSafetyPolicy.swift": 0.95,
+    "Preset.swift": 0.95,
+    "PresetRepository.swift": 0.90,
+    "ThermalSnapshot.swift": 0.95,
+    "ThermalSource.swift": 0.95,
+    "ThermalSourceResolver.swift": 0.90
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "originHash": "f313e11ce7ed7279aae9234a942db95f89f6f47d591f46b85c2c6606ded1939d",
+  "pins": [
+    {
+      "identity": "macos-smc-fan",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/agoodkind/macos-smc-fan.git",
+      "state": {
+        "revision": "31a1feae0c4999ebd8cdddfbd90d2c98182091b8"
+      }
+    },
+    {
+      "identity": "sparkle",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/sparkle-project/Sparkle.git",
+      "state": {
+        "revision": "ac2def288cbff5cfc7df3ffef6abdf45b72bcb0a",
+        "version": "2.9.6"
+      }
+    },
+    {
+      "identity": "swift-log",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-log.git",
+      "state": {
+        "revision": "3ffafb9722d5d918c614feb496c8789a3b59d222",
+        "version": "1.15.0"
+      }
+    }
+  ],
+  "version": 3
+}

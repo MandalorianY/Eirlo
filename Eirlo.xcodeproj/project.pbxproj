@@ -1,0 +1,1861 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0174997BE9E294A32A6D3077 /* EirloFanControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB896015D2A35A58DAA12F79 /* EirloFanControlService.swift */; };
+		020D35021571B4A16EAAEC45 /* FanCommandCadence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB0E97C0437DB74D3A7F73C /* FanCommandCadence.swift */; };
+		02199614ABEFEA123ED5FAE4 /* Fan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F85EE97001395C566C25C0A /* Fan.swift */; };
+		023553909D0239DF3785EABF /* Preset.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48126FCBDD6D3A6A2DCD54A /* Preset.swift */; };
+		03188D798AC488A1746A57B6 /* DashboardChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F78BCEC3BD5E94E79BE5125F /* DashboardChannel.swift */; };
+		03D6BFAC7FED9A6317A98163 /* SensorsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0191851387FDE156939AAB /* SensorsScreen.swift */; };
+		04FB219FD2862498C3942B32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 27501A877B295BA26B1FA2E5 /* Assets.xcassets */; };
+		06D97985A151E0FEAEB41EF2 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E8C3C9C27B1D3F60DBF07D /* Theme.swift */; };
+		071B1CCBBE0F08494DD8EF39 /* DashboardController+Lifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BC8E7D755C717229919A0C /* DashboardController+Lifecycle.swift */; };
+		082DE64C7032580A93F07A26 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 9696BB95881E97F2549F9494 /* Sparkle */; };
+		0ABBE2D17D2142F3A1D7F839 /* EirloFanHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */; };
+		0B4339683CD5B50ED926EC4D /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AD3F82970874DC133CB52373 /* Info.plist */; };
+		0B928E019A9C1833F9469D95 /* ClientIdentityValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */; };
+		0CF44DEE10F0AFA5BB344FC1 /* WatchdogProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */; };
+		0F5AC123AF628DB33498FCD4 /* FanCurveValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31672806D640FFC57E34622 /* FanCurveValidator.swift */; };
+		0F8B9E41B41967BB848357D4 /* SMCFanKit in Frameworks */ = {isa = PBXBuildFile; productRef = FEAF03E3C85255FFDEEC57CC /* SMCFanKit */; };
+		148FF1DCABDDC6686E2DB989 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6E8C3C9C27B1D3F60DBF07D /* Theme.swift */; };
+		1692146FD346321DF4874FA6 /* FanCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370C668466630F99FA2DB57B /* FanCard.swift */; };
+		188AFDEE2DE09A3F05485CFB /* FanControlProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A57C83E9385D43D2CD54CD /* FanControlProgress.swift */; };
+		1EBE253E01A7FC5BD750F0EE /* DashboardController+ControlRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A8FA283D0C48EB04B44A16 /* DashboardController+ControlRequests.swift */; };
+		1F5604C658E31101C9BCF3E3 /* SMCFanKit in Frameworks */ = {isa = PBXBuildFile; productRef = 370E9D00E1F217C2616749E6 /* SMCFanKit */; };
+		203B9E5F5AD0664B765539F4 /* XPCClientIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CAB60D2F77B0245F5151AD5 /* XPCClientIntegrationTests.swift */; };
+		21A21323021C7E0B2CD2722B /* HelperFanHardware.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FEFF19A2F155E7C469CC31 /* HelperFanHardware.swift */; };
+		22097F80DF11514558F18CA9 /* FanControlRequestQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C649A63D58CDD7D24930CDF /* FanControlRequestQueue.swift */; };
+		224D590084D0F4023CDFCDA7 /* DashboardController+FanControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A8B6F4A9A0DF43BAE40A7E /* DashboardController+FanControl.swift */; };
+		234657DA4BB233C8FC0E3057 /* EirloUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1363B5C55975D2633992872 /* EirloUITests.swift */; };
+		247CEF4BB7D388E3C413E2BC /* Helper-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 13F8BCF3484A846158CB4570 /* Helper-Info.plist */; };
+		24DE64956809F0D9A4016E5F /* WatchdogProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */; };
+		24DFD4358B96F977008A6B76 /* FanCommandPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */; };
+		2528DB2CDDB395D7E4823753 /* SystemHardwareGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBE5A921267A30FB61F224F /* SystemHardwareGateway.swift */; };
+		283EC84548A49730E2532A05 /* FanControlRequestQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C649A63D58CDD7D24930CDF /* FanControlRequestQueue.swift */; };
+		2AB6B2DC43F7B72DA0FF1913 /* AppLifecycleDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC3B8D84CF8085DFDA6960D /* AppLifecycleDelegate.swift */; };
+		2B2DFE3EB4F72123E8D9769A /* PresetMenuRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D899172C76737603542AB6F /* PresetMenuRowView.swift */; };
+		2E8AFB38B64D5A362855DFBE /* AppleSiliconSMCTemperatureSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29EF44F5F4051145C3E7076 /* AppleSiliconSMCTemperatureSupport.swift */; };
+		312B4F244B6EA4A9D39B353B /* HardwareGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A873E77B824A493BDB13E0D /* HardwareGateway.swift */; };
+		32782FC95F8AED6063D648D6 /* MenuFanSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26031DE4AF7A197B515AEEB9 /* MenuFanSlider.swift */; };
+		32ED2E50C35079932D634DC2 /* TestHardwareGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FEFEEFADD56AF6270649335 /* TestHardwareGateway.swift */; };
+		33A01663F9D2E5495DDABFB8 /* TelemetryPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8041449DA03E2C3C41A516F /* TelemetryPresentationTests.swift */; };
+		33F31824A0D385580972A937 /* EirloFanHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */; };
+		364BAA1D9788ECB5A000F817 /* FanCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE465C8253BCF93F5B18C27D /* FanCurve.swift */; };
+		36A0329AB3C242E78088D4C4 /* DashboardController+Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72819A5E1A2D9F9568C61DF5 /* DashboardController+Presentation.swift */; };
+		3A373384B39680E7A0BEB56A /* FanControlEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF85AC6FFF9654EBEBEF4FB /* FanControlEngine.swift */; };
+		3AB4FBC8CEBA9A8A00FF4604 /* EirloFanHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */; };
+		3C71159FDBBA2867C21EB315 /* ControlUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75DEAA03F5527D9318E0A1F2 /* ControlUnitTests.swift */; };
+		3E9F67F9F7A97FB0B5EA3F0E /* DashboardController+Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B09F96E8FA0F27340FDE77 /* DashboardController+Profiles.swift */; };
+		413F8E95362B61C1550ABB2C /* SimulatedHardwareGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = EACB806002D258123B3747F5 /* SimulatedHardwareGateway.swift */; };
+		41F65D745C57E83B73FD7BEA /* SMCKit in Frameworks */ = {isa = PBXBuildFile; productRef = 33DB91A10C5EF473379E9292 /* SMCKit */; };
+		45AFF0788F562833199268F9 /* DashboardProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED5BCEF2FCD1D73DAC12C01 /* DashboardProcess.swift */; };
+		4698A5449E480826B4D735F5 /* ApplicationSettingsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 477A92969979D84B224E9C26 /* ApplicationSettingsController.swift */; };
+		472516BAD1ED07D14C12744D /* PresentationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AB9B928BD8BFAB86478B1F /* PresentationModels.swift */; };
+		48271B4ED9FE4415AC05CECE /* SettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D9341873625697DB87C799C /* SettingsSection.swift */; };
+		49DC92269F15BB31CB2969CE /* FanSafetyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18DFB13DDFC253D87F4CA3B4 /* FanSafetyPolicy.swift */; };
+		4B13F68343952300E3C58FB9 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1697014D14A8315A5EC21E32 /* SidebarView.swift */; };
+		4BA64857A04D7638CFF9EE00 /* DashboardProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED5BCEF2FCD1D73DAC12C01 /* DashboardProcess.swift */; };
+		4F01111FE74F0A2C96002025 /* DashboardController+Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72819A5E1A2D9F9568C61DF5 /* DashboardController+Presentation.swift */; };
+		4F84E1A056D5ADE975236452 /* ClientIdentityValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */; };
+		4FE0ED0A4705A026A757D4A1 /* TelemetryDemandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE357FDD9774C00BAEC104CD /* TelemetryDemandTests.swift */; };
+		5208EC4F7E94369CE410B499 /* HardwareGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A873E77B824A493BDB13E0D /* HardwareGateway.swift */; };
+		56BEFC466A9F967FDDBE0E99 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14039153C1C8F639CD457F8E /* main.swift */; };
+		579BBE4A5BEB54F2EAC12F94 /* AppLifecycleDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC3B8D84CF8085DFDA6960D /* AppLifecycleDelegate.swift */; };
+		57B59C42F7AB936B1A19B3C4 /* EntityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E20157144BDF6FD11E72996 /* EntityTests.swift */; };
+		58A3559D09C496DF85FF4BEB /* DashboardCoordinators.swift in Sources */ = {isa = PBXBuildFile; fileRef = E294B93D7B851D808DD6F2E4 /* DashboardCoordinators.swift */; };
+		592DD467EBDF4154A36BBDB7 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A179CB6F34E2797C2F8F3F0 /* AppLog.swift */; };
+		5C76C34A29948E4B6124BA27 /* DashboardMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E09E7D24D86C63ED8C3EE1C /* DashboardMessages.swift */; };
+		5CEB0DEBEF2B6142C836DE9B /* RealHardwareIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449488C86396F05A76AAC1F5 /* RealHardwareIntegrationTests.swift */; };
+		5D2F0885482E28DE2921E675 /* ThermalSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E86CDCAFB27460827EFD487 /* ThermalSource.swift */; };
+		5D4DB5F68CABC885BEE797FE /* DashboardController+Monitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE10077C2FFE887F2331B9FA /* DashboardController+Monitoring.swift */; };
+		5D802530F35CF27D5EEECBAA /* PersistenceIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC3EFD4989AE1108FC1B48B /* PersistenceIntegrationTests.swift */; };
+		5EA3E8D1D14DBED903B6799E /* HelperProcessWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97108EC6F9F5FFDE137BDD3A /* HelperProcessWatchdog.swift */; };
+		6025B2EB2F785E4C3DA042F5 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180C24E009DD4E8607F30BF0 /* SettingsScreen.swift */; };
+		63D0EF0A6C768D9C3D950851 /* ClientIdentityValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23400B741224F3B40386F4A0 /* ClientIdentityValidatorTests.swift */; };
+		63DD7CA8EC643730D4E3A70E /* ThermalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2A3F141E3F6191D6741147 /* ThermalSnapshot.swift */; };
+		641D53D7E444CC61970A2DBD /* FanCurveEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 741B9A40C3E61A852D80222C /* FanCurveEvaluator.swift */; };
+		66FE519C38FE33BC0A1997D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 27501A877B295BA26B1FA2E5 /* Assets.xcassets */; };
+		69E21DB305E1CA1270D234DA /* Fan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F85EE97001395C566C25C0A /* Fan.swift */; };
+		6A82DF810D3D28DD5850BFED /* PresetRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8248BEA144C0B2B035EE0169 /* PresetRepository.swift */; };
+		6AC2FDCE6F0C729D96684F9E /* MenuBarComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52D23B7DBDB8A12BCD4AC01 /* MenuBarComponents.swift */; };
+		6B536192D92929F9DBDB4B0F /* FanCurveEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 741B9A40C3E61A852D80222C /* FanCurveEvaluator.swift */; };
+		6F337A6295AB8735FC7E9B57 /* NativeMenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAF8C315242C06BBB160F4A /* NativeMenuBarController.swift */; };
+		704422B6EFE666F9CF7E5897 /* DashboardRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0891DA16D37071A3592401E5 /* DashboardRemote.swift */; };
+		71D230A1541869E301BCB84C /* DashboardMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E09E7D24D86C63ED8C3EE1C /* DashboardMessages.swift */; };
+		75C00B79BC9EE15A285EF2CA /* EirloApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6065D03737C1801F3189AF1 /* EirloApp.swift */; };
+		7686E48C39ED28A4CBAE92C4 /* MenuBarComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52D23B7DBDB8A12BCD4AC01 /* MenuBarComponents.swift */; };
+		78C294200FB91904E419BD4E /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0250481C53A238898FD05E1C /* LICENSE */; };
+		7957E9CD0B6DE03658EDC6CB /* WindowTelemetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED196407DBF7DF6EA8FF50E /* WindowTelemetryTests.swift */; };
+		7A120C492AC47BC53C719705 /* EirloFanHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */; };
+		7CE1B4C2B95F445CEED64B50 /* MenuFanSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26031DE4AF7A197B515AEEB9 /* MenuFanSlider.swift */; };
+		7DDE56FDF79C0A6641654F7F /* DashboardPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C881C5B9FA4BA59E803221 /* DashboardPage.swift */; };
+		7E35B06600294B5FBC8F1179 /* AppComposition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D1EEF21C5E9199B7F4ABE5C /* AppComposition.swift */; };
+		81D4F60AD145A00D91FEB7FB /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C025A76178BB9C05D15305 /* main.swift */; };
+		82A35A7B953B8F2A75550778 /* Sensor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D72BED21DFAEEE3AEF2CA1 /* Sensor.swift */; };
+		82BE7CF3E4889EDF39DFBA8D /* DashboardController+TelemetryDemand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856B553AE6DF5CEEB24B1F90 /* DashboardController+TelemetryDemand.swift */; };
+		851ABA31B6298A9DD0E93400 /* ClientIdentityValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */; };
+		86E84718223AA37553902B54 /* TemperatureReadingContinuity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3260319C3505AFDFF95FF127 /* TemperatureReadingContinuity.swift */; };
+		8A7D1B1E95961876456152AD /* DashboardController+FanControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A8B6F4A9A0DF43BAE40A7E /* DashboardController+FanControl.swift */; };
+		8C4056A584715DB9D61FEFD1 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BBE5237FF19A619DB919875 /* DashboardView.swift */; };
+		8DDE438E2B0BA436D086334E /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1DB4E6BD0630C92C45FA8B7 /* ThirdPartyNotices.txt */; };
+		8E768104FC273BBB8C3D3BAB /* LifecycleReliabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F03BF3E0E0ED98097AFECA5 /* LifecycleReliabilityTests.swift */; };
+		8EA2CDFBF43A668786BA648D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE007E320330940BA72237D2 /* main.swift */; };
+		8ED67F3BC1344637FF929740 /* NativeThermalSensorReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD2F036ACC3F56E2BE6E22D0 /* NativeThermalSensorReader.swift */; };
+		8FAB276580D2062752016772 /* DashboardController+Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B09F96E8FA0F27340FDE77 /* DashboardController+Profiles.swift */; };
+		9027E3F1A9BE0067553D7E39 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1DB4E6BD0630C92C45FA8B7 /* ThirdPartyNotices.txt */; };
+		9166101EA83B9BA9773B2891 /* NativePresetMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EE06A08DF26C6152560E0B /* NativePresetMenuController.swift */; };
+		927F352F77FED521AF0C8FE5 /* MenuTemperatureLayoutEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4BC27D82996F21E9C6BE6C /* MenuTemperatureLayoutEditor.swift */; };
+		92F3FE40CB1B0AF81958393D /* DashboardController+TelemetryDemand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856B553AE6DF5CEEB24B1F90 /* DashboardController+TelemetryDemand.swift */; };
+		93D35F0D5D8E250A722DE943 /* ThermalSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC2A3F141E3F6191D6741147 /* ThermalSnapshot.swift */; };
+		940F86775F0A00F8B53B7825 /* Sensor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D72BED21DFAEEE3AEF2CA1 /* Sensor.swift */; };
+		9434C82FF65F83492B310546 /* CachedSMCReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88592EC2A4807553AEE64A1 /* CachedSMCReader.swift */; };
+		94DBC5136E9F46C4954C1590 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A179CB6F34E2797C2F8F3F0 /* AppLog.swift */; };
+		96B914400722768DB604D993 /* AboutScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5550860EF54E6E3C97232E /* AboutScreen.swift */; };
+		98A18D0A363D60229347C46E /* SafetyBranchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 382A988114A13347E4AF9DC0 /* SafetyBranchTests.swift */; };
+		99DEE07FA320E9728A1612A2 /* DashboardEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1889C96E79B6C61D2FE47A3C /* DashboardEndpoint.swift */; };
+		9A1FD965E15A9A830EA8BFD6 /* OverviewScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D74AC3EEE1D3D2DEF079486 /* OverviewScreen.swift */; };
+		9B8845504A5519EAC7BB5760 /* WatchdogProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */; };
+		9E6078565456B89DFD0843AA /* ThermalSourceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E98B546BFA14838959A3CD /* ThermalSourceResolver.swift */; };
+		9EEA7D3CBB9CEF62F8E850B0 /* ThermalSensorDiscoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E60CFD15C568E730F4A361B1 /* ThermalSensorDiscoveryTests.swift */; };
+		9F72F1A72193F691081A33F5 /* CurrentCurveTargetOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D1F704D5A37BEB03190621 /* CurrentCurveTargetOverlay.swift */; };
+		A1635433D576CE095C2AEAC3 /* DashboardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1012B37BCD7DE2A480DCFBCE /* DashboardState.swift */; };
+		A44B2076CAF86F5694E1290A /* AppleHIDTemperatureBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 8EAAA3CE386044ABE850EFD1 /* AppleHIDTemperatureBridge.m */; };
+		A50EEC19ED9B0CB324C667FF /* EirloFanControlService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB896015D2A35A58DAA12F79 /* EirloFanControlService.swift */; };
+		AB42732D96906C909C08D74A /* Preset.swift in Sources */ = {isa = PBXBuildFile; fileRef = B48126FCBDD6D3A6A2DCD54A /* Preset.swift */; };
+		AC740571941EC59666D1FD49 /* BoundaryIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 152CD53AD2109E9BA3F0A547 /* BoundaryIntegrationTests.swift */; };
+		AE72E2C4D87FC6B84A8392AF /* SMCKit in Frameworks */ = {isa = PBXBuildFile; productRef = C63E70BF0D43D0FB36BE295B /* SMCKit */; };
+		AF29EE087F3B8C99E9EE3626 /* FanCommandPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */; };
+		AF594EBBB626F2E9895137E1 /* FanCurveGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6DB6FC10E7B175FFC57978 /* FanCurveGuidance.swift */; };
+		B088D5F1F7007132E73AC3D0 /* DashboardTelemetryPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E0FC0994E7E15988AEA305 /* DashboardTelemetryPresentation.swift */; };
+		B204A5ECA1257F3D2D760167 /* DashboardConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB7E40E687AC701EA81A613 /* DashboardConnectionTests.swift */; };
+		B2DEF55256E1A7E1A08BED6B /* io.pelagia.eirlo.smcfanhelper.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8945DFDB7FD5DD862A67A8C3 /* io.pelagia.eirlo.smcfanhelper.plist */; };
+		B38426FEB594261330BDE9BF /* SMCTemperatureReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF5B1AD808F912A8E8C72C18 /* SMCTemperatureReader.swift */; };
+		B45211501E705AC622FFD4B0 /* TelemetryMonitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE64BC35B577F9C82A35B8F4 /* TelemetryMonitoring.swift */; };
+		B62F60D4B284A0B916DDA66D /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F936C8355F78929EA43A4DF /* MenuBarView.swift */; };
+		B7AAF58814F9B5A63897D85E /* DashboardController+ControlRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A8FA283D0C48EB04B44A16 /* DashboardController+ControlRequests.swift */; };
+		B83111779415035367B396BA /* EirloDashboard.app in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 9B062170D17348B47E45B812 /* EirloDashboard.app */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B87FFFD525196D8AE404EF8F /* FanCommandPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */; };
+		C0741ED7EB48252A6E4BB20C /* FanCommandPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */; };
+		C23DCD94A4DEF33978B9F33F /* ControlRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C665918E4792B8BFDB25BC59 /* ControlRecoveryTests.swift */; };
+		C43233FDA9373643ACBCBD26 /* CurvesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C0081F7D65CC9CBA6BDF90 /* CurvesScreen.swift */; };
+		C48F3FE167668B56172178AE /* NativePresetMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EE06A08DF26C6152560E0B /* NativePresetMenuController.swift */; };
+		C68D3207320B4E2583685B40 /* TemperaturePreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C0B1CB106B725EF5E884747 /* TemperaturePreferencesTests.swift */; };
+		CB4A53DD9B37ACA3CEFA4FC9 /* FanControlEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CF85AC6FFF9654EBEBEF4FB /* FanControlEngine.swift */; };
+		CE39C689A05902A88994AAB4 /* DashboardSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B2DF6726C694BCCDDB31600 /* DashboardSection.swift */; };
+		CEC51975CC3B1D8B174CAF10 /* PresetTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4341632C1986BEB17FE8A92D /* PresetTile.swift */; };
+		CFEDFE1E87AD898D4FBA1243 /* ApplicationSettingsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 477A92969979D84B224E9C26 /* ApplicationSettingsController.swift */; };
+		D011C3E4DB99B5FF4359AA3F /* SelectionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF5B050C8F81D37307EA8C2 /* SelectionMenu.swift */; };
+		D473295979517D04BE5D5A6A /* FanCommandCadence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB0E97C0437DB74D3A7F73C /* FanCommandCadence.swift */; };
+		D5C5E27D4459FAF6395BD5FD /* PresentationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AB9B928BD8BFAB86478B1F /* PresentationModels.swift */; };
+		D5E69AB4BD74286E1B939381 /* FanCurveValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31672806D640FFC57E34622 /* FanCurveValidator.swift */; };
+		D60F59ADA5C558F78F1DBD5E /* DashboardController+Lifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06BC8E7D755C717229919A0C /* DashboardController+Lifecycle.swift */; };
+		D6D4F23A83A02928F2DDD9E7 /* ThermalSourceResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E98B546BFA14838959A3CD /* ThermalSourceResolver.swift */; };
+		D81C6C06A3DEFD276F0F2A40 /* ControllerPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D307A4263E72FC8FB26BF9 /* ControllerPresentationTests.swift */; };
+		D886E380C7F15245372D2764 /* HelperProcessWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97108EC6F9F5FFDE137BDD3A /* HelperProcessWatchdog.swift */; };
+		D9DB659AB237A3B16C1BACD0 /* SMCFanTelemetryReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA036368239B2E830490C6D3 /* SMCFanTelemetryReader.swift */; };
+		DBC6880052EC50C7F2E48185 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 0250481C53A238898FD05E1C /* LICENSE */; };
+		DBFDA29FCB083625419A522C /* PresetRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8248BEA144C0B2B035EE0169 /* PresetRepository.swift */; };
+		DC289294679539F92E0A2023 /* DashboardController+Monitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE10077C2FFE887F2331B9FA /* DashboardController+Monitoring.swift */; };
+		DCCBA58D8BE69F73699900BD /* WatchdogMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACCDAF2EB30870F662B5D3B /* WatchdogMonitor.swift */; };
+		DE16C881762F615E85E04EB4 /* TelemetryMonitoring.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE64BC35B577F9C82A35B8F4 /* TelemetryMonitoring.swift */; };
+		DE994715B92BDD1B8FD59B84 /* HelperFanHardware.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99FEFF19A2F155E7C469CC31 /* HelperFanHardware.swift */; };
+		DEEB11A7363153637C88FAD2 /* SMCKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2BF6CBF05B78EA5F1E49D65E /* SMCKit */; };
+		E1C90119CF9E871E01ADB655 /* FanCurveChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7CD5197085CE1AB43BFE6A /* FanCurveChart.swift */; };
+		E3EF95187DC4C407971CC750 /* PerformanceAndSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEED406B30506B0DE350E2AD /* PerformanceAndSmokeTests.swift */; };
+		E494470C75DBAB045891DC5A /* FanCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE465C8253BCF93F5B18C27D /* FanCurve.swift */; };
+		E502D3E9A0773F24760FFEB0 /* DashboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CCD3EE7561BE2071E0875A /* DashboardController.swift */; };
+		E5BBB5535835056DCDE61155 /* ControllerFailureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FE84F874DF057CC0BD5CC3F /* ControllerFailureTests.swift */; };
+		E6A333424410DBB76690A68C /* DashboardCoordinators.swift in Sources */ = {isa = PBXBuildFile; fileRef = E294B93D7B851D808DD6F2E4 /* DashboardCoordinators.swift */; };
+		E6DB31484EC82642D9A8AF41 /* DashboardTelemetryPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0E0FC0994E7E15988AEA305 /* DashboardTelemetryPresentation.swift */; };
+		E8880289CE593FE3F6419744 /* HelperSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1873E9F7A71425F76A683F23 /* HelperSafetyTests.swift */; };
+		E8F66601A8DB9EAD312D22C8 /* NativeMenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAF8C315242C06BBB160F4A /* NativeMenuBarController.swift */; };
+		EAF2EC00BA5AB115E2EC1ED1 /* PresetMenuRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D899172C76737603542AB6F /* PresetMenuRowView.swift */; };
+		EB8DF8EC9EF7A4E4F8B0B332 /* WatchdogProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */; };
+		ECA967FC20B3EB8DCE4849F6 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F936C8355F78929EA43A4DF /* MenuBarView.swift */; };
+		ED661911E1908D8AE2C8F067 /* DashboardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1012B37BCD7DE2A480DCFBCE /* DashboardState.swift */; };
+		EFF3B379ABEBE33D090B1032 /* TemperaturePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59DF6DDE2363D423BA10C3C /* TemperaturePreferences.swift */; };
+		F02AC951F2ABB6AB6FFC95D6 /* DashboardController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3CCD3EE7561BE2071E0875A /* DashboardController.swift */; };
+		F119A570AF21D23A260E7332 /* EirloApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6065D03737C1801F3189AF1 /* EirloApp.swift */; };
+		F1244586B58180BC0366B92C /* DashboardEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1889C96E79B6C61D2FE47A3C /* DashboardEndpoint.swift */; };
+		F1D8381D34CF81DE3DBEED94 /* DashboardChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F78BCEC3BD5E94E79BE5125F /* DashboardChannel.swift */; };
+		F384F4EF621DE61B46D274F8 /* DashboardRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0891DA16D37071A3592401E5 /* DashboardRemote.swift */; };
+		F53A3DA3FEA3B76CB67EE322 /* EnergyPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED00EA5EE2DC7EE177CBFB1 /* EnergyPolicyTests.swift */; };
+		F5722305ED8AE1B54FA2957A /* EirloFanXPCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 781C66A65A464E60BAA079A4 /* EirloFanXPCClient.swift */; };
+		F6E131DAC491D3B34AF8E2E5 /* SMCFanKit in Frameworks */ = {isa = PBXBuildFile; productRef = A77B8618F47613EDBF360ADD /* SMCFanKit */; };
+		F75FA4337A4FB2F98C4D2BA2 /* ThermalSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E86CDCAFB27460827EFD487 /* ThermalSource.swift */; };
+		F85935A7D089413C24F511EA /* ThermalSourcePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960E7E63DE6447B554C92C5F /* ThermalSourcePicker.swift */; };
+		F8A1B2E2F453D871DDED59D3 /* DashboardFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFE53288E3353924F05697D /* DashboardFunctionalTests.swift */; };
+		FC2B2E8F41CF7E14F85A43C4 /* TemperaturePreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59DF6DDE2363D423BA10C3C /* TemperaturePreferences.swift */; };
+		FEAC39DA786A3108DEBF6077 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D6F47CED116831E8F01640A /* main.swift */; };
+		FF921DF7CB2D90CE400D239A /* WatchdogMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACCDAF2EB30870F662B5D3B /* WatchdogMonitor.swift */; };
+		FFC40981A14FD26F9C21D9D7 /* FanSafetyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18DFB13DDFC253D87F4CA3B4 /* FanSafetyPolicy.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		48C9819AB333EAEE7E67F130 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DDD6FB295498961134B07C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5AD5E61D0E60FB6B802FD249;
+			remoteInfo = EirloWatchdog;
+		};
+		50F9CFFED6A0C3A251F07529 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DDD6FB295498961134B07C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 819746BCC6425891873703A0;
+			remoteInfo = Eirlo;
+		};
+		64CE0C0E1E31F51298881B51 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DDD6FB295498961134B07C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF57F176D185EFEFE92E29AA;
+			remoteInfo = io.pelagia.eirlo.smcfanhelper;
+		};
+		82F18B2D3D7D14E9AC8FFC77 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DDD6FB295498961134B07C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 819746BCC6425891873703A0;
+			remoteInfo = Eirlo;
+		};
+		FCE168344B838F96538C1B26 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4DDD6FB295498961134B07C6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 78F4A44CAA29101F6E3E46BC;
+			remoteInfo = EirloDashboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D4022C9BE5C3C5ACDFE9361F /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Helpers;
+			dstSubfolderSpec = 1;
+			files = (
+				B83111779415035367B396BA /* EirloDashboard.app in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		00E3CE5DD62D3A70EA72CCF5 /* AppleHIDTemperatureBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppleHIDTemperatureBridge.h; sourceTree = "<group>"; };
+		0250481C53A238898FD05E1C /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		03AB9B928BD8BFAB86478B1F /* PresentationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationModels.swift; sourceTree = "<group>"; };
+		03D1F704D5A37BEB03190621 /* CurrentCurveTargetOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentCurveTargetOverlay.swift; sourceTree = "<group>"; };
+		06BC8E7D755C717229919A0C /* DashboardController+Lifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+Lifecycle.swift"; sourceTree = "<group>"; };
+		0891DA16D37071A3592401E5 /* DashboardRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardRemote.swift; sourceTree = "<group>"; };
+		0A0C6D01E7B3D5BCB9BD2EA0 /* io.pelagia.eirlo.smcfanhelper */ = {isa = PBXFileReference; includeInIndex = 0; path = io.pelagia.eirlo.smcfanhelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B2DF6726C694BCCDDB31600 /* DashboardSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardSection.swift; sourceTree = "<group>"; };
+		0D6F47CED116831E8F01640A /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		0D899172C76737603542AB6F /* PresetMenuRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetMenuRowView.swift; sourceTree = "<group>"; };
+		0E09E7D24D86C63ED8C3EE1C /* DashboardMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardMessages.swift; sourceTree = "<group>"; };
+		1012B37BCD7DE2A480DCFBCE /* DashboardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardState.swift; sourceTree = "<group>"; };
+		13F8BCF3484A846158CB4570 /* Helper-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Helper-Info.plist"; sourceTree = "<group>"; };
+		14039153C1C8F639CD457F8E /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		152CD53AD2109E9BA3F0A547 /* BoundaryIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoundaryIntegrationTests.swift; sourceTree = "<group>"; };
+		1697014D14A8315A5EC21E32 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		180C24E009DD4E8607F30BF0 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		1873E9F7A71425F76A683F23 /* HelperSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperSafetyTests.swift; sourceTree = "<group>"; };
+		1889C96E79B6C61D2FE47A3C /* DashboardEndpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEndpoint.swift; sourceTree = "<group>"; };
+		18DFB13DDFC253D87F4CA3B4 /* FanSafetyPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanSafetyPolicy.swift; sourceTree = "<group>"; };
+		18EE06A08DF26C6152560E0B /* NativePresetMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePresetMenuController.swift; sourceTree = "<group>"; };
+		1A179CB6F34E2797C2F8F3F0 /* AppLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
+		1AF5B050C8F81D37307EA8C2 /* SelectionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionMenu.swift; sourceTree = "<group>"; };
+		1C649A63D58CDD7D24930CDF /* FanControlRequestQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanControlRequestQueue.swift; sourceTree = "<group>"; };
+		1C827F49AF4BAEF05BA96073 /* WatchdogLog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatchdogLog.h; sourceTree = "<group>"; };
+		1CF85AC6FFF9654EBEBEF4FB /* FanControlEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanControlEngine.swift; sourceTree = "<group>"; };
+		1F85EE97001395C566C25C0A /* Fan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fan.swift; sourceTree = "<group>"; };
+		23400B741224F3B40386F4A0 /* ClientIdentityValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientIdentityValidatorTests.swift; sourceTree = "<group>"; };
+		26031DE4AF7A197B515AEEB9 /* MenuFanSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuFanSlider.swift; sourceTree = "<group>"; };
+		27501A877B295BA26B1FA2E5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		29A8FA283D0C48EB04B44A16 /* DashboardController+ControlRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+ControlRequests.swift"; sourceTree = "<group>"; };
+		2D1EEF21C5E9199B7F4ABE5C /* AppComposition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppComposition.swift; sourceTree = "<group>"; };
+		2E20157144BDF6FD11E72996 /* EntityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityTests.swift; sourceTree = "<group>"; };
+		2EB7E40E687AC701EA81A613 /* DashboardConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardConnectionTests.swift; sourceTree = "<group>"; };
+		2F03BF3E0E0ED98097AFECA5 /* LifecycleReliabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleReliabilityTests.swift; sourceTree = "<group>"; };
+		3260319C3505AFDFF95FF127 /* TemperatureReadingContinuity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureReadingContinuity.swift; sourceTree = "<group>"; };
+		370C668466630F99FA2DB57B /* FanCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCard.swift; sourceTree = "<group>"; };
+		382A988114A13347E4AF9DC0 /* SafetyBranchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafetyBranchTests.swift; sourceTree = "<group>"; };
+		3B7CD5197085CE1AB43BFE6A /* FanCurveChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCurveChart.swift; sourceTree = "<group>"; };
+		3BFE53288E3353924F05697D /* DashboardFunctionalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardFunctionalTests.swift; sourceTree = "<group>"; };
+		3C0B1CB106B725EF5E884747 /* TemperaturePreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperaturePreferencesTests.swift; sourceTree = "<group>"; };
+		3C4BC27D82996F21E9C6BE6C /* MenuTemperatureLayoutEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuTemperatureLayoutEditor.swift; sourceTree = "<group>"; };
+		3D74AC3EEE1D3D2DEF079486 /* OverviewScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewScreen.swift; sourceTree = "<group>"; };
+		3EB0E97C0437DB74D3A7F73C /* FanCommandCadence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCommandCadence.swift; sourceTree = "<group>"; };
+		3ED5BCEF2FCD1D73DAC12C01 /* DashboardProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardProcess.swift; sourceTree = "<group>"; };
+		3EE65E2176748182E5653B80 /* HelperRecoveryWatchdog */ = {isa = PBXFileReference; includeInIndex = 0; path = HelperRecoveryWatchdog; sourceTree = BUILT_PRODUCTS_DIR; };
+		4341632C1986BEB17FE8A92D /* PresetTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetTile.swift; sourceTree = "<group>"; };
+		449488C86396F05A76AAC1F5 /* RealHardwareIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealHardwareIntegrationTests.swift; sourceTree = "<group>"; };
+		46A8B6F4A9A0DF43BAE40A7E /* DashboardController+FanControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+FanControl.swift"; sourceTree = "<group>"; };
+		46C881C5B9FA4BA59E803221 /* DashboardPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPage.swift; sourceTree = "<group>"; };
+		477A92969979D84B224E9C26 /* ApplicationSettingsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationSettingsController.swift; sourceTree = "<group>"; };
+		47D307A4263E72FC8FB26BF9 /* ControllerPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerPresentationTests.swift; sourceTree = "<group>"; };
+		4A6C3D3540B8DB9DA1EAF600 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		4C680807F55E7A0C64F88D5A /* EirloUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EirloUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D5550860EF54E6E3C97232E /* AboutScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutScreen.swift; sourceTree = "<group>"; };
+		4F6DB6FC10E7B175FFC57978 /* FanCurveGuidance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCurveGuidance.swift; sourceTree = "<group>"; };
+		5A0191851387FDE156939AAB /* SensorsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorsScreen.swift; sourceTree = "<group>"; };
+		5A873E77B824A493BDB13E0D /* HardwareGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareGateway.swift; sourceTree = "<group>"; };
+		5CBE5A921267A30FB61F224F /* SystemHardwareGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemHardwareGateway.swift; sourceTree = "<group>"; };
+		5E52CEBE3B8BC595A2D52057 /* Eirlo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Eirlo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FE84F874DF057CC0BD5CC3F /* ControllerFailureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerFailureTests.swift; sourceTree = "<group>"; };
+		6E86CDCAFB27460827EFD487 /* ThermalSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSource.swift; sourceTree = "<group>"; };
+		6FEFEEFADD56AF6270649335 /* TestHardwareGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHardwareGateway.swift; sourceTree = "<group>"; };
+		72819A5E1A2D9F9568C61DF5 /* DashboardController+Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+Presentation.swift"; sourceTree = "<group>"; };
+		741B9A40C3E61A852D80222C /* FanCurveEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCurveEvaluator.swift; sourceTree = "<group>"; };
+		75DEAA03F5527D9318E0A1F2 /* ControlUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlUnitTests.swift; sourceTree = "<group>"; };
+		781C66A65A464E60BAA079A4 /* EirloFanXPCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EirloFanXPCClient.swift; sourceTree = "<group>"; };
+		792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientIdentityValidator.swift; sourceTree = "<group>"; };
+		8248BEA144C0B2B035EE0169 /* PresetRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetRepository.swift; sourceTree = "<group>"; };
+		856B553AE6DF5CEEB24B1F90 /* DashboardController+TelemetryDemand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+TelemetryDemand.swift"; sourceTree = "<group>"; };
+		8945DFDB7FD5DD862A67A8C3 /* io.pelagia.eirlo.smcfanhelper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = io.pelagia.eirlo.smcfanhelper.plist; sourceTree = "<group>"; };
+		8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchdogProtocol.swift; sourceTree = "<group>"; };
+		8EAAA3CE386044ABE850EFD1 /* AppleHIDTemperatureBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppleHIDTemperatureBridge.m; sourceTree = "<group>"; };
+		8F936C8355F78929EA43A4DF /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		960E7E63DE6447B554C92C5F /* ThermalSourcePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSourcePicker.swift; sourceTree = "<group>"; };
+		97108EC6F9F5FFDE137BDD3A /* HelperProcessWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperProcessWatchdog.swift; sourceTree = "<group>"; };
+		98C292E0F806583F6ACF62BF /* EirloWatchdog */ = {isa = PBXFileReference; includeInIndex = 0; path = EirloWatchdog; sourceTree = BUILT_PRODUCTS_DIR; };
+		98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCommandPolicy.swift; sourceTree = "<group>"; };
+		99FEFF19A2F155E7C469CC31 /* HelperFanHardware.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperFanHardware.swift; sourceTree = "<group>"; };
+		9B062170D17348B47E45B812 /* EirloDashboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EirloDashboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9BBE5237FF19A619DB919875 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		9CAB60D2F77B0245F5151AD5 /* XPCClientIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPCClientIntegrationTests.swift; sourceTree = "<group>"; };
+		9D9341873625697DB87C799C /* SettingsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSection.swift; sourceTree = "<group>"; };
+		A1363B5C55975D2633992872 /* EirloUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EirloUITests.swift; sourceTree = "<group>"; };
+		A1DB4E6BD0630C92C45FA8B7 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdPartyNotices.txt; sourceTree = "<group>"; };
+		ABC3EFD4989AE1108FC1B48B /* PersistenceIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceIntegrationTests.swift; sourceTree = "<group>"; };
+		ACC3B8D84CF8085DFDA6960D /* AppLifecycleDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLifecycleDelegate.swift; sourceTree = "<group>"; };
+		AD2F036ACC3F56E2BE6E22D0 /* NativeThermalSensorReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeThermalSensorReader.swift; sourceTree = "<group>"; };
+		AD3F82970874DC133CB52373 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AED196407DBF7DF6EA8FF50E /* WindowTelemetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTelemetryTests.swift; sourceTree = "<group>"; };
+		B3A57C83E9385D43D2CD54CD /* FanControlProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanControlProgress.swift; sourceTree = "<group>"; };
+		B3CCD3EE7561BE2071E0875A /* DashboardController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardController.swift; sourceTree = "<group>"; };
+		B48126FCBDD6D3A6A2DCD54A /* Preset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preset.swift; sourceTree = "<group>"; };
+		B52D23B7DBDB8A12BCD4AC01 /* MenuBarComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarComponents.swift; sourceTree = "<group>"; };
+		B8041449DA03E2C3C41A516F /* TelemetryPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryPresentationTests.swift; sourceTree = "<group>"; };
+		BE10077C2FFE887F2331B9FA /* DashboardController+Monitoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+Monitoring.swift"; sourceTree = "<group>"; };
+		BEED406B30506B0DE350E2AD /* PerformanceAndSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceAndSmokeTests.swift; sourceTree = "<group>"; };
+		C0E0FC0994E7E15988AEA305 /* DashboardTelemetryPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardTelemetryPresentation.swift; sourceTree = "<group>"; };
+		C665918E4792B8BFDB25BC59 /* ControlRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlRecoveryTests.swift; sourceTree = "<group>"; };
+		CB896015D2A35A58DAA12F79 /* EirloFanControlService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EirloFanControlService.swift; sourceTree = "<group>"; };
+		CE64BC35B577F9C82A35B8F4 /* TelemetryMonitoring.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryMonitoring.swift; sourceTree = "<group>"; };
+		CED00EA5EE2DC7EE177CBFB1 /* EnergyPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnergyPolicyTests.swift; sourceTree = "<group>"; };
+		CF59F153A2598A67A77CA89F /* Eirlo-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Eirlo-Bridging-Header.h"; sourceTree = "<group>"; };
+		D152BAAB8F04F4A03A1113D6 /* EirloTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EirloTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D5D72BED21DFAEEE3AEF2CA1 /* Sensor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sensor.swift; sourceTree = "<group>"; };
+		D6C025A76178BB9C05D15305 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		D8E98B546BFA14838959A3CD /* ThermalSourceResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSourceResolver.swift; sourceTree = "<group>"; };
+		DA397C475B83F88CB8AC0AE2 /* HelperRecoveryFixture */ = {isa = PBXFileReference; includeInIndex = 0; path = HelperRecoveryFixture; sourceTree = BUILT_PRODUCTS_DIR; };
+		DACCDAF2EB30870F662B5D3B /* WatchdogMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchdogMonitor.swift; sourceTree = "<group>"; };
+		DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EirloFanHelperProtocol.swift; sourceTree = "<group>"; };
+		DCAF8C315242C06BBB160F4A /* NativeMenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMenuBarController.swift; sourceTree = "<group>"; };
+		DE357FDD9774C00BAEC104CD /* TelemetryDemandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryDemandTests.swift; sourceTree = "<group>"; };
+		DE465C8253BCF93F5B18C27D /* FanCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCurve.swift; sourceTree = "<group>"; };
+		DF5B1AD808F912A8E8C72C18 /* SMCTemperatureReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMCTemperatureReader.swift; sourceTree = "<group>"; };
+		E294B93D7B851D808DD6F2E4 /* DashboardCoordinators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardCoordinators.swift; sourceTree = "<group>"; };
+		E29EF44F5F4051145C3E7076 /* AppleSiliconSMCTemperatureSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSiliconSMCTemperatureSupport.swift; sourceTree = "<group>"; };
+		E31672806D640FFC57E34622 /* FanCurveValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanCurveValidator.swift; sourceTree = "<group>"; };
+		E59DF6DDE2363D423BA10C3C /* TemperaturePreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperaturePreferences.swift; sourceTree = "<group>"; };
+		E60CFD15C568E730F4A361B1 /* ThermalSensorDiscoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSensorDiscoveryTests.swift; sourceTree = "<group>"; };
+		E6E8C3C9C27B1D3F60DBF07D /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E8B09F96E8FA0F27340FDE77 /* DashboardController+Profiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+Profiles.swift"; sourceTree = "<group>"; };
+		EACB806002D258123B3747F5 /* SimulatedHardwareGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatedHardwareGateway.swift; sourceTree = "<group>"; };
+		EC2A3F141E3F6191D6741147 /* ThermalSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalSnapshot.swift; sourceTree = "<group>"; };
+		EE007E320330940BA72237D2 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		F0C0081F7D65CC9CBA6BDF90 /* CurvesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurvesScreen.swift; sourceTree = "<group>"; };
+		F6065D03737C1801F3189AF1 /* EirloApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EirloApp.swift; sourceTree = "<group>"; };
+		F78BCEC3BD5E94E79BE5125F /* DashboardChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardChannel.swift; sourceTree = "<group>"; };
+		F88592EC2A4807553AEE64A1 /* CachedSMCReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedSMCReader.swift; sourceTree = "<group>"; };
+		FA036368239B2E830490C6D3 /* SMCFanTelemetryReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMCFanTelemetryReader.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4D2A06F31B962951961F8D44 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				082DE64C7032580A93F07A26 /* Sparkle in Frameworks */,
+				41F65D745C57E83B73FD7BEA /* SMCKit in Frameworks */,
+				F6E131DAC491D3B34AF8E2E5 /* SMCFanKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95DBD9337D5B561946CE0B14 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEEB11A7363153637C88FAD2 /* SMCKit in Frameworks */,
+				0F8B9E41B41967BB848357D4 /* SMCFanKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5F3810FBADEAACA61215CD9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE72E2C4D87FC6B84A8392AF /* SMCKit in Frameworks */,
+				1F5604C658E31101C9BCF3E3 /* SMCFanKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1368058AF2289FA87A13ABFE /* HelperRecoveryWatchdog */ = {
+			isa = PBXGroup;
+			children = (
+				D6C025A76178BB9C05D15305 /* main.swift */,
+			);
+			path = HelperRecoveryWatchdog;
+			sourceTree = "<group>";
+		};
+		1DCCCC4921100AB5AB5910F7 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				4D5550860EF54E6E3C97232E /* AboutScreen.swift */,
+				F0C0081F7D65CC9CBA6BDF90 /* CurvesScreen.swift */,
+				3D74AC3EEE1D3D2DEF079486 /* OverviewScreen.swift */,
+				5A0191851387FDE156939AAB /* SensorsScreen.swift */,
+				180C24E009DD4E8607F30BF0 /* SettingsScreen.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		2A4D82DEF567A2974BB0D228 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				1F85EE97001395C566C25C0A /* Fan.swift */,
+				DE465C8253BCF93F5B18C27D /* FanCurve.swift */,
+				B48126FCBDD6D3A6A2DCD54A /* Preset.swift */,
+				D5D72BED21DFAEEE3AEF2CA1 /* Sensor.swift */,
+				EC2A3F141E3F6191D6741147 /* ThermalSnapshot.swift */,
+				6E86CDCAFB27460827EFD487 /* ThermalSource.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		44FC10FAC27343F0D68059A1 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4A6C3D3540B8DB9DA1EAF600 /* Debug.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		4A8BAE089F76687402E16B09 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				8248BEA144C0B2B035EE0169 /* PresetRepository.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		61DB6703C48A8D9E05430149 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				FBCD8B5F9FF6034E7F63B647 /* HelperRecovery */,
+				1368058AF2289FA87A13ABFE /* HelperRecoveryWatchdog */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		7080992B9D669214AA0813ED /* Scripts */ = {
+			isa = PBXGroup;
+			children = (
+				61DB6703C48A8D9E05430149 /* Fixtures */,
+			);
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+		71C206DE0AE040A93886A0A7 /* FanWatchdog */ = {
+			isa = PBXGroup;
+			children = (
+				EE007E320330940BA72237D2 /* main.swift */,
+				1C827F49AF4BAEF05BA96073 /* WatchdogLog.h */,
+				DACCDAF2EB30870F662B5D3B /* WatchdogMonitor.swift */,
+				8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */,
+			);
+			path = FanWatchdog;
+			sourceTree = "<group>";
+		};
+		765BEF304E18943723FC1B01 = {
+			isa = PBXGroup;
+			children = (
+				44FC10FAC27343F0D68059A1 /* Config */,
+				A89937ED92F7F3FFD226B351 /* Eirlo */,
+				81DB6B874C494F40BAB8B1EC /* EirloTests */,
+				B6641D4630D0D90D12135C96 /* EirloUITests */,
+				CD333FD675ED576D7BC20CB1 /* FanHelper */,
+				71C206DE0AE040A93886A0A7 /* FanWatchdog */,
+				7080992B9D669214AA0813ED /* Scripts */,
+				D71B1F34CB0FA94E74E27563 /* SharedSMC */,
+				0250481C53A238898FD05E1C /* LICENSE */,
+				E7C441F1914FC6F0EAF1CB3D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7E6DE4D4D454D4E20A2B2E16 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1DB4E6BD0630C92C45FA8B7 /* ThirdPartyNotices.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		81DB6B874C494F40BAB8B1EC /* EirloTests */ = {
+			isa = PBXGroup;
+			children = (
+				152CD53AD2109E9BA3F0A547 /* BoundaryIntegrationTests.swift */,
+				23400B741224F3B40386F4A0 /* ClientIdentityValidatorTests.swift */,
+				5FE84F874DF057CC0BD5CC3F /* ControllerFailureTests.swift */,
+				47D307A4263E72FC8FB26BF9 /* ControllerPresentationTests.swift */,
+				C665918E4792B8BFDB25BC59 /* ControlRecoveryTests.swift */,
+				75DEAA03F5527D9318E0A1F2 /* ControlUnitTests.swift */,
+				2EB7E40E687AC701EA81A613 /* DashboardConnectionTests.swift */,
+				3BFE53288E3353924F05697D /* DashboardFunctionalTests.swift */,
+				CED00EA5EE2DC7EE177CBFB1 /* EnergyPolicyTests.swift */,
+				2E20157144BDF6FD11E72996 /* EntityTests.swift */,
+				1873E9F7A71425F76A683F23 /* HelperSafetyTests.swift */,
+				2F03BF3E0E0ED98097AFECA5 /* LifecycleReliabilityTests.swift */,
+				BEED406B30506B0DE350E2AD /* PerformanceAndSmokeTests.swift */,
+				ABC3EFD4989AE1108FC1B48B /* PersistenceIntegrationTests.swift */,
+				449488C86396F05A76AAC1F5 /* RealHardwareIntegrationTests.swift */,
+				382A988114A13347E4AF9DC0 /* SafetyBranchTests.swift */,
+				DE357FDD9774C00BAEC104CD /* TelemetryDemandTests.swift */,
+				B8041449DA03E2C3C41A516F /* TelemetryPresentationTests.swift */,
+				3C0B1CB106B725EF5E884747 /* TemperaturePreferencesTests.swift */,
+				6FEFEEFADD56AF6270649335 /* TestHardwareGateway.swift */,
+				E60CFD15C568E730F4A361B1 /* ThermalSensorDiscoveryTests.swift */,
+				AED196407DBF7DF6EA8FF50E /* WindowTelemetryTests.swift */,
+				9CAB60D2F77B0245F5151AD5 /* XPCClientIntegrationTests.swift */,
+			);
+			path = EirloTests;
+			sourceTree = "<group>";
+		};
+		83EAD314A394E68336C5765C /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				F78BCEC3BD5E94E79BE5125F /* DashboardChannel.swift */,
+				1889C96E79B6C61D2FE47A3C /* DashboardEndpoint.swift */,
+				0E09E7D24D86C63ED8C3EE1C /* DashboardMessages.swift */,
+				3ED5BCEF2FCD1D73DAC12C01 /* DashboardProcess.swift */,
+				0891DA16D37071A3592401E5 /* DashboardRemote.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		88849FFB925EF1DD1F9BE2FD /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				BDE93D3FAE1885E4E9E1B6B7 /* Components */,
+				1DCCCC4921100AB5AB5910F7 /* Screens */,
+				477A92969979D84B224E9C26 /* ApplicationSettingsController.swift */,
+				ACC3B8D84CF8085DFDA6960D /* AppLifecycleDelegate.swift */,
+				0B2DF6726C694BCCDDB31600 /* DashboardSection.swift */,
+				9BBE5237FF19A619DB919875 /* DashboardView.swift */,
+				8F936C8355F78929EA43A4DF /* MenuBarView.swift */,
+				DCAF8C315242C06BBB160F4A /* NativeMenuBarController.swift */,
+				18EE06A08DF26C6152560E0B /* NativePresetMenuController.swift */,
+				03AB9B928BD8BFAB86478B1F /* PresentationModels.swift */,
+				E59DF6DDE2363D423BA10C3C /* TemperaturePreferences.swift */,
+				E6E8C3C9C27B1D3F60DBF07D /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		A89937ED92F7F3FFD226B351 /* Eirlo */ = {
+			isa = PBXGroup;
+			children = (
+				A906007FBB62D064CB962DAF /* Boundaries */,
+				DEEE1DFD7C26D27E15511697 /* Controls */,
+				2A4D82DEF567A2974BB0D228 /* Entities */,
+				7E6DE4D4D454D4E20A2B2E16 /* Resources */,
+				2D1EEF21C5E9199B7F4ABE5C /* AppComposition.swift */,
+				1A179CB6F34E2797C2F8F3F0 /* AppLog.swift */,
+				27501A877B295BA26B1FA2E5 /* Assets.xcassets */,
+				CF59F153A2598A67A77CA89F /* Eirlo-Bridging-Header.h */,
+				F6065D03737C1801F3189AF1 /* EirloApp.swift */,
+				AD3F82970874DC133CB52373 /* Info.plist */,
+			);
+			path = Eirlo;
+			sourceTree = "<group>";
+		};
+		A906007FBB62D064CB962DAF /* Boundaries */ = {
+			isa = PBXGroup;
+			children = (
+				83EAD314A394E68336C5765C /* Dashboard */,
+				DD40E7EE19CD5DD8521AA1AC /* Hardware */,
+				4A8BAE089F76687402E16B09 /* Persistence */,
+				88849FFB925EF1DD1F9BE2FD /* UI */,
+			);
+			path = Boundaries;
+			sourceTree = "<group>";
+		};
+		B6641D4630D0D90D12135C96 /* EirloUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A1363B5C55975D2633992872 /* EirloUITests.swift */,
+			);
+			path = EirloUITests;
+			sourceTree = "<group>";
+		};
+		BDE93D3FAE1885E4E9E1B6B7 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				03D1F704D5A37BEB03190621 /* CurrentCurveTargetOverlay.swift */,
+				46C881C5B9FA4BA59E803221 /* DashboardPage.swift */,
+				370C668466630F99FA2DB57B /* FanCard.swift */,
+				B3A57C83E9385D43D2CD54CD /* FanControlProgress.swift */,
+				3B7CD5197085CE1AB43BFE6A /* FanCurveChart.swift */,
+				4F6DB6FC10E7B175FFC57978 /* FanCurveGuidance.swift */,
+				B52D23B7DBDB8A12BCD4AC01 /* MenuBarComponents.swift */,
+				26031DE4AF7A197B515AEEB9 /* MenuFanSlider.swift */,
+				3C4BC27D82996F21E9C6BE6C /* MenuTemperatureLayoutEditor.swift */,
+				0D899172C76737603542AB6F /* PresetMenuRowView.swift */,
+				4341632C1986BEB17FE8A92D /* PresetTile.swift */,
+				1AF5B050C8F81D37307EA8C2 /* SelectionMenu.swift */,
+				9D9341873625697DB87C799C /* SettingsSection.swift */,
+				1697014D14A8315A5EC21E32 /* SidebarView.swift */,
+				CE64BC35B577F9C82A35B8F4 /* TelemetryMonitoring.swift */,
+				960E7E63DE6447B554C92C5F /* ThermalSourcePicker.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		CD333FD675ED576D7BC20CB1 /* FanHelper */ = {
+			isa = PBXGroup;
+			children = (
+				792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */,
+				CB896015D2A35A58DAA12F79 /* EirloFanControlService.swift */,
+				13F8BCF3484A846158CB4570 /* Helper-Info.plist */,
+				99FEFF19A2F155E7C469CC31 /* HelperFanHardware.swift */,
+				97108EC6F9F5FFDE137BDD3A /* HelperProcessWatchdog.swift */,
+				8945DFDB7FD5DD862A67A8C3 /* io.pelagia.eirlo.smcfanhelper.plist */,
+				0D6F47CED116831E8F01640A /* main.swift */,
+			);
+			path = FanHelper;
+			sourceTree = "<group>";
+		};
+		D71B1F34CB0FA94E74E27563 /* SharedSMC */ = {
+			isa = PBXGroup;
+			children = (
+				DC6A3F52340B61E1D5BE86F2 /* EirloFanHelperProtocol.swift */,
+				98C4BA2F0E003B1EBB587E9D /* FanCommandPolicy.swift */,
+			);
+			path = SharedSMC;
+			sourceTree = "<group>";
+		};
+		DD40E7EE19CD5DD8521AA1AC /* Hardware */ = {
+			isa = PBXGroup;
+			children = (
+				00E3CE5DD62D3A70EA72CCF5 /* AppleHIDTemperatureBridge.h */,
+				8EAAA3CE386044ABE850EFD1 /* AppleHIDTemperatureBridge.m */,
+				E29EF44F5F4051145C3E7076 /* AppleSiliconSMCTemperatureSupport.swift */,
+				F88592EC2A4807553AEE64A1 /* CachedSMCReader.swift */,
+				781C66A65A464E60BAA079A4 /* EirloFanXPCClient.swift */,
+				5A873E77B824A493BDB13E0D /* HardwareGateway.swift */,
+				AD2F036ACC3F56E2BE6E22D0 /* NativeThermalSensorReader.swift */,
+				EACB806002D258123B3747F5 /* SimulatedHardwareGateway.swift */,
+				FA036368239B2E830490C6D3 /* SMCFanTelemetryReader.swift */,
+				DF5B1AD808F912A8E8C72C18 /* SMCTemperatureReader.swift */,
+				5CBE5A921267A30FB61F224F /* SystemHardwareGateway.swift */,
+				3260319C3505AFDFF95FF127 /* TemperatureReadingContinuity.swift */,
+			);
+			path = Hardware;
+			sourceTree = "<group>";
+		};
+		DEEE1DFD7C26D27E15511697 /* Controls */ = {
+			isa = PBXGroup;
+			children = (
+				B3CCD3EE7561BE2071E0875A /* DashboardController.swift */,
+				29A8FA283D0C48EB04B44A16 /* DashboardController+ControlRequests.swift */,
+				46A8B6F4A9A0DF43BAE40A7E /* DashboardController+FanControl.swift */,
+				06BC8E7D755C717229919A0C /* DashboardController+Lifecycle.swift */,
+				BE10077C2FFE887F2331B9FA /* DashboardController+Monitoring.swift */,
+				72819A5E1A2D9F9568C61DF5 /* DashboardController+Presentation.swift */,
+				E8B09F96E8FA0F27340FDE77 /* DashboardController+Profiles.swift */,
+				856B553AE6DF5CEEB24B1F90 /* DashboardController+TelemetryDemand.swift */,
+				E294B93D7B851D808DD6F2E4 /* DashboardCoordinators.swift */,
+				1012B37BCD7DE2A480DCFBCE /* DashboardState.swift */,
+				C0E0FC0994E7E15988AEA305 /* DashboardTelemetryPresentation.swift */,
+				3EB0E97C0437DB74D3A7F73C /* FanCommandCadence.swift */,
+				1CF85AC6FFF9654EBEBEF4FB /* FanControlEngine.swift */,
+				1C649A63D58CDD7D24930CDF /* FanControlRequestQueue.swift */,
+				741B9A40C3E61A852D80222C /* FanCurveEvaluator.swift */,
+				E31672806D640FFC57E34622 /* FanCurveValidator.swift */,
+				18DFB13DDFC253D87F4CA3B4 /* FanSafetyPolicy.swift */,
+				D8E98B546BFA14838959A3CD /* ThermalSourceResolver.swift */,
+			);
+			path = Controls;
+			sourceTree = "<group>";
+		};
+		E7C441F1914FC6F0EAF1CB3D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E52CEBE3B8BC595A2D52057 /* Eirlo.app */,
+				9B062170D17348B47E45B812 /* EirloDashboard.app */,
+				D152BAAB8F04F4A03A1113D6 /* EirloTests.xctest */,
+				4C680807F55E7A0C64F88D5A /* EirloUITests.xctest */,
+				98C292E0F806583F6ACF62BF /* EirloWatchdog */,
+				DA397C475B83F88CB8AC0AE2 /* HelperRecoveryFixture */,
+				3EE65E2176748182E5653B80 /* HelperRecoveryWatchdog */,
+				0A0C6D01E7B3D5BCB9BD2EA0 /* io.pelagia.eirlo.smcfanhelper */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FBCD8B5F9FF6034E7F63B647 /* HelperRecovery */ = {
+			isa = PBXGroup;
+			children = (
+				14039153C1C8F639CD457F8E /* main.swift */,
+			);
+			path = HelperRecovery;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5AD5E61D0E60FB6B802FD249 /* EirloWatchdog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 133A2C4B9731B68F263F94C3 /* Build configuration list for PBXNativeTarget "EirloWatchdog" */;
+			buildPhases = (
+				10A3F900E84493550DA1D144 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EirloWatchdog;
+			packageProductDependencies = (
+			);
+			productName = EirloWatchdog;
+			productReference = 98C292E0F806583F6ACF62BF /* EirloWatchdog */;
+			productType = "com.apple.product-type.tool";
+		};
+		78F4A44CAA29101F6E3E46BC /* EirloDashboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BD9454703688741F2AE64F7B /* Build configuration list for PBXNativeTarget "EirloDashboard" */;
+			buildPhases = (
+				4A7016C1B01E314CC78D5CEA /* Sources */,
+				52C4564F582DA0BB6A55CCEB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = EirloDashboard;
+			packageProductDependencies = (
+			);
+			productName = EirloDashboard;
+			productReference = 9B062170D17348B47E45B812 /* EirloDashboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7A764D0AA72F22C338D56EE2 /* EirloUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A62DF87DC51442B61E359E76 /* Build configuration list for PBXNativeTarget "EirloUITests" */;
+			buildPhases = (
+				FFA11D380CE8138EBC7CB18D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AFD54F7CD84C1393174DF6FE /* PBXTargetDependency */,
+			);
+			name = EirloUITests;
+			packageProductDependencies = (
+			);
+			productName = EirloUITests;
+			productReference = 4C680807F55E7A0C64F88D5A /* EirloUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		819746BCC6425891873703A0 /* Eirlo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C4D5D90130B47EC21913115 /* Build configuration list for PBXNativeTarget "Eirlo" */;
+			buildPhases = (
+				906A7DDDBC0614D71865AA3E /* Sources */,
+				6F1AFB97FA8E4B2D2555226D /* Resources */,
+				4D2A06F31B962951961F8D44 /* Frameworks */,
+				D4022C9BE5C3C5ACDFE9361F /* Embed Dependencies */,
+				3468A5E143CAF015C3F5AC40 /* Embed privileged fan helper */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B60061DB27DB43DF5B0F9CE /* PBXTargetDependency */,
+				EE4A639CE4ABB84E32688474 /* PBXTargetDependency */,
+			);
+			name = Eirlo;
+			packageProductDependencies = (
+				9696BB95881E97F2549F9494 /* Sparkle */,
+				33DB91A10C5EF473379E9292 /* SMCKit */,
+				A77B8618F47613EDBF360ADD /* SMCFanKit */,
+			);
+			productName = Eirlo;
+			productReference = 5E52CEBE3B8BC595A2D52057 /* Eirlo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		90E494BF489FC8B11D7D916A /* HelperRecoveryWatchdog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9BAD00632C23ECF1CDB868B3 /* Build configuration list for PBXNativeTarget "HelperRecoveryWatchdog" */;
+			buildPhases = (
+				ED9E51E98DE4D268D922D953 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelperRecoveryWatchdog;
+			packageProductDependencies = (
+			);
+			productName = HelperRecoveryWatchdog;
+			productReference = 3EE65E2176748182E5653B80 /* HelperRecoveryWatchdog */;
+			productType = "com.apple.product-type.tool";
+		};
+		D181420BE9E8892F557D8BBE /* EirloTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C25A71C2EFBD7FF38560EF0B /* Build configuration list for PBXNativeTarget "EirloTests" */;
+			buildPhases = (
+				CC26F62AC207B78FC211F1C4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9F6E38BEE8953977041E280 /* PBXTargetDependency */,
+			);
+			name = EirloTests;
+			packageProductDependencies = (
+			);
+			productName = EirloTests;
+			productReference = D152BAAB8F04F4A03A1113D6 /* EirloTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E98C76E1B52CEBE056A6A2F8 /* HelperRecoveryFixture */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D8E8C781CA39DC716BD1421 /* Build configuration list for PBXNativeTarget "HelperRecoveryFixture" */;
+			buildPhases = (
+				E1CAFD15F466F75BD5FBA76B /* Sources */,
+				A5F3810FBADEAACA61215CD9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HelperRecoveryFixture;
+			packageProductDependencies = (
+				C63E70BF0D43D0FB36BE295B /* SMCKit */,
+				370E9D00E1F217C2616749E6 /* SMCFanKit */,
+			);
+			productName = HelperRecoveryFixture;
+			productReference = DA397C475B83F88CB8AC0AE2 /* HelperRecoveryFixture */;
+			productType = "com.apple.product-type.tool";
+		};
+		FF57F176D185EFEFE92E29AA /* io.pelagia.eirlo.smcfanhelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 86AF4C412FCBB48B71A8109B /* Build configuration list for PBXNativeTarget "io.pelagia.eirlo.smcfanhelper" */;
+			buildPhases = (
+				9A054DED73E93CCD086476D8 /* Pin watchdog code hash */,
+				6696BF6BB59076F9635923BC /* Sources */,
+				6D3257D772924ECFF1231D1D /* Resources */,
+				95DBD9337D5B561946CE0B14 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				41BEF0295F7EDE1CB6A00D1D /* PBXTargetDependency */,
+			);
+			name = io.pelagia.eirlo.smcfanhelper;
+			packageProductDependencies = (
+				2BF6CBF05B78EA5F1E49D65E /* SMCKit */,
+				FEAF03E3C85255FFDEEC57CC /* SMCFanKit */,
+			);
+			productName = io.pelagia.eirlo.smcfanhelper;
+			productReference = 0A0C6D01E7B3D5BCB9BD2EA0 /* io.pelagia.eirlo.smcfanhelper */;
+			productType = "com.apple.product-type.tool";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4DDD6FB295498961134B07C6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7A764D0AA72F22C338D56EE2 = {
+						TestTargetID = 819746BCC6425891873703A0;
+					};
+				};
+			};
+			buildConfigurationList = 9159080E549A8D42C5F301F2 /* Build configuration list for PBXProject "Eirlo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 765BEF304E18943723FC1B01;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F9DD32FF732D6BE062E31AFF /* XCRemoteSwiftPackageReference "Sparkle" */,
+				CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E7C441F1914FC6F0EAF1CB3D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				819746BCC6425891873703A0 /* Eirlo */,
+				78F4A44CAA29101F6E3E46BC /* EirloDashboard */,
+				5AD5E61D0E60FB6B802FD249 /* EirloWatchdog */,
+				FF57F176D185EFEFE92E29AA /* io.pelagia.eirlo.smcfanhelper */,
+				D181420BE9E8892F557D8BBE /* EirloTests */,
+				E98C76E1B52CEBE056A6A2F8 /* HelperRecoveryFixture */,
+				90E494BF489FC8B11D7D916A /* HelperRecoveryWatchdog */,
+				7A764D0AA72F22C338D56EE2 /* EirloUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		52C4564F582DA0BB6A55CCEB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				66FE519C38FE33BC0A1997D6 /* Assets.xcassets in Resources */,
+				0B4339683CD5B50ED926EC4D /* Info.plist in Resources */,
+				DBC6880052EC50C7F2E48185 /* LICENSE in Resources */,
+				8DDE438E2B0BA436D086334E /* ThirdPartyNotices.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D3257D772924ECFF1231D1D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				247CEF4BB7D388E3C413E2BC /* Helper-Info.plist in Resources */,
+				B2DEF55256E1A7E1A08BED6B /* io.pelagia.eirlo.smcfanhelper.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F1AFB97FA8E4B2D2555226D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04FB219FD2862498C3942B32 /* Assets.xcassets in Resources */,
+				78C294200FB91904E419BD4E /* LICENSE in Resources */,
+				9027E3F1A9BE0067553D7E39 /* ThirdPartyNotices.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		3468A5E143CAF015C3F5AC40 /* Embed privileged fan helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/EirloFanHelper",
+				"$(BUILT_PRODUCTS_DIR)/EirloWatchdog",
+				"$(SRCROOT)/FanHelper/io.pelagia.eirlo.smcfanhelper.plist",
+			);
+			name = "Embed privileged fan helper";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/EirloFanHelper",
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/EirloWatchdog",
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchDaemons/io.pelagia.eirlo.smcfanhelper.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nAPP_CONTENTS=\"${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}\"\nDAEMON_DIRECTORY=\"${APP_CONTENTS}/Library/LaunchDaemons\"\nmkdir -p \"${DAEMON_DIRECTORY}\"\n# Never overwrite the inode of a running signed executable.\nSTAGING=$(mktemp -d \"${APP_CONTENTS}/MacOS/.fan-helper.XXXXXX\")\ntrap 'rm -rf \"${STAGING}\"' EXIT\ncp \"${BUILT_PRODUCTS_DIR}/EirloFanHelper\" \"${STAGING}/EirloFanHelper\"\ncp \"${SRCROOT}/FanHelper/io.pelagia.eirlo.smcfanhelper.plist\" \"${DAEMON_DIRECTORY}/io.pelagia.eirlo.smcfanhelper.plist\"\nSIGNING_IDENTITY=\"${EXPANDED_CODE_SIGN_IDENTITY:--}\"\ncodesign --force --sign \"${SIGNING_IDENTITY}\" --options runtime \"${STAGING}/EirloFanHelper\"\ncp -p \"${BUILT_PRODUCTS_DIR}/EirloWatchdog\" \"${STAGING}/EirloWatchdog\"\nWATCHDOG_CDHASH=$(otool -X -P \"${STAGING}/EirloFanHelper\" | plutil -extract EirloWatchdogCDHash raw -o - -- -)\ncodesign --verify --strict -R=\"identifier \\\"io.pelagia.eirlo.watchdog\\\" and cdhash H\\\"${WATCHDOG_CDHASH}\\\"\" \"${STAGING}/EirloWatchdog\"\nmv -f \"${STAGING}/EirloFanHelper\" \"${APP_CONTENTS}/MacOS/EirloFanHelper\"\nmv -f \"${STAGING}/EirloWatchdog\" \"${APP_CONTENTS}/MacOS/EirloWatchdog\"\n";
+		};
+		9A054DED73E93CCD086476D8 /* Pin watchdog code hash */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/EirloWatchdog",
+				"$(SRCROOT)/FanHelper/Helper-Info.plist",
+			);
+			name = "Pin watchdog code hash";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/EirloFanHelper-Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nWATCHDOG_CDHASH=$(codesign -d --verbose=4 \"${SCRIPT_INPUT_FILE_0}\" 2>&1 | sed -n 's/^CDHash=//p')\nif ! printf '%s\\n' \"${WATCHDOG_CDHASH}\" | grep -Eq '^[0-9a-f]{40}$'; then\n  echo 'error: Could not read the watchdog code signature hash.' >&2\n  exit 1\nfi\nmkdir -p \"${DERIVED_FILE_DIR}\"\ncp \"${SCRIPT_INPUT_FILE_1}\" \"${SCRIPT_OUTPUT_FILE_0}\"\nplutil -insert EirloWatchdogCDHash -string \"${WATCHDOG_CDHASH}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		10A3F900E84493550DA1D144 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCCBA58D8BE69F73699900BD /* WatchdogMonitor.swift in Sources */,
+				24DE64956809F0D9A4016E5F /* WatchdogProtocol.swift in Sources */,
+				8EA2CDFBF43A668786BA648D /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A7016C1B01E314CC78D5CEA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96B914400722768DB604D993 /* AboutScreen.swift in Sources */,
+				2AB6B2DC43F7B72DA0FF1913 /* AppLifecycleDelegate.swift in Sources */,
+				592DD467EBDF4154A36BBDB7 /* AppLog.swift in Sources */,
+				4698A5449E480826B4D735F5 /* ApplicationSettingsController.swift in Sources */,
+				9F72F1A72193F691081A33F5 /* CurrentCurveTargetOverlay.swift in Sources */,
+				C43233FDA9373643ACBCBD26 /* CurvesScreen.swift in Sources */,
+				03188D798AC488A1746A57B6 /* DashboardChannel.swift in Sources */,
+				1EBE253E01A7FC5BD750F0EE /* DashboardController+ControlRequests.swift in Sources */,
+				8A7D1B1E95961876456152AD /* DashboardController+FanControl.swift in Sources */,
+				071B1CCBBE0F08494DD8EF39 /* DashboardController+Lifecycle.swift in Sources */,
+				DC289294679539F92E0A2023 /* DashboardController+Monitoring.swift in Sources */,
+				36A0329AB3C242E78088D4C4 /* DashboardController+Presentation.swift in Sources */,
+				3E9F67F9F7A97FB0B5EA3F0E /* DashboardController+Profiles.swift in Sources */,
+				82BE7CF3E4889EDF39DFBA8D /* DashboardController+TelemetryDemand.swift in Sources */,
+				E502D3E9A0773F24760FFEB0 /* DashboardController.swift in Sources */,
+				58A3559D09C496DF85FF4BEB /* DashboardCoordinators.swift in Sources */,
+				F1244586B58180BC0366B92C /* DashboardEndpoint.swift in Sources */,
+				5C76C34A29948E4B6124BA27 /* DashboardMessages.swift in Sources */,
+				7DDE56FDF79C0A6641654F7F /* DashboardPage.swift in Sources */,
+				45AFF0788F562833199268F9 /* DashboardProcess.swift in Sources */,
+				F384F4EF621DE61B46D274F8 /* DashboardRemote.swift in Sources */,
+				CE39C689A05902A88994AAB4 /* DashboardSection.swift in Sources */,
+				A1635433D576CE095C2AEAC3 /* DashboardState.swift in Sources */,
+				B088D5F1F7007132E73AC3D0 /* DashboardTelemetryPresentation.swift in Sources */,
+				8C4056A584715DB9D61FEFD1 /* DashboardView.swift in Sources */,
+				75C00B79BC9EE15A285EF2CA /* EirloApp.swift in Sources */,
+				3AB4FBC8CEBA9A8A00FF4604 /* EirloFanHelperProtocol.swift in Sources */,
+				02199614ABEFEA123ED5FAE4 /* Fan.swift in Sources */,
+				1692146FD346321DF4874FA6 /* FanCard.swift in Sources */,
+				020D35021571B4A16EAAEC45 /* FanCommandCadence.swift in Sources */,
+				AF29EE087F3B8C99E9EE3626 /* FanCommandPolicy.swift in Sources */,
+				CB4A53DD9B37ACA3CEFA4FC9 /* FanControlEngine.swift in Sources */,
+				188AFDEE2DE09A3F05485CFB /* FanControlProgress.swift in Sources */,
+				22097F80DF11514558F18CA9 /* FanControlRequestQueue.swift in Sources */,
+				364BAA1D9788ECB5A000F817 /* FanCurve.swift in Sources */,
+				E1C90119CF9E871E01ADB655 /* FanCurveChart.swift in Sources */,
+				641D53D7E444CC61970A2DBD /* FanCurveEvaluator.swift in Sources */,
+				AF594EBBB626F2E9895137E1 /* FanCurveGuidance.swift in Sources */,
+				0F5AC123AF628DB33498FCD4 /* FanCurveValidator.swift in Sources */,
+				FFC40981A14FD26F9C21D9D7 /* FanSafetyPolicy.swift in Sources */,
+				5208EC4F7E94369CE410B499 /* HardwareGateway.swift in Sources */,
+				6AC2FDCE6F0C729D96684F9E /* MenuBarComponents.swift in Sources */,
+				ECA967FC20B3EB8DCE4849F6 /* MenuBarView.swift in Sources */,
+				32782FC95F8AED6063D648D6 /* MenuFanSlider.swift in Sources */,
+				927F352F77FED521AF0C8FE5 /* MenuTemperatureLayoutEditor.swift in Sources */,
+				E8F66601A8DB9EAD312D22C8 /* NativeMenuBarController.swift in Sources */,
+				9166101EA83B9BA9773B2891 /* NativePresetMenuController.swift in Sources */,
+				9A1FD965E15A9A830EA8BFD6 /* OverviewScreen.swift in Sources */,
+				D5C5E27D4459FAF6395BD5FD /* PresentationModels.swift in Sources */,
+				AB42732D96906C909C08D74A /* Preset.swift in Sources */,
+				EAF2EC00BA5AB115E2EC1ED1 /* PresetMenuRowView.swift in Sources */,
+				6A82DF810D3D28DD5850BFED /* PresetRepository.swift in Sources */,
+				CEC51975CC3B1D8B174CAF10 /* PresetTile.swift in Sources */,
+				D011C3E4DB99B5FF4359AA3F /* SelectionMenu.swift in Sources */,
+				82A35A7B953B8F2A75550778 /* Sensor.swift in Sources */,
+				03D6BFAC7FED9A6317A98163 /* SensorsScreen.swift in Sources */,
+				6025B2EB2F785E4C3DA042F5 /* SettingsScreen.swift in Sources */,
+				48271B4ED9FE4415AC05CECE /* SettingsSection.swift in Sources */,
+				4B13F68343952300E3C58FB9 /* SidebarView.swift in Sources */,
+				B45211501E705AC622FFD4B0 /* TelemetryMonitoring.swift in Sources */,
+				EFF3B379ABEBE33D090B1032 /* TemperaturePreferences.swift in Sources */,
+				148FF1DCABDDC6686E2DB989 /* Theme.swift in Sources */,
+				63DD7CA8EC643730D4E3A70E /* ThermalSnapshot.swift in Sources */,
+				5D2F0885482E28DE2921E675 /* ThermalSource.swift in Sources */,
+				F85935A7D089413C24F511EA /* ThermalSourcePicker.swift in Sources */,
+				D6D4F23A83A02928F2DDD9E7 /* ThermalSourceResolver.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6696BF6BB59076F9635923BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				851ABA31B6298A9DD0E93400 /* ClientIdentityValidator.swift in Sources */,
+				0174997BE9E294A32A6D3077 /* EirloFanControlService.swift in Sources */,
+				0ABBE2D17D2142F3A1D7F839 /* EirloFanHelperProtocol.swift in Sources */,
+				B87FFFD525196D8AE404EF8F /* FanCommandPolicy.swift in Sources */,
+				21A21323021C7E0B2CD2722B /* HelperFanHardware.swift in Sources */,
+				5EA3E8D1D14DBED903B6799E /* HelperProcessWatchdog.swift in Sources */,
+				EB8DF8EC9EF7A4E4F8B0B332 /* WatchdogProtocol.swift in Sources */,
+				FEAC39DA786A3108DEBF6077 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		906A7DDDBC0614D71865AA3E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E35B06600294B5FBC8F1179 /* AppComposition.swift in Sources */,
+				579BBE4A5BEB54F2EAC12F94 /* AppLifecycleDelegate.swift in Sources */,
+				94DBC5136E9F46C4954C1590 /* AppLog.swift in Sources */,
+				A44B2076CAF86F5694E1290A /* AppleHIDTemperatureBridge.m in Sources */,
+				2E8AFB38B64D5A362855DFBE /* AppleSiliconSMCTemperatureSupport.swift in Sources */,
+				CFEDFE1E87AD898D4FBA1243 /* ApplicationSettingsController.swift in Sources */,
+				9434C82FF65F83492B310546 /* CachedSMCReader.swift in Sources */,
+				F1D8381D34CF81DE3DBEED94 /* DashboardChannel.swift in Sources */,
+				B7AAF58814F9B5A63897D85E /* DashboardController+ControlRequests.swift in Sources */,
+				224D590084D0F4023CDFCDA7 /* DashboardController+FanControl.swift in Sources */,
+				D60F59ADA5C558F78F1DBD5E /* DashboardController+Lifecycle.swift in Sources */,
+				5D4DB5F68CABC885BEE797FE /* DashboardController+Monitoring.swift in Sources */,
+				4F01111FE74F0A2C96002025 /* DashboardController+Presentation.swift in Sources */,
+				8FAB276580D2062752016772 /* DashboardController+Profiles.swift in Sources */,
+				92F3FE40CB1B0AF81958393D /* DashboardController+TelemetryDemand.swift in Sources */,
+				F02AC951F2ABB6AB6FFC95D6 /* DashboardController.swift in Sources */,
+				E6A333424410DBB76690A68C /* DashboardCoordinators.swift in Sources */,
+				99DEE07FA320E9728A1612A2 /* DashboardEndpoint.swift in Sources */,
+				71D230A1541869E301BCB84C /* DashboardMessages.swift in Sources */,
+				4BA64857A04D7638CFF9EE00 /* DashboardProcess.swift in Sources */,
+				704422B6EFE666F9CF7E5897 /* DashboardRemote.swift in Sources */,
+				ED661911E1908D8AE2C8F067 /* DashboardState.swift in Sources */,
+				E6DB31484EC82642D9A8AF41 /* DashboardTelemetryPresentation.swift in Sources */,
+				F119A570AF21D23A260E7332 /* EirloApp.swift in Sources */,
+				33F31824A0D385580972A937 /* EirloFanHelperProtocol.swift in Sources */,
+				F5722305ED8AE1B54FA2957A /* EirloFanXPCClient.swift in Sources */,
+				69E21DB305E1CA1270D234DA /* Fan.swift in Sources */,
+				D473295979517D04BE5D5A6A /* FanCommandCadence.swift in Sources */,
+				24DFD4358B96F977008A6B76 /* FanCommandPolicy.swift in Sources */,
+				3A373384B39680E7A0BEB56A /* FanControlEngine.swift in Sources */,
+				283EC84548A49730E2532A05 /* FanControlRequestQueue.swift in Sources */,
+				E494470C75DBAB045891DC5A /* FanCurve.swift in Sources */,
+				6B536192D92929F9DBDB4B0F /* FanCurveEvaluator.swift in Sources */,
+				D5E69AB4BD74286E1B939381 /* FanCurveValidator.swift in Sources */,
+				49DC92269F15BB31CB2969CE /* FanSafetyPolicy.swift in Sources */,
+				312B4F244B6EA4A9D39B353B /* HardwareGateway.swift in Sources */,
+				7686E48C39ED28A4CBAE92C4 /* MenuBarComponents.swift in Sources */,
+				B62F60D4B284A0B916DDA66D /* MenuBarView.swift in Sources */,
+				7CE1B4C2B95F445CEED64B50 /* MenuFanSlider.swift in Sources */,
+				6F337A6295AB8735FC7E9B57 /* NativeMenuBarController.swift in Sources */,
+				C48F3FE167668B56172178AE /* NativePresetMenuController.swift in Sources */,
+				8ED67F3BC1344637FF929740 /* NativeThermalSensorReader.swift in Sources */,
+				472516BAD1ED07D14C12744D /* PresentationModels.swift in Sources */,
+				023553909D0239DF3785EABF /* Preset.swift in Sources */,
+				2B2DFE3EB4F72123E8D9769A /* PresetMenuRowView.swift in Sources */,
+				DBFDA29FCB083625419A522C /* PresetRepository.swift in Sources */,
+				D9DB659AB237A3B16C1BACD0 /* SMCFanTelemetryReader.swift in Sources */,
+				B38426FEB594261330BDE9BF /* SMCTemperatureReader.swift in Sources */,
+				940F86775F0A00F8B53B7825 /* Sensor.swift in Sources */,
+				413F8E95362B61C1550ABB2C /* SimulatedHardwareGateway.swift in Sources */,
+				2528DB2CDDB395D7E4823753 /* SystemHardwareGateway.swift in Sources */,
+				DE16C881762F615E85E04EB4 /* TelemetryMonitoring.swift in Sources */,
+				FC2B2E8F41CF7E14F85A43C4 /* TemperaturePreferences.swift in Sources */,
+				86E84718223AA37553902B54 /* TemperatureReadingContinuity.swift in Sources */,
+				06D97985A151E0FEAEB41EF2 /* Theme.swift in Sources */,
+				93D35F0D5D8E250A722DE943 /* ThermalSnapshot.swift in Sources */,
+				F75FA4337A4FB2F98C4D2BA2 /* ThermalSource.swift in Sources */,
+				9E6078565456B89DFD0843AA /* ThermalSourceResolver.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC26F62AC207B78FC211F1C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC740571941EC59666D1FD49 /* BoundaryIntegrationTests.swift in Sources */,
+				0B928E019A9C1833F9469D95 /* ClientIdentityValidator.swift in Sources */,
+				63D0EF0A6C768D9C3D950851 /* ClientIdentityValidatorTests.swift in Sources */,
+				C23DCD94A4DEF33978B9F33F /* ControlRecoveryTests.swift in Sources */,
+				3C71159FDBBA2867C21EB315 /* ControlUnitTests.swift in Sources */,
+				E5BBB5535835056DCDE61155 /* ControllerFailureTests.swift in Sources */,
+				D81C6C06A3DEFD276F0F2A40 /* ControllerPresentationTests.swift in Sources */,
+				B204A5ECA1257F3D2D760167 /* DashboardConnectionTests.swift in Sources */,
+				F8A1B2E2F453D871DDED59D3 /* DashboardFunctionalTests.swift in Sources */,
+				F53A3DA3FEA3B76CB67EE322 /* EnergyPolicyTests.swift in Sources */,
+				57B59C42F7AB936B1A19B3C4 /* EntityTests.swift in Sources */,
+				E8880289CE593FE3F6419744 /* HelperSafetyTests.swift in Sources */,
+				8E768104FC273BBB8C3D3BAB /* LifecycleReliabilityTests.swift in Sources */,
+				E3EF95187DC4C407971CC750 /* PerformanceAndSmokeTests.swift in Sources */,
+				5D802530F35CF27D5EEECBAA /* PersistenceIntegrationTests.swift in Sources */,
+				5CEB0DEBEF2B6142C836DE9B /* RealHardwareIntegrationTests.swift in Sources */,
+				98A18D0A363D60229347C46E /* SafetyBranchTests.swift in Sources */,
+				4FE0ED0A4705A026A757D4A1 /* TelemetryDemandTests.swift in Sources */,
+				33A01663F9D2E5495DDABFB8 /* TelemetryPresentationTests.swift in Sources */,
+				C68D3207320B4E2583685B40 /* TemperaturePreferencesTests.swift in Sources */,
+				32ED2E50C35079932D634DC2 /* TestHardwareGateway.swift in Sources */,
+				9EEA7D3CBB9CEF62F8E850B0 /* ThermalSensorDiscoveryTests.swift in Sources */,
+				7957E9CD0B6DE03658EDC6CB /* WindowTelemetryTests.swift in Sources */,
+				203B9E5F5AD0664B765539F4 /* XPCClientIntegrationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1CAFD15F466F75BD5FBA76B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F84E1A056D5ADE975236452 /* ClientIdentityValidator.swift in Sources */,
+				A50EEC19ED9B0CB324C667FF /* EirloFanControlService.swift in Sources */,
+				7A120C492AC47BC53C719705 /* EirloFanHelperProtocol.swift in Sources */,
+				C0741ED7EB48252A6E4BB20C /* FanCommandPolicy.swift in Sources */,
+				DE994715B92BDD1B8FD59B84 /* HelperFanHardware.swift in Sources */,
+				D886E380C7F15245372D2764 /* HelperProcessWatchdog.swift in Sources */,
+				0CF44DEE10F0AFA5BB344FC1 /* WatchdogProtocol.swift in Sources */,
+				56BEFC466A9F967FDDBE0E99 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED9E51E98DE4D268D922D953 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF921DF7CB2D90CE400D239A /* WatchdogMonitor.swift in Sources */,
+				9B8845504A5519EAC7BB5760 /* WatchdogProtocol.swift in Sources */,
+				81D4F60AD145A00D91FEB7FB /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFA11D380CE8138EBC7CB18D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				234657DA4BB233C8FC0E3057 /* EirloUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		41BEF0295F7EDE1CB6A00D1D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5AD5E61D0E60FB6B802FD249 /* EirloWatchdog */;
+			targetProxy = 48C9819AB333EAEE7E67F130 /* PBXContainerItemProxy */;
+		};
+		9B60061DB27DB43DF5B0F9CE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 78F4A44CAA29101F6E3E46BC /* EirloDashboard */;
+			targetProxy = FCE168344B838F96538C1B26 /* PBXContainerItemProxy */;
+		};
+		AFD54F7CD84C1393174DF6FE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 819746BCC6425891873703A0 /* Eirlo */;
+			targetProxy = 82F18B2D3D7D14E9AC8FFC77 /* PBXContainerItemProxy */;
+		};
+		E9F6E38BEE8953977041E280 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 819746BCC6425891873703A0 /* Eirlo */;
+			targetProxy = 50F9CFFED6A0C3A251F07529 /* PBXContainerItemProxy */;
+		};
+		EE4A639CE4ABB84E32688474 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FF57F176D185EFEFE92E29AA /* io.pelagia.eirlo.smcfanhelper */;
+			targetProxy = 64CE0C0E1E31F51298881B51 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03CA5059AAF70F22B4732893 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = "$(EIRLO_APP_HARDENED_RUNTIME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -DEIRLO_DASHBOARD_PROCESS";
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.dashboard;
+				PRODUCT_MODULE_NAME = EirloDashboard;
+				PRODUCT_NAME = EirloDashboard;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		0D09B2AEF7B86CE7445B5DC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -Wl,-dead_strip_dylibs";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.pelagia.eirlo.recovery-watchdog";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = FanWatchdog/WatchdogLog.h;
+			};
+			name = Release;
+		};
+		14409952B692339179CCA3DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.uitests;
+				SDKROOT = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_TARGET_NAME = Eirlo;
+			};
+			name = Debug;
+		};
+		1FADAFEAAD972F6F69720AD4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.tests;
+				SDKROOT = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Eirlo.app/Contents/MacOS/Eirlo";
+			};
+			name = Debug;
+		};
+		21C58D95899721D196CDA295 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/EirloFanHelper-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-sectcreate",
+					__TEXT,
+					__launchd_plist,
+					"$(SRCROOT)/FanHelper/io.pelagia.eirlo.smcfanhelper.plist",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.smcfanhelper;
+				PRODUCT_NAME = EirloFanHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		22711B662C6213B229BF8700 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				EIRLO_UPDATE_FEED_URL = "https://mandaloriany.github.io/Eirlo/appcast.xml";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = "$(EIRLO_APP_HARDENED_RUNTIME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Eirlo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo;
+				PRODUCT_MODULE_NAME = Eirlo;
+				PRODUCT_NAME = Eirlo;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Eirlo/Eirlo-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		4914C32A74F5DF6BC5FFA4F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				EIRLO_APP_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		60A9AE913A5E0702D5A8D641 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A6C3D3540B8DB9DA1EAF600 /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				EIRLO_APP_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		60E10131048DE6B1D7D64D84 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.uitests;
+				SDKROOT = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_TARGET_NAME = Eirlo;
+			};
+			name = Release;
+		};
+		674DDCB7F8269275F31CB16D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/EirloFanHelper-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-sectcreate",
+					__TEXT,
+					__launchd_plist,
+					"$(SRCROOT)/FanHelper/io.pelagia.eirlo.smcfanhelper.plist",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.smcfanhelper;
+				PRODUCT_NAME = EirloFanHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		6E53FA4B9060A6FF59CF2178 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = "$(EIRLO_APP_HARDENED_RUNTIME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Dashboard-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -DEIRLO_DASHBOARD_PROCESS";
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.dashboard;
+				PRODUCT_MODULE_NAME = EirloDashboard;
+				PRODUCT_NAME = EirloDashboard;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		80DA3FAA5B962FAC046E9537 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				EIRLO_UPDATE_FEED_URL = "https://mandaloriany.github.io/Eirlo/appcast.xml";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = "$(EIRLO_APP_HARDENED_RUNTIME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Eirlo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo;
+				PRODUCT_MODULE_NAME = Eirlo;
+				PRODUCT_NAME = Eirlo;
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "Eirlo/Eirlo-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		8A51F6E6EBC9FB8DAFA7716E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.pelagia.eirlo.recovery-fixture";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		BBEE144250C4F26E3FCA23F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.pelagia.eirlo.recovery-fixture";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		DD4771E7204D7FA0CC77D344 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -Wl,-dead_strip_dylibs";
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.watchdog;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = FanWatchdog/WatchdogLog.h;
+			};
+			name = Debug;
+		};
+		E11192DCDCB015632ABEF2E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.tests;
+				SDKROOT = macosx;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Eirlo.app/Contents/MacOS/Eirlo";
+			};
+			name = Release;
+		};
+		EA79B61F57D0A8D4185B2813 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -Wl,-dead_strip_dylibs";
+				PRODUCT_BUNDLE_IDENTIFIER = "io.pelagia.eirlo.recovery-watchdog";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = FanWatchdog/WatchdogLog.h;
+			};
+			name = Debug;
+		};
+		F1E547C2A7E04361207795D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) -Wl,-dead_strip_dylibs";
+				PRODUCT_BUNDLE_IDENTIFIER = io.pelagia.eirlo.watchdog;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = FanWatchdog/WatchdogLog.h;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D8E8C781CA39DC716BD1421 /* Build configuration list for PBXNativeTarget "HelperRecoveryFixture" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BBEE144250C4F26E3FCA23F9 /* Debug */,
+				8A51F6E6EBC9FB8DAFA7716E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		133A2C4B9731B68F263F94C3 /* Build configuration list for PBXNativeTarget "EirloWatchdog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD4771E7204D7FA0CC77D344 /* Debug */,
+				F1E547C2A7E04361207795D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86AF4C412FCBB48B71A8109B /* Build configuration list for PBXNativeTarget "io.pelagia.eirlo.smcfanhelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21C58D95899721D196CDA295 /* Debug */,
+				674DDCB7F8269275F31CB16D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8C4D5D90130B47EC21913115 /* Build configuration list for PBXNativeTarget "Eirlo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				22711B662C6213B229BF8700 /* Debug */,
+				80DA3FAA5B962FAC046E9537 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9159080E549A8D42C5F301F2 /* Build configuration list for PBXProject "Eirlo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60A9AE913A5E0702D5A8D641 /* Debug */,
+				4914C32A74F5DF6BC5FFA4F9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9BAD00632C23ECF1CDB868B3 /* Build configuration list for PBXNativeTarget "HelperRecoveryWatchdog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA79B61F57D0A8D4185B2813 /* Debug */,
+				0D09B2AEF7B86CE7445B5DC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A62DF87DC51442B61E359E76 /* Build configuration list for PBXNativeTarget "EirloUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14409952B692339179CCA3DF /* Debug */,
+				60E10131048DE6B1D7D64D84 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BD9454703688741F2AE64F7B /* Build configuration list for PBXNativeTarget "EirloDashboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E53FA4B9060A6FF59CF2178 /* Debug */,
+				03CA5059AAF70F22B4732893 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C25A71C2EFBD7FF38560EF0B /* Build configuration list for PBXNativeTarget "EirloTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1FADAFEAAD972F6F69720AD4 /* Debug */,
+				E11192DCDCB015632ABEF2E2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/agoodkind/macos-smc-fan.git";
+			requirement = {
+				kind = revision;
+				revision = 31a1feae0c4999ebd8cdddfbd90d2c98182091b8;
+			};
+		};
+		F9DD32FF732D6BE062E31AFF /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2BF6CBF05B78EA5F1E49D65E /* SMCKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCKit;
+		};
+		33DB91A10C5EF473379E9292 /* SMCKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCKit;
+		};
+		370E9D00E1F217C2616749E6 /* SMCFanKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCFanKit;
+		};
+		9696BB95881E97F2549F9494 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F9DD32FF732D6BE062E31AFF /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		A77B8618F47613EDBF360ADD /* SMCFanKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCFanKit;
+		};
+		C63E70BF0D43D0FB36BE295B /* SMCKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCKit;
+		};
+		FEAF03E3C85255FFDEEC57CC /* SMCFanKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CC1A5046FAE7327F43C66301 /* XCRemoteSwiftPackageReference "macos-smc-fan" */;
+			productName = SMCFanKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4DDD6FB295498961134B07C6 /* Project object */;
+}
