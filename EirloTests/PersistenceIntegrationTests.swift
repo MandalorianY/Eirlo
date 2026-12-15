@@ -29,6 +29,27 @@ final class PersistenceIntegrationTests: XCTestCase {
         XCTAssertEqual(repository.loadPersonalisedProfiles(), expected[2].profiles)
     }
 
+    func testLegacyCustomCurveWithoutPerPointSourcesSurvivesUpgrade() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        let repository = UserDefaultsPresetRepository(defaults: defaults)
+        let legacy = """
+        [{"id":"0DA63826-76BB-4C8D-9C9C-100000000001","name":"Bureau","kind":"custom","isBuiltIn":false,
+          "profiles":[{"fanID":"fan-0","mode":"Curve","fixedRPM":2400,
+          "curve":{"source":"source.cpu","points":[
+            {"id":"0DA63826-76BB-4C8D-9C9C-100000000002","temperature":40,"rpm":1800},
+            {"id":"0DA63826-76BB-4C8D-9C9C-100000000003","temperature":85,"rpm":4800}]}}]}]
+        """
+        defaults.set(Data(legacy.utf8), forKey: "eirlo.presets.v4")
+        let presets = repository.load()
+        let preset = try XCTUnwrap(presets.first)
+        XCTAssertEqual(preset.name, "Bureau")
+        let curve = try XCTUnwrap(preset.profiles.first?.curve)
+        XCTAssertEqual(curve.points.map { curve.source(for: $0) }, [.cpu, .cpu])
+        XCTAssertEqual(curve.points.map { $0.rpm }, [1800, 4800])
+        repository.save(presets)
+        XCTAssertEqual(repository.load(), presets)
+    }
+
     func testUserDefaultsRepositoryFailsClosedForMissingOrCorruptData() throws {
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         let repository = UserDefaultsPresetRepository(defaults: defaults)

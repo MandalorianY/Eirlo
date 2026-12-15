@@ -11,8 +11,15 @@ struct SensorsPane: View {
                     .fontDesign(.rounded)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                ForEach(controller.telemetry.sensorSections) { section in
-                    SensorSectionView(section: section)
+                let sections = controller.telemetry.sensorSections
+                if sections.isEmpty {
+                    Label("No temperature readings. Try refreshing.", systemImage: "thermometer.medium")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    ForEach(sections) { section in
+                        SensorSectionView(section: section)
+                    }
                 }
             }
             .padding(24)
@@ -31,21 +38,30 @@ private struct SensorSectionView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label(section.category.rawValue, systemImage: section.category.symbol)
+            Label(section.category.displayName, systemImage: section.category.symbol)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(EirloTheme.color(named: section.category.tintName))
 
             VStack(spacing: 0) {
                 ForEach(section.sensors.enumerated(), id: \.element.id) { index, sensor in
                     HStack(spacing: 14) {
-                        Text(sensor.name)
-                            .font(.callout.weight(.medium))
-                            .lineLimit(1)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(sensor.displayName)
+                                .font(.callout.weight(.medium))
+                                .lineLimit(2)
+                                .help(sensor.displayName)
+                            if sensor.isStale {
+                                Label("Last reading", systemImage: "clock")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
                         Spacer(minLength: 0)
                         Text(sensor.formattedTemperature(in: temperatureUnit))
                             .font(.body.weight(.semibold))
                             .monospacedDigit()
-                            .foregroundStyle(EirloTheme.temperatureColor(sensor.temperature))
+                            .foregroundStyle(sensor.isStale ? Color.secondary : EirloTheme.temperatureColor(sensor.temperature))
+                            .accessibilityLabel(temperatureUnit.accessibilityValue(sensor.temperature))
                             .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(.horizontal, 16)

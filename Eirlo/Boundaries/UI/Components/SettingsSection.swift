@@ -8,12 +8,12 @@ enum SettingsLayout {
 }
 
 struct SettingsSection<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
     let content: Content
 
     init(
-        title: String,
+        title: LocalizedStringKey,
         systemImage: String,
         @ViewBuilder content: () -> Content
     ) {
@@ -36,13 +36,13 @@ struct SettingsSection<Content: View>: View {
 }
 
 struct SettingsRowLabel<Accessory: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let detail: String
     let systemImage: String
     let accessory: Accessory
 
     init(
-        title: String,
+        title: LocalizedStringKey,
         detail: String,
         systemImage: String,
         @ViewBuilder accessory: () -> Accessory

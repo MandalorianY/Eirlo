@@ -9,6 +9,7 @@ struct CurvesScreen: View {
     @State private var tuningPresetID: UUID?
     @State private var starterCurves: (shared: FanCurve, perFan: [Fan.ID: FanCurve]) = (.balanced, [:])
     @State private var pendingPreset: Preset?
+    @State private var showsSetup = false
     @State private var newPresetName = String(localized: "My curve")
     @Binding var isApplying: Bool
 
@@ -18,6 +19,8 @@ struct CurvesScreen: View {
                 DashboardPageTitle("Fan curve editor")
                 Spacer()
                 if !fans.isEmpty, !controller.presets.isEmpty {
+                    Text("Start from")
+                        .foregroundStyle(.secondary)
                     starterMenu
                 }
             }
@@ -34,6 +37,7 @@ struct CurvesScreen: View {
         .padding(EirloTheme.pagePadding)
         .background(Color(nsColor: .windowBackgroundColor))
         .navigationTitle("Fan curves")
+        .sheet(isPresented: $showsSetup) { QuickStartGuide(startAtSetup: true) }
         .onChange(of: fans, initial: true) {
             if !fans.contains(where: { $0.id == selectedFanID }) {
                 selectedFanID = fans.first?.id
@@ -44,33 +48,46 @@ struct CurvesScreen: View {
             loadDrafts(chooseLayout: true)
             starterCurves = (sharedDraft, drafts)
         }
-        .alert("Save changes before switching?", item: $pendingPreset) { preset in
-            if editablePreset == nil {
-                TextField("Preset name", text: $newPresetName)
-            }
-            if hasSharedEdits && hasSeparateEdits {
-                Button("Save All Fans Curve") { saveDraftAndLoad(preset, separately: false) }
-                    .disabled(presetNameToSave.isEmpty)
-                Button("Save Separate Curves") { saveDraftAndLoad(preset, separately: true) }
-                    .disabled(presetNameToSave.isEmpty)
-            } else {
-                Button("Save") { saveDraftAndLoad(preset, separately: hasSeparateEdits) }
-                    .disabled(presetNameToSave.isEmpty)
-            }
-            Button("Discard Changes", role: .destructive) { loadStarter(preset.id) }
-            Button("Cancel", role: .cancel) {}
+        .alert("Save changes before switching presets?", isPresented: isSwitchingPreset, presenting: pendingPreset) { preset in
+            switchActions(for: preset)
         } message: { preset in
-            if hasSharedEdits && hasSeparateEdits {
-                Text("Both editing modes have unsaved changes. Save one set and discard the other before loading “\(preset.name)”.")
-            } else if let editablePreset {
-                Text("Save your changes to “\(editablePreset.name)” before loading “\(preset.name)”.")
-            } else {
-                Text("Name and save your curve before loading “\(preset.name)”.")
-            }
+            switchMessage(for: preset)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("screen.curves")
         .monitoringTelemetry(id: "curves", demand: .temperatures(Set(displayedSources)))
+    }
+
+    private var isSwitchingPreset: Binding<Bool> {
+        Binding(get: { pendingPreset != nil }, set: { if !$0 { pendingPreset = nil } })
+    }
+
+    @ViewBuilder
+    private func switchActions(for preset: Preset) -> some View {
+        if editablePreset == nil {
+            TextField("Preset name", text: $newPresetName)
+        }
+        if hasSharedEdits && hasSeparateEdits {
+            Button("Save Shared Curve") { saveDraftAndLoad(preset, separately: false) }
+                .disabled(presetNameToSave.isEmpty)
+            Button("Save Separate Curves") { saveDraftAndLoad(preset, separately: true) }
+                .disabled(presetNameToSave.isEmpty)
+        } else {
+            Button("Save") { saveDraftAndLoad(preset, separately: hasSeparateEdits) }
+                .disabled(presetNameToSave.isEmpty)
+        }
+        Button("Discard Changes", role: .destructive) { loadStarter(preset.id) }
+        Button("Cancel", role: .cancel) {}
+    }
+
+    private func switchMessage(for preset: Preset) -> Text {
+        if hasSharedEdits && hasSeparateEdits {
+            Text("Both the shared curve and the separate curves have unsaved changes. Choose which to save before loading “\(preset.displayName)”. The other changes will be lost.")
+        } else if let editablePreset {
+            Text("Save your changes to “\(editablePreset.name)” before loading “\(preset.displayName)”.")
+        } else {
+            Text("Name and save your curve before loading “\(preset.displayName)”.")
+        }
     }
 
     private var fans: [FanInventoryItem] { controller.telemetry.fanInventory }
@@ -112,10 +129,10 @@ struct CurvesScreen: View {
     private var starterMenu: some View {
         let hasVisibleEdits = usesSeparateCurves ? hasSeparateEdits : hasSharedEdits
         let usesDefaultDraftName = editablePreset == nil && hasVisibleEdits
-        let presetName = usesDefaultDraftName ? String(localized: "My curve") : tuningPreset?.name
+        let presetName = usesDefaultDraftName ? String(localized: "My curve") : tuningPreset?.displayName
         return Menu {
             ForEach(controller.presets) { preset in
-                Toggle(preset.name, isOn: Binding {
+                Toggle(preset.displayName, isOn: Binding {
                     !usesDefaultDraftName && tuningPresetID == preset.id
                 } set: { _ in chooseStarter(preset) })
             }
@@ -124,7 +141,7 @@ struct CurvesScreen: View {
                 .lineLimit(1)
                 .frame(maxWidth: 220)
         }
-        .help("Load a preset’s curves into the editor. Apply your edits to update the fans.")
+        .help("Load a preset’s curves here. Apply your changes when you’re ready to use them.")
         .accessibilityLabel("Curve preset")
         .accessibilityValue(presetName ?? "")
         .accessibilityIdentifier("curve.starter")
@@ -161,7 +178,7 @@ struct CurvesScreen: View {
                         if editsSeparately || sharedRPMRange == nil {
                             Picker("Fan to edit", selection: $selectedFanID) {
                                 ForEach(fans) { fan in
-                                    Text(fan.name).tag(Optional(fan.id))
+                                    Text(fan.displayName).tag(Optional(fan.id))
                                 }
                             }
                             .pickerStyle(.segmented)
@@ -191,22 +208,30 @@ struct CurvesScreen: View {
                     .font(.callout)
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
-            } else if fans.count > 1, editsSeparately || sharedRPMRange == nil {
-                Text("These changes apply to every fan.")
+            } else if !controller.controlAccess.isEnabled {
+                Button("Show setup guide", systemImage: "lock") { showsSetup = true }
+                    .accessibilityIdentifier("curve.setup")
+                Text("Enable fan control to apply or save.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            } else if fans.count > 1, usesSeparateCurves {
+                Text("Each fan will use its own curve.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
             Spacer()
             Button("Reset", action: resetDrafts)
-            .help("Reset to \(tuningPreset?.name ?? "Balanced")")
-            .accessibilityLabel("Reset to \(tuningPreset?.name ?? "Balanced")")
+            .help("Reset to \(tuningPreset?.displayName ?? String(localized: "Balanced"))")
+            .accessibilityLabel("Reset to \(tuningPreset?.displayName ?? String(localized: "Balanced"))")
             .accessibilityIdentifier("curve.reset")
             CurveSavePresetButton { await applyDrafts(presetName: $0) }
+                .disabled(!controller.controlAccess.isEnabled)
             Button("Apply changes") {
                 Task { await applyDrafts() }
             }
             .buttonStyle(.borderedProminent)
-            .tint(.cyan)
+            .tint(controller.controlAccess.isEnabled ? .cyan : .gray)
+            .disabled(!controller.controlAccess.isEnabled)
             .accessibilityIdentifier("curve.apply")
         }
         .controlSize(.regular)
@@ -276,7 +301,7 @@ struct CurvesScreen: View {
     }
 
     private func applyDrafts(presetName: String? = nil) async {
-        guard !isApplying, !fans.isEmpty else { return }
+        guard !isApplying, !fans.isEmpty, controller.controlAccess.isEnabled else { return }
         isApplying = true
         defer { isApplying = false }
         await controller.updateCurves(editedCurves(separately: usesSeparateCurves))

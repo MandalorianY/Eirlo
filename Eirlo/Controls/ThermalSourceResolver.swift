@@ -6,6 +6,9 @@ struct ThermalReading: Equatable, Sendable, Identifiable {
     let temperature: Double
     let isStale: Bool
 
+    /// Compact displays without room for a last-reading indicator.
+    var liveTemperature: Double? { isStale ? nil : temperature }
+
     init(id: String, name: String, temperature: Double, isStale: Bool = false) {
         self.id = id
         self.name = name

@@ -15,7 +15,7 @@ struct PresetTile: View {
                         .frame(width: 28, height: 28)
                         .background(tint.opacity(0.15), in: Circle())
                         .foregroundStyle(tint)
-                    Text(preset.name)
+                    Text(preset.displayName)
                         .font(.subheadline.weight(.semibold))
                     Spacer(minLength: 0)
                     if isSelected {
@@ -36,8 +36,8 @@ struct PresetTile: View {
                         .frame(width: 28, height: 28)
                 }
                 .buttonStyle(.plain)
-                .help("Delete \(preset.name)")
-                .accessibilityLabel("Delete \(preset.name) preset")
+                .help("Delete \(preset.displayName)")
+                .accessibilityLabel("Delete \(preset.displayName) preset")
                 .accessibilityIdentifier("preset.delete.\(preset.id.uuidString)")
             }
         }

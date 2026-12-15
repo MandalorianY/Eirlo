@@ -10,7 +10,9 @@ final class HelperSafetyTests: XCTestCase {
         XCTAssertThrowsError(try FanModeHandoff.acquire(
             readMode: { 3 }, writeManual: { writes += 1 }, unlock: nil,
             now: { time }, pause: { time += $0 }
-        ))
+        )) { error in
+            XCTAssertEqual(error.localizedDescription, "Manual fan control acquisition timed out.")
+        }
         XCTAssertLessThanOrEqual(writes, 41)
         XCTAssertLessThan(time, FanControlTiming.manualAcquisitionTimeout + 0.11)
     }
@@ -115,8 +117,25 @@ final class HelperSafetyTests: XCTestCase {
             writeAutomatic: {}, clearTarget: { XCTFail("Mode is still manual") },
             releaseUnlock: nil, readMode: { 1 },
             now: { time }, pause: { time += $0 }
-        ))
+        )) { error in
+            XCTAssertEqual(error.localizedDescription, "The SMC did not confirm System fan control.")
+        }
         XCTAssertEqual(time, FanControlTiming.systemRestorationTimeout, accuracy: 0.001)
+    }
+
+    func testFailedJournalReplacementLeavesNoStagingFile() throws {
+        let files = FileManager.default
+        let directory = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let destination = directory.appendingPathComponent("fans.plist")
+        try files.createDirectory(at: destination, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: directory) }
+
+        // A directory cannot be atomically replaced by the journal file, even as root.
+        XCTAssertThrowsError(try FanRecoveryJournal(url: destination).save([0])) { error in
+            XCTAssertTrue(error is POSIXError)
+        }
+        XCTAssertEqual(try files.contentsOfDirectory(atPath: directory.path), ["fans.plist"])
+        XCTAssertEqual(try files.contentsOfDirectory(atPath: destination.path), [])
     }
 
     func testRecoveryJournalKeepsUnrestoredFansAcrossHelperRestarts() throws {
@@ -304,6 +323,21 @@ final class HelperSafetyTests: XCTestCase {
 
         watchdog.recordAutomaticControl(for: 2)
         XCTAssertEqual(watchdog.activeFanIndices, [0])
+    }
+
+    func testForcedRestorationExpiresOnlyTheRequestedActiveFanImmediately() {
+        var watchdog = FanControlWatchdog()
+        watchdog.recordManualControl(for: 0)
+        watchdog.recordManualControl(for: 1)
+        let now = FanControlWatchdog.continuousTime
+        watchdog.requireSystemControl(for: 1)
+        watchdog.requireSystemControl(for: 2)
+
+        XCTAssertEqual(watchdog.activeFanIndices, [0, 1])
+        XCTAssertEqual(watchdog.nextExpirationDelay(at: now, timeout: 12), 0)
+        XCTAssertEqual(watchdog.staleFanIndices(at: now, timeout: 12), [1])
+        watchdog.recordAutomaticControl(for: 1)
+        XCTAssertEqual(watchdog.staleFanIndices(at: now, timeout: 12), [])
     }
 
     func testWatchdogSchedulesTheEarliestActiveFanDeadline() throws {

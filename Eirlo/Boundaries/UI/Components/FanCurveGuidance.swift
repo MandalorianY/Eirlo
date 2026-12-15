@@ -5,13 +5,14 @@ struct CoolingPresetMenu: View {
     let applyPreset: (UUID?) async -> Void
 
     var body: some View {
-        let profileName = controller.appliedPreset?.name ?? String(localized: "Personalised")
+        let profileName = controller.appliedPreset?.displayName ?? String(localized: "Personalised")
         Menu {
             Toggle("Personalised", isOn: presetSelection(nil))
-                .disabled(controller.personalisedProfiles.isEmpty)
+                .disabled(!controller.controlAccess.isEnabled || controller.personalisedProfiles.isEmpty)
 
             ForEach(controller.presets) { preset in
-                Toggle(preset.name, isOn: presetSelection(preset.id))
+                Toggle(preset.displayName, isOn: presetSelection(preset.id))
+                    .disabled(!controller.controlAccess.permitsPreset(preset.kind))
             }
 
             let savedPresets = controller.presets.filter { !$0.isBuiltIn }
@@ -19,7 +20,7 @@ struct CoolingPresetMenu: View {
                 Divider()
                 Menu("Delete saved preset") {
                     ForEach(savedPresets) { preset in
-                        Button(preset.name, role: .destructive) {
+                        Button(preset.displayName, role: .destructive) {
                             controller.deletePreset(preset)
                         }
                     }
@@ -30,7 +31,9 @@ struct CoolingPresetMenu: View {
                 .lineLimit(1)
                 .frame(maxWidth: 180)
         }
-        .help("Choose a preset to apply it immediately.")
+        .help(controller.controlAccess.isEnabled
+              ? "Choose a preset to apply it immediately."
+              : "Only System is available until you enable fan control in Overview.")
         .accessibilityLabel("Cooling preset")
         .accessibilityValue(profileName)
         .accessibilityIdentifier("curve.preset")
@@ -48,7 +51,7 @@ struct CoolingPresetMenu: View {
 struct CurveSavePresetButton: View {
     let savePreset: (String) async -> Void
     @State private var showsNameField = false
-    @State private var name = "My curve"
+    @State private var name = String(localized: "My curve")
 
     var body: some View {
         Button("Save preset") {
@@ -58,13 +61,13 @@ struct CurveSavePresetButton: View {
         .accessibilityIdentifier("preset.save")
         .popover(isPresented: $showsNameField, arrowEdge: .bottom) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Save curve preset")
+                Text("Save curve as a preset")
                     .font(.headline)
                 TextField("Preset name", text: $name)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("preset.name")
                     .onSubmit(save)
-                Text("Saving also applies the current curve settings.")
+                Text("Saving also applies these settings to your fans.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 HStack {
@@ -88,7 +91,7 @@ struct CurveSavePresetButton: View {
         let presetName = trimmedName
         guard !presetName.isEmpty else { return }
         showsNameField = false
-        name = "My curve"
+        name = String(localized: "My curve")
         Task { await savePreset(presetName) }
     }
 }

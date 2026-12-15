@@ -327,12 +327,12 @@ enum FanControlClientError: LocalizedError, Sendable {
 
     var errorDescription: String? {
         switch self {
-        case .helperUnavailable: "Eirlo's fan-control helper is unavailable."
+        case .helperUnavailable: String(localized: "Eirlo’s fan control helper is unavailable.")
         case .manualModeTimedOut:
-            "AppleSMC did not accept manual fan control before the timeout."
+            String(localized: "AppleSMC didn’t accept manual fan control in time.")
         case .requestTimedOut:
-            "Eirlo's fan-control helper did not respond before the safety deadline."
-        case .commandFailed(let message): message ?? "The fan-control command failed."
+            String(localized: "Eirlo’s fan control helper didn’t respond within the safety time limit.")
+        case .commandFailed(let message): message ?? String(localized: "The fan-control command failed.")
         }
     }
 }

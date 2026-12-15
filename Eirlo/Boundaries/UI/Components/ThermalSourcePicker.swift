@@ -17,9 +17,9 @@ struct ThermalSourcePicker: View {
                 }
             }
             if !sensors.isEmpty {
-                Section("Specific sensors · Advanced") {
+                Section("Individual sensors · Advanced") {
                     ForEach(sensors) { sensor in
-                        Text(sensor.name).tag(ThermalSource.sensor(sensor.id))
+                        Text(sensor.displayName).tag(ThermalSource.sensor(sensor.id))
                     }
                 }
             }
@@ -33,7 +33,7 @@ struct ThermalSourcePicker: View {
 
     private var selectedTitle: String {
         if case .sensor(let id) = selection {
-            return sensors.first { $0.id == id }?.name ?? unavailableTitle
+            return sensors.first { $0.id == id }?.displayName ?? unavailableTitle
         }
         return selection.title
     }
@@ -46,7 +46,7 @@ struct ThermalSourcePicker: View {
     }
 
     private var unavailableTitle: String {
-        if case .sensor = selection { return "Unavailable sensor" }
+        if case .sensor = selection { return String(localized: "Unavailable sensor") }
         return selection.title
     }
 }
@@ -95,12 +95,12 @@ struct CurveSensorPicker: View {
             Button("Add sensor", systemImage: "plus") {
                 if let nextSensor = unusedSources.first { curve.additionalPointSources.append(nextSensor) }
             }
-            .labelStyle(.iconOnly)
+            .labelStyle(.titleAndIcon)
             .buttonStyle(.bordered)
             .frame(height: 26)
             .padding(.top, 5)
             .disabled(unusedSources.isEmpty)
-            .help("Add another sensor to assign to curve points")
+            .help("Add a sensor to use on this curve")
             .accessibilityIdentifier("curve.addSensor")
         }
     }
@@ -192,7 +192,7 @@ struct CurveSensorPicker: View {
         .menuIndicator(.hidden)
         .fixedSize()
         .controlSize(.regular)
-        .help("Change this sensor and its assigned points")
+        .help("Switch sensors for all points that use this sensor")
         .accessibilityLabel("Change \(name)")
         .accessibilityValue(name)
         .accessibilityIdentifier("curve.sensorSlot.\(source.id)")

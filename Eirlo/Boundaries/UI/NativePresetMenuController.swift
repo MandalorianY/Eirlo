@@ -8,9 +8,9 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
         let symbol: String
     }
 
-    let item = NSMenuItem(title: "Preset", action: nil, keyEquivalent: "")
+    let item = NSMenuItem(title: String(localized: "Preset"), action: nil, keyEquivalent: "")
     private let controller: DashboardController
-    private let presetMenu = NSMenu(title: "Preset")
+    private let presetMenu = NSMenu(title: String(localized: "Preset"))
     private var renderedPresetMenuEntries: [PresetMenuEntry] = []
 
     init(controller: DashboardController) {
@@ -61,11 +61,11 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
         renderedPresetMenuEntries = entries
         presetMenu.removeAllItems()
 
-        let personalisedItem = NSMenuItem(title: "Personalised", action: nil, keyEquivalent: "")
+        let personalisedItem = NSMenuItem(title: String(localized: "Personalised"), action: nil, keyEquivalent: "")
         personalisedItem.identifier = NSUserInterfaceItemIdentifier("menubar.preset.personalised")
         personalisedItem.representedObject = "personalised"
         personalisedItem.view = PresetMenuRowView(
-            title: "Personalised",
+            title: String(localized: "Personalised"),
             accessibilityIdentifier: "menubar.preset.option.Personalised",
             systemImageName: "slider.horizontal.3",
             isSelected: controller.selectedPresetID == nil,
@@ -73,16 +73,14 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
                 self?.controller.requestPersonalised()
             }
         )
-        personalisedItem.isEnabled = !controller.personalisedProfiles.isEmpty
         presetMenu.addItem(personalisedItem)
 
         for preset in controller.presets {
-            let item = NSMenuItem(title: preset.name, action: nil, keyEquivalent: "")
+            let item = NSMenuItem(title: preset.displayName, action: nil, keyEquivalent: "")
             item.representedObject = preset.id.uuidString
             item.identifier = NSUserInterfaceItemIdentifier("menubar.preset.\(preset.id.uuidString)")
-            item.isEnabled = true
             item.view = PresetMenuRowView(
-                title: preset.name,
+                title: preset.displayName,
                 accessibilityIdentifier: "menubar.preset.option.\(preset.name)",
                 systemImageName: preset.symbol,
                 isSelected: controller.selectedPresetID == preset.id,
@@ -92,11 +90,12 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
             )
             presetMenu.addItem(item)
         }
+        updatePresetMenuSelection()
     }
 
     private func updatePresetSummary() {
-        item.isHidden = controller.isPreparingFanControl
-        let presetTitle = "Preset: \(controller.selectedPresetName)"
+        item.isHidden = controller.isPreparingFanControl || !controller.telemetry.hasFans
+        let presetTitle = String(localized: "Preset: \(controller.selectedPresetName)")
         item.title = presetTitle
         item.setAccessibilityLabel(presetTitle)
         item.image = menuImage(
@@ -114,10 +113,11 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
 
         for item in presetMenu.items {
             if item.identifier == NSUserInterfaceItemIdentifier("menubar.preset.personalised") {
-                item.title = "Personalised"
-                item.isEnabled = !controller.personalisedProfiles.isEmpty
+                item.title = String(localized: "Personalised")
+                item.isEnabled = controller.controlAccess.isEnabled && !controller.personalisedProfiles.isEmpty
                 if let row = item.view as? PresetMenuRowView {
-                    row.updateTitle("Personalised")
+                    row.isEnabled = item.isEnabled
+                    row.updateTitle(String(localized: "Personalised"))
                     row.updateSelection(controller.selectedPresetID == nil)
                 }
                 continue
@@ -129,6 +129,9 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
                 let row = item.view as? PresetMenuRowView
             else { continue }
 
+            let preset = controller.presets.first { $0.id == presetID }
+            item.isEnabled = preset.map { controller.controlAccess.permitsPreset($0.kind) } ?? false
+            row.isEnabled = item.isEnabled
             row.updateSelection(controller.selectedPresetID == presetID)
         }
     }

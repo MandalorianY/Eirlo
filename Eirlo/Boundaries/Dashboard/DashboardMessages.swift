@@ -70,8 +70,10 @@ enum DashboardAction: Codable {
     case saveCurvePreset(name: String, curves: [Fan.ID: FanCurve], replacing: UUID?)
     case deletePreset(UUID)
     case telemetry(id: String, demand: TelemetryDemand)
+    case refreshControlAccess
     case refreshLogin
     case launchAtLogin(Bool)
+    case language(AppLanguage)
     case checkForUpdates
     case preference(DashboardPreferenceChange)
     case presented(UUID)
@@ -93,7 +95,7 @@ enum DashboardMessage: Codable {
     case state(DashboardWindowState)
     case settings(DashboardSettingsState)
     case preferences([DashboardPreferenceChange])
-    case show(DashboardWindow, requestID: UUID)
+    case show(DashboardWindow, requestID: UUID, showQuickStart: Bool)
     case reply(UUID, DashboardResult)
 }
 
@@ -107,6 +109,7 @@ struct DashboardWindowState: Codable, Equatable {
     let activeProfiles: [FanProfile]
     let personalisedProfiles: [FanProfile]
     let requestedSettings: [Fan.ID: FanControlRequestQueue.RequestedFanSetting]
+    let isSimulated: Bool
     let issue: DashboardIssue?
     let controlAccess: HardwareControlAccess
     let isPreparing: Bool
@@ -135,6 +138,11 @@ struct DashboardWindowState: Codable, Equatable {
         requestedSettings = Dictionary(uniqueKeysWithValues: currentFans.compactMap { fan in
             controller.requestedFanSetting(for: fan.id).map { (fan.id, $0) }
         })
+        #if DEBUG && !EIRLO_DASHBOARD_PROCESS
+        isSimulated = controller.temperatureReader is SimulatedHardwareGateway
+        #else
+        isSimulated = false
+        #endif
         issue = controller.issue
         controlAccess = controller.controlAccess
         isPreparing = controller.isPreparingFanControl
@@ -195,6 +203,8 @@ private struct DashboardSensor: Codable, Equatable {
 struct DashboardSettingsState: Codable, Equatable {
     let launchesAtLogin: Bool
     let launchAtLoginError: String?
+    let language: AppLanguage
+    let supportsUpdates: Bool
     let canCheckForUpdates: Bool
     let lastUpdateCheckDate: Date?
 
@@ -202,6 +212,8 @@ struct DashboardSettingsState: Codable, Equatable {
     init(controller: ApplicationSettingsController) {
         launchesAtLogin = controller.launchesAtLogin
         launchAtLoginError = controller.launchAtLoginError
+        language = controller.language
+        supportsUpdates = controller.supportsUpdates
         canCheckForUpdates = controller.canCheckForUpdates
         lastUpdateCheckDate = controller.lastUpdateCheckDate
     }

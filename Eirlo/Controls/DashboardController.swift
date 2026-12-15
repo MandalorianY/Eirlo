@@ -190,7 +190,7 @@ final class DashboardController {
 
     func publishMenuBarTemperature(from currentSnapshot: ThermalSnapshot) {
         let temperature = menuBarTemperatureSource.flatMap {
-            sourceResolver.preview(for: $0, in: currentSnapshot)?.temperature
+            sourceResolver.preview(for: $0, in: currentSnapshot)?.liveTemperature
         }
         guard menuBarTemperature != temperature else { return }
         menuBarTemperature = temperature

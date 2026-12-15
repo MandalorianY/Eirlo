@@ -19,6 +19,7 @@ struct SelectionMenu<Value: Hashable, Options: View>: View {
         }
         .menuStyle(.borderedButton)
         .controlSize(.regular)
+        .help(selectedTitle)
         .accessibilityLabel(Text(title))
         .accessibilityValue(selectedTitle)
     }

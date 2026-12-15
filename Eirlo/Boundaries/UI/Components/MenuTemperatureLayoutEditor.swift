@@ -13,9 +13,9 @@ struct MenuTemperatureLayoutEditor: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Popover preview")
+                    Text("Menu preview")
                         .font(.headline)
-                    Text("Choose the reading shown in every block. This preview matches the menu bar popover.")
+                    Text("Choose a sensor below each reading. Changes appear in the menu immediately.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
@@ -43,17 +43,16 @@ struct MenuTemperatureLayoutEditor: View {
                 Button(action: addBlock) {
                     Label("Add temperature block", systemImage: "plus.circle.fill")
                 }
-                .buttonStyle(.plain)
-                .foregroundStyle(canAddBlock ? .cyan : .secondary)
+                .buttonStyle(.bordered)
                 .disabled(!canAddBlock)
-                .help(canAddBlock ? "Add another temperature block" : "The four-block maximum is reached")
+                .help(canAddBlock ? "Add another temperature block" : "Up to \(MenuTemperaturePreferences.maximumCount) temperature blocks")
                 .accessibilityIdentifier("settings.temperatureBlocks.add")
 
                 Spacer()
 
-                Text("Use 2–4 blocks")
+                Text("Use \(MenuTemperaturePreferences.minimumCount)–\(MenuTemperaturePreferences.maximumCount) blocks")
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
             }
         }
         .padding(18)
@@ -109,7 +108,7 @@ private struct MenuTemperatureBlockEditor: View {
                 .buttonStyle(.plain)
                 .padding(7)
                 .disabled(!canRemoveBlock)
-                .help(canRemoveBlock ? "Remove this temperature block" : "At least two blocks are required")
+                .help(canRemoveBlock ? "Remove this temperature block" : "Keep at least \(MenuTemperaturePreferences.minimumCount) temperature blocks")
                 .accessibilityLabel("Remove temperature block \(slot.number)")
                 .accessibilityIdentifier("settings.temperatureBlocks.remove.\(slot.number)")
             }
@@ -163,7 +162,7 @@ private struct MenuTemperatureBlockEditor: View {
     }
 }
 
-private struct MenuTemperatureCard: View {
+struct MenuTemperatureCard: View {
     @AppStorage(AppPreferenceKey.temperatureUnit) private var temperatureUnit = TemperatureUnit.celsius
     let name: String
     let temperature: Double?
@@ -205,8 +204,8 @@ private struct MenuTemperatureCard: View {
     }
 
     private var accessibilityValue: String {
-        guard let temperature else { return "Temperature unavailable" }
+        guard let temperature else { return String(localized: "Temperature unavailable") }
         let value = temperatureUnit.accessibilityValue(temperature)
-        return isStale ? "\(value), last known reading" : value
+        return isStale ? String(localized: "\(value), last known reading") : value
     }
 }

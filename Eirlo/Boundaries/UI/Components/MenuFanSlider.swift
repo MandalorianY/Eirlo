@@ -9,16 +9,16 @@ enum FanSpeedScope {
 
     var title: String {
         switch self {
-        case .fan(let fan): fan.name
+        case .fan(let fan): fan.displayName
         case .all(let fans, _): fans.count == 2 ? String(localized: "Both fans") : String(localized: "All fans")
         }
     }
 
     var sliderLabel: String {
         switch self {
-        case .fan(let fan): String(localized: "\(fan.name) target speed")
+        case .fan(let fan): String(localized: "\(fan.displayName) target speed")
         case .all(let fans, _):
-            fans.count == 2 ? String(localized: "Both fans target speed") : String(localized: "All fans target speed")
+            fans.count == 2 ? String(localized: "Target speed for both fans") : String(localized: "Target speed for all fans")
         }
     }
 
@@ -72,7 +72,7 @@ enum FanSpeedScope {
             targets.allSatisfy { $0 == first } ? first.targetRPM : nil
         }
         let status: String? = if targets.allSatisfy({ $0.mode == .automatic }) {
-            fans.allSatisfy { $0.mode == .automatic } ? String(localized: "System controlled") : String(localized: "System requested")
+            fans.allSatisfy { $0.mode == .automatic } ? String(localized: "System controlled") : String(localized: "Returning control to macOS…")
         } else if commonTarget == nil {
             String(localized: "Different settings")
         } else {

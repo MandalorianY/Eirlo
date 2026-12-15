@@ -10,6 +10,14 @@ final class PresetMenuRowView: NSView {
     private let titleField: NSTextField
     private let onClick: () -> Void
     private var isHighlighted = false
+    var isEnabled = true {
+        didSet {
+            guard oldValue != isEnabled else { return }
+            setAccessibilityEnabled(isEnabled)
+            if !isEnabled { setHighlighted(false) }
+            alphaValue = isEnabled ? 1 : 0.45
+        }
+    }
 
     init(
         title: String,
@@ -39,9 +47,10 @@ final class PresetMenuRowView: NSView {
 
         setAccessibilityElement(true)
         setAccessibilityRole(.button)
+        setAccessibilityEnabled(isEnabled)
         setAccessibilityLabel(title)
         setAccessibilityIdentifier(accessibilityIdentifier)
-        setAccessibilityValue(isSelected ? "Selected" : nil)
+        setAccessibilityValue(isSelected ? String(localized: "Selected") : nil)
     }
 
     @available(*, unavailable)
@@ -49,7 +58,7 @@ final class PresetMenuRowView: NSView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    override var acceptsFirstResponder: Bool { true }
+    override var acceptsFirstResponder: Bool { isEnabled }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool {
         true
@@ -60,6 +69,7 @@ final class PresetMenuRowView: NSView {
     }
 
     override func mouseDown(with event: NSEvent) {
+        guard isEnabled else { return }
         guard event.type == .leftMouseDown, let window else {
             super.mouseDown(with: event)
             return
@@ -84,12 +94,13 @@ final class PresetMenuRowView: NSView {
             stop.pointee = true
         }
 
-        if shouldActivate {
+        if shouldActivate && isEnabled {
             onClick()
         }
     }
 
     override func accessibilityPerformPress() -> Bool {
+        guard isEnabled else { return false }
         onClick()
         return true
     }
@@ -104,6 +115,7 @@ final class PresetMenuRowView: NSView {
     }
 
     func setHighlighted(_ highlighted: Bool) {
+        guard !highlighted || isEnabled else { return }
         guard isHighlighted != highlighted else { return }
         isHighlighted = highlighted
         selectionView.isHidden = !highlighted
@@ -117,7 +129,7 @@ final class PresetMenuRowView: NSView {
         checkmarkView.image = isSelected
             ? NSImage(systemSymbolName: "checkmark", accessibilityDescription: nil)
             : nil
-        setAccessibilityValue(isSelected ? "Selected" : nil)
+        setAccessibilityValue(isSelected ? String(localized: "Selected") : nil)
     }
 
     func updateTitle(_ title: String) {
