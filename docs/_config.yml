@@ -1,0 +1,6 @@
+title: Eirlo
+description: Lightweight temperature monitoring and fan control for Apple silicon Macs.
+url: https://mandaloriany.github.io
+baseurl: /Eirlo
+# Keep preview builds independent of GitHub API access.
+github: false
