@@ -6,8 +6,8 @@ struct FanCurveChart: View {
     private static let referenceTemperature = 100.0
     private static let maximumPointCount = 25
     private static let pointEdgePadding: CGFloat = 10
-    // Leave room above the curve for the canvas buttons and selected point label.
-    private static let minimumTopGap: CGFloat = 76
+    // Reserve space for the selected point label above the highest point.
+    private static let minimumTopGap: CGFloat = 44
 
     @Environment(DashboardController.self) private var controller
     @AppStorage(AppPreferenceKey.temperatureUnit) private var temperatureUnit = TemperatureUnit.celsius
@@ -26,6 +26,19 @@ struct FanCurveChart: View {
             CurveSensorLegend(
                 sources: curve.temperatureSources, usesSensorThresholds: curve.usesSensorThresholds, colors: colors
             )
+
+            HStack(spacing: 12) {
+                if let point = curve.points.first(where: { $0.id == selectedPointID }) {
+                    pointSensorPicker(for: point)
+                } else {
+                    Text("Select a point to change its sensor")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                pointControls
+            }
+            .frame(minHeight: 26)
 
             Chart {
                 ForEach(sortedPoints) { point in
@@ -116,26 +129,13 @@ struct FanCurveChart: View {
             }
             .chartOverlay { proxy in
                 GeometryReader { geometry in
-                    if let plotFrame = proxy.plotFrame {
-                        let frame = geometry[plotFrame]
-                        if !curve.usesSensorThresholds {
-                            CurrentCurveTargetOverlay(
-                                curve: curve, rpmRange: rpmRange,
-                                temperatureRange: Self.temperatureRange,
-                                proxy: proxy, plotFrame: frame, colors: colors
-                            )
-                            .allowsHitTesting(false)
-                        }
-                        HStack(spacing: 12) {
-                            if let point = curve.points.first(where: { $0.id == selectedPointID }) {
-                                pointSensorPicker(for: point)
-                            }
-                            Spacer(minLength: 0)
-                            pointControls
-                        }
-                        .padding(12)
-                        .frame(width: frame.width, height: frame.height, alignment: .top)
-                        .position(x: frame.midX, y: frame.midY)
+                    if !curve.usesSensorThresholds, let plotFrame = proxy.plotFrame {
+                        CurrentCurveTargetOverlay(
+                            curve: curve, rpmRange: rpmRange,
+                            temperatureRange: Self.temperatureRange,
+                            proxy: proxy, plotFrame: geometry[plotFrame], colors: colors
+                        )
+                        .allowsHitTesting(false)
                     }
                 }
             }
@@ -205,9 +205,9 @@ struct FanCurveChart: View {
                     Text(controller.title(for: source)).tag(source)
                 }
             }
-            .frame(width: 170)
+            .frame(width: 205)
             .disabled(sources.count == 1)
-            .help(sources.count == 1 ? "Add another sensor above to switch this point."
+            .help(sources.count == 1 ? "Add another sensor above to use it for this point."
                 : "Change the selected point’s sensor.")
             .accessibilityIdentifier("curve.pointSensor")
         }
@@ -302,14 +302,19 @@ struct FanCurveChart: View {
 
     private var yAxisValues: [Int] {
         let firstWholeThousand = ((rpmRange.lowerBound + 999) / 1_000) * 1_000
-        var values = Array(stride(from: firstWholeThousand, through: rpmRange.upperBound, by: 1_000))
-        if values.first != rpmRange.lowerBound {
-            values.insert(rpmRange.lowerBound, at: 0)
+        let low = rpmRange.lowerBound
+        let high = rpmRange.upperBound
+        guard high > low else { return [low] }
+        // Keep both hardware limits legible even when the plot is short.
+        let height = max(1, plotHeight - Self.pointEdgePadding - (dragTopPadding ?? topPadding))
+        let spacing = max(1, Int(ceil(20 * CGFloat(high - low) / height)))
+        var ticks = [low]
+        for rpm in stride(from: firstWholeThousand, to: high, by: 1_000) {
+            if rpm - (ticks.last ?? low) >= spacing, high - rpm >= spacing {
+                ticks.append(rpm)
+            }
         }
-        if values.last != rpmRange.upperBound {
-            values.append(rpmRange.upperBound)
-        }
-        return values
+        return ticks + [high]
     }
 
     private func updateDrag(_ value: DragGesture.Value, proxy: ChartProxy) {
