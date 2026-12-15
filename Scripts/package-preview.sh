@@ -17,34 +17,28 @@ install -m 755 Scripts/install-local-helper.sh "$stage/payload/Install Eirlo.com
 archive=Eirlo-preview-arm64.zip
 ditto -c -k --sequesterRsrc "$stage/payload" "$stage/$archive"
 unzip -tq "$stage/$archive"
-sha=$(cd "$stage" && shasum -a 256 "$archive" | tee "$archive.sha256" | awk '{print $1}')
 
-cat > "$stage/eirlo-preview.rb" <<CASK
-cask "eirlo-preview" do
-  version "$version,$build"
-  sha256 "$sha"
+# Verify the delivered files, not just the input bundle. Never run the installer in CI.
+ditto -x -k "$stage/$archive" "$stage/unpacked"
+installer="$stage/unpacked/Install Eirlo.command"
+contents="$stage/unpacked/Eirlo.app/Contents"
+test -x "$installer"
+cmp Scripts/install-local-helper.sh "$installer"
+codesign --verify --deep --strict "$stage/unpacked/Eirlo.app"
+dashboard="$contents/Helpers/EirloDashboard.app/Contents/MacOS/EirloDashboard"
+test -x "$dashboard"
+test "$(lipo -archs "$dashboard")" = arm64
+test -x "$contents/MacOS/EirloFanHelper"
+test -x "$contents/MacOS/EirloWatchdog"
 
-  url "https://github.com/MandalorianY/Eirlo/releases/download/v#{version.csv.first}-preview.#{version.csv.second}/$archive"
-  name "Eirlo Preview"
-  desc "Menu bar temperature monitor and fan controller for Apple silicon Macs"
-  homepage "https://github.com/MandalorianY/Eirlo"
+test "$(plutil -extract EirloUpdatesEnabled raw "$contents/Info.plist")" = NO
+for locale in en fr zh-Hans; do
+  for bundle in "$contents" "$contents/Helpers/EirloDashboard.app/Contents"; do
+    plutil -lint "$bundle/Resources/$locale.lproj/Localizable.strings"
+  done
+done
 
-  depends_on arch: :arm64, macos: :tahoe
-  conflicts_with cask: "eirlo"
-
-  installer script: {
-    executable: "Install Eirlo.command",
-    sudo:       true,
-  }
-
-  uninstall quit:   "io.pelagia.eirlo",
-            script: {
-              executable: "Install Eirlo.command",
-              args:       ["--uninstall"],
-              sudo:       true,
-            }
-end
-CASK
-ruby -c "$stage/eirlo-preview.rb"
-mv -f "$stage/$archive" "$stage/$archive.sha256" "$stage/eirlo-preview.rb" "$output"
-echo "Preview ZIP and cask: $output (release tag v$version-preview.$build)"
+# An internal verification artifact, not a second release channel.
+(cd "$stage" && shasum -a 256 "$archive" > "$archive.sha256")
+mv -f "$stage/$archive" "$stage/$archive.sha256" "$output"
+echo "Local test ZIP and checksum: $output ($version build $build)"
