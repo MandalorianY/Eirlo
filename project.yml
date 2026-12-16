@@ -55,6 +55,8 @@ targets:
           - Boundaries/UI/Components/SidebarView.swift
           - Boundaries/UI/Components/ThermalSourcePicker.swift
       - SharedSMC
+      - path: Scripts/install-local-helper.sh
+        buildPhase: resources
       - path: LICENSE
         buildPhase: resources
     dependencies:

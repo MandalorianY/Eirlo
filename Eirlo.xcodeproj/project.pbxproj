@@ -63,6 +63,7 @@
 		49DC92269F15BB31CB2969CE /* FanSafetyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18DFB13DDFC253D87F4CA3B4 /* FanSafetyPolicy.swift */; };
 		4B13F68343952300E3C58FB9 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1697014D14A8315A5EC21E32 /* SidebarView.swift */; };
 		4BA64857A04D7638CFF9EE00 /* DashboardProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED5BCEF2FCD1D73DAC12C01 /* DashboardProcess.swift */; };
+		4DFA9473F2B37E812D6E0BF6 /* install-local-helper.sh in Resources */ = {isa = PBXBuildFile; fileRef = 47FF7997D9CE96C24A33F05B /* install-local-helper.sh */; };
 		4F01111FE74F0A2C96002025 /* DashboardController+Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72819A5E1A2D9F9568C61DF5 /* DashboardController+Presentation.swift */; };
 		4F84E1A056D5ADE975236452 /* ClientIdentityValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 792BA1F89034EFF4FCFE95C9 /* ClientIdentityValidator.swift */; };
 		4FE0ED0A4705A026A757D4A1 /* TelemetryDemandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE357FDD9774C00BAEC104CD /* TelemetryDemandTests.swift */; };
@@ -88,6 +89,7 @@
 		6A82DF810D3D28DD5850BFED /* PresetRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8248BEA144C0B2B035EE0169 /* PresetRepository.swift */; };
 		6AC2FDCE6F0C729D96684F9E /* MenuBarComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52D23B7DBDB8A12BCD4AC01 /* MenuBarComponents.swift */; };
 		6B536192D92929F9DBDB4B0F /* FanCurveEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 741B9A40C3E61A852D80222C /* FanCurveEvaluator.swift */; };
+		6B9C9FD20C51458C8317FEE2 /* LocalHelperInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86C32B5BC09D641DC2978384 /* LocalHelperInstaller.swift */; };
 		6F337A6295AB8735FC7E9B57 /* NativeMenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAF8C315242C06BBB160F4A /* NativeMenuBarController.swift */; };
 		704422B6EFE666F9CF7E5897 /* DashboardRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0891DA16D37071A3592401E5 /* DashboardRemote.swift */; };
 		71D230A1541869E301BCB84C /* DashboardMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E09E7D24D86C63ED8C3EE1C /* DashboardMessages.swift */; };
@@ -317,6 +319,7 @@
 		46C881C5B9FA4BA59E803221 /* DashboardPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPage.swift; sourceTree = "<group>"; };
 		477A92969979D84B224E9C26 /* ApplicationSettingsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationSettingsController.swift; sourceTree = "<group>"; };
 		47D307A4263E72FC8FB26BF9 /* ControllerPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerPresentationTests.swift; sourceTree = "<group>"; };
+		47FF7997D9CE96C24A33F05B /* install-local-helper.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "install-local-helper.sh"; sourceTree = "<group>"; };
 		4A6C3D3540B8DB9DA1EAF600 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		4C680807F55E7A0C64F88D5A /* EirloUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EirloUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D5550860EF54E6E3C97232E /* AboutScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutScreen.swift; sourceTree = "<group>"; };
@@ -338,6 +341,7 @@
 		7F3B0863177073401138EC6C /* SupportReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportReport.swift; sourceTree = "<group>"; };
 		8248BEA144C0B2B035EE0169 /* PresetRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetRepository.swift; sourceTree = "<group>"; };
 		856B553AE6DF5CEEB24B1F90 /* DashboardController+TelemetryDemand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DashboardController+TelemetryDemand.swift"; sourceTree = "<group>"; };
+		86C32B5BC09D641DC2978384 /* LocalHelperInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalHelperInstaller.swift; sourceTree = "<group>"; };
 		8945DFDB7FD5DD862A67A8C3 /* io.pelagia.eirlo.smcfanhelper.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = io.pelagia.eirlo.smcfanhelper.plist; sourceTree = "<group>"; };
 		8B205E6670F3B6045EFE7117 /* WatchdogProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchdogProtocol.swift; sourceTree = "<group>"; };
 		8EAAA3CE386044ABE850EFD1 /* AppleHIDTemperatureBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppleHIDTemperatureBridge.m; sourceTree = "<group>"; };
@@ -498,6 +502,7 @@
 			isa = PBXGroup;
 			children = (
 				61DB6703C48A8D9E05430149 /* Fixtures */,
+				47FF7997D9CE96C24A33F05B /* install-local-helper.sh */,
 			);
 			path = Scripts;
 			sourceTree = "<group>";
@@ -694,6 +699,7 @@
 				F88592EC2A4807553AEE64A1 /* CachedSMCReader.swift */,
 				781C66A65A464E60BAA079A4 /* EirloFanXPCClient.swift */,
 				5A873E77B824A493BDB13E0D /* HardwareGateway.swift */,
+				86C32B5BC09D641DC2978384 /* LocalHelperInstaller.swift */,
 				AD2F036ACC3F56E2BE6E22D0 /* NativeThermalSensorReader.swift */,
 				EACB806002D258123B3747F5 /* SimulatedHardwareGateway.swift */,
 				FA036368239B2E830490C6D3 /* SMCFanTelemetryReader.swift */,
@@ -988,6 +994,7 @@
 				78C294200FB91904E419BD4E /* LICENSE in Resources */,
 				AE1E8944A1DF56EB1362D876 /* Localizable.xcstrings in Resources */,
 				9027E3F1A9BE0067553D7E39 /* ThirdPartyNotices.txt in Resources */,
+				4DFA9473F2B37E812D6E0BF6 /* install-local-helper.sh in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1188,6 +1195,7 @@
 				49DC92269F15BB31CB2969CE /* FanSafetyPolicy.swift in Sources */,
 				312B4F244B6EA4A9D39B353B /* HardwareGateway.swift in Sources */,
 				A01DAAC2728E0AD1AE41818C /* HardwareLabel.swift in Sources */,
+				6B9C9FD20C51458C8317FEE2 /* LocalHelperInstaller.swift in Sources */,
 				7686E48C39ED28A4CBAE92C4 /* MenuBarComponents.swift in Sources */,
 				B62F60D4B284A0B916DDA66D /* MenuBarView.swift in Sources */,
 				7CE1B4C2B95F445CEED64B50 /* MenuFanSlider.swift in Sources */,
