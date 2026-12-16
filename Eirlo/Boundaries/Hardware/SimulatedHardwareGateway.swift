@@ -120,6 +120,10 @@ final class SimulatedHardwareGateway: HardwareGateway {
     }
 
     func requestControlAccess() async throws {
+        if controlAccess == .localHelperUnavailable {
+            controlAccess = .requiresApproval
+            throw HardwareGatewayError.helperApprovalRequired
+        }
         controlAccess = .enabled
     }
 

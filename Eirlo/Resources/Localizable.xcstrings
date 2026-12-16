@@ -1654,28 +1654,6 @@
         }
       }
     },
-    "Close guide" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close guide"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fermer le guide"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关闭指南"
-          }
-        }
-      }
-    },
     "Collapsed" : {
       "localizations" : {
         "en" : {
@@ -2493,51 +2471,6 @@
         }
       }
     },
-    "Eirlo preview" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo preview"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aperçu d’Eirlo"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo 预览版"
-          }
-        }
-      }
-    },
-    "Eirlo.app" : {
-      "comment" : "Exact application filename. Do not translate.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo.app"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo.app"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo.app"
-          }
-        }
-      }
-    },
     "Eirlo’s fan control helper didn’t respond within the safety time limit." : {
       "localizations" : {
         "en" : {
@@ -2802,46 +2735,24 @@
         }
       }
     },
-    "Fan control is off. You can still monitor temperatures." : {
+    "Fan control must be enabled to continue." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fan control is off. You can still monitor temperatures."
+            "value" : "Fan control must be enabled to continue."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le contrôle des ventilateurs est désactivé. Le suivi des températures reste disponible."
+            "value" : "Activez le contrôle des ventilateurs pour continuer."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "风扇控制已关闭，仍可监测温度。"
-          }
-        }
-      }
-    },
-    "Fan control is optional" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fan control is optional"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contrôle des ventilateurs en option"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你可以选择是否启用风扇控制"
+            "value" : "请先启用风扇控制再继续。"
           }
         }
       }
@@ -3330,6 +3241,28 @@
         }
       }
     },
+    "Helper installation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helper installation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installation de l’utilitaire"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装辅助工具"
+          }
+        }
+      }
+    },
     "Helper not responding" : {
       "localizations" : {
         "en" : {
@@ -3594,25 +3527,24 @@
         }
       }
     },
-    "Install Eirlo.command" : {
-      "comment" : "Exact installer filename. Do not translate.",
+    "Install Helper" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install Eirlo.command"
+            "value" : "Install Helper"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install Eirlo.command"
+            "value" : "Installer l’utilitaire"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Install Eirlo.command"
+            "value" : "安装辅助工具"
           }
         }
       }
@@ -4146,28 +4078,6 @@
         }
       }
     },
-    "Monitor temperatures without the helper" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monitor temperatures without the helper"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suivre les températures sans utilitaire"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无需辅助程序即可监测温度"
-          }
-        }
-      }
-    },
     "My curve" : {
       "localizations" : {
         "en" : {
@@ -4454,6 +4364,28 @@
         }
       }
     },
+    "Open Eirlo from Applications, then install the helper. macOS will ask for administrator approval." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Eirlo from Applications, then install the helper. macOS will ask for administrator approval."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Eirlo depuis le dossier Applications, puis installez l’utilitaire. macOS vous demandera l’autorisation d’un administrateur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请从“应用程序”文件夹打开 Eirlo，再安装辅助工具。macOS 会要求管理员授权。"
+          }
+        }
+      }
+    },
     "Open System Settings" : {
       "localizations" : {
         "en" : {
@@ -4693,28 +4625,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "电源管理器"
-          }
-        }
-      }
-    },
-    "Preview ZIP contents" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preview ZIP contents"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenu de l’archive ZIP"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ZIP 压缩包内容"
           }
         }
       }
@@ -5863,6 +5773,28 @@
         }
       }
     },
+    "Set up fan control" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up fan control"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurer les ventilateurs"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "设置风扇控制"
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "en" : {
@@ -5907,24 +5839,24 @@
         }
       }
     },
-    "Setup didn’t finish. Make sure Eirlo is in Applications and try again. You can skip this step and keep monitoring temperatures." : {
+    "Setup didn’t finish. Open Eirlo from Applications and try again." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setup didn’t finish. Make sure Eirlo is in Applications and try again. You can skip this step and keep monitoring temperatures."
+            "value" : "Setup didn’t finish. Open Eirlo from Applications and try again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La configuration a échoué. Vérifiez qu’Eirlo se trouve dans le dossier Applications, puis réessayez. Vous pouvez aussi passer cette étape et continuer à suivre les températures."
+            "value" : "L’installation n’a pas abouti. Ouvrez Eirlo depuis le dossier Applications et réessayez."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置未完成。请确认 Eirlo 位于“应用程序”文件夹中，然后重试。你也可以跳过此步骤，继续监测温度。"
+            "value" : "安装未完成。请从“应用程序”文件夹打开 Eirlo 后重试。"
           }
         }
       }
@@ -6123,50 +6055,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模拟温度"
-          }
-        }
-      }
-    },
-    "Skip guide" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip guide"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ignorer le guide"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跳过指南"
-          }
-        }
-      }
-    },
-    "Skip setup" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip setup"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passer cette étape"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跳过设置"
           }
         }
       }
@@ -6591,28 +6479,6 @@
         }
       }
     },
-    "Temperature monitoring is ready. To control fans, open Install Eirlo.command from a trusted, extracted ZIP and follow the prompts." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temperature monitoring is ready. To control fans, open Install Eirlo.command from a trusted, extracted ZIP and follow the prompts."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le suivi des températures est prêt. Pour régler les ventilateurs, ouvrez Install Eirlo.command après avoir extrait le ZIP d’une source fiable, puis suivez les instructions."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "现在可以监测温度。如需控制风扇，请解压来自可信来源的 ZIP 文件，打开 Install Eirlo.command 并按提示操作。"
-          }
-        }
-      }
-    },
     "Temperature source" : {
       "localizations" : {
         "en" : {
@@ -6785,28 +6651,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "温度概览"
-          }
-        }
-      }
-    },
-    "This version can’t install the helper from within Eirlo." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This version can’t install the helper from within Eirlo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cette version nécessite une installation séparée de l’utilitaire."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此版本需要单独安装辅助程序。"
           }
         }
       }
@@ -7229,6 +7073,28 @@
         }
       }
     },
+    "Wait while Eirlo checks the helper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait while Eirlo checks the helper."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo vérifie que l’utilitaire répond."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo 正在检查辅助工具是否正常响应。"
+          }
+        }
+      }
+    },
     "Waiting for approval in System Settings" : {
       "localizations" : {
         "en" : {
@@ -7291,28 +7157,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "窗口"
-          }
-        }
-      }
-    },
-    "You can keep exploring while Eirlo checks the helper." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can keep exploring while Eirlo checks the helper."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vous pouvez continuer à utiliser Eirlo pendant la vérification de l’utilitaire."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo 正在检查辅助程序，你可以继续使用其他功能。"
           }
         }
       }

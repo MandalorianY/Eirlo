@@ -57,7 +57,12 @@ struct DashboardView: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
-        .sheet(isPresented: $showsQuickStart) { QuickStartGuide() }
+        .onChange(of: controller.telemetry.hasFans && !controller.controlAccess.isEnabled, initial: true) {
+            if controller.telemetry.hasFans && !controller.controlAccess.isEnabled { showsQuickStart = true }
+        }
+        .sheet(isPresented: $showsQuickStart) {
+            QuickStartGuide(startAtSetup: controller.telemetry.hasFans && !controller.controlAccess.isEnabled)
+        }
         .frame(minWidth: Self.minimumWidth, minHeight: Self.minimumHeight)
         .monitoringTelemetry(id: "dashboard", demand: selectedSection == .overview ? .full : .none)
     }
