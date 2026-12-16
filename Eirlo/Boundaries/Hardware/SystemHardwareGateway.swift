@@ -17,6 +17,7 @@ final class SystemHardwareGateway: HardwareGateway {
         return SecCodeSignatureFlags(rawValue: flags).contains(.adhoc)
     }()
 
+    private var installingLocalHelper = false
     private let helperService: SMAppService
     private let temperatureReader = SMCTemperatureReader()
     private let fanTelemetryReader = SMCFanTelemetryReader()
@@ -282,7 +283,20 @@ final class SystemHardwareGateway: HardwareGateway {
     }
 
     func requestControlAccess() async throws {
+        guard !installingLocalHelper else { throw HardwareGatewayError.privilegedHelperRequired }
+        if Self.isAdHocBuild && !hasLocalHelper {
+            installingLocalHelper = true
+            defer { installingLocalHelper = false }
+            try await LocalHelperInstaller.install()
+            guard hasLocalHelper else { throw HardwareGatewayError.privilegedHelperRequired }
+        }
         if hasLocalHelper {
+            if let localHelperPlistPath,
+               SMAppService.statusForLegacyPlist(at: URL(fileURLWithPath: localHelperPlistPath)) == .requiresApproval {
+                controlAccess = .requiresApproval
+                SMAppService.openSystemSettingsLoginItems()
+                throw HardwareGatewayError.helperApprovalRequired
+            }
             do {
                 try await verifyLocalHelper()
             } catch HardwareGatewayError.fanControlHelperUnavailable {
@@ -320,7 +334,7 @@ final class SystemHardwareGateway: HardwareGateway {
 
     func refreshControlAccess() {
         // The local plist can remain on disk when macOS has disabled the daemon.
-        guard !(controlAccess == .unavailable && hasLocalHelper) else { return }
+        guard !installingLocalHelper, !(!controlAccess.isEnabled && hasLocalHelper) else { return }
         let newAccess = registeredControlAccess()
         if controlAccess != newAccess {
             AppLog.hardware.notice(
