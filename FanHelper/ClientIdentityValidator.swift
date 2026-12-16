@@ -4,6 +4,11 @@ import Security
 enum ClientIdentityValidator {
     static let appBundleIdentifier = "io.pelagia.eirlo"
 
+    // The operator approves this publisher once. Never take a signer from the calling app.
+    static let communityRequirement = """
+        identifier "io.pelagia.eirlo" and certificate leaf = H"a15bdcff6e09d0f7ccf5b1415f1774f7fdf146a0"
+        """
+
     static var requirement: String? {
         var code: SecCode?
         var staticCode: SecStaticCode?

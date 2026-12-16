@@ -4,16 +4,10 @@
 
 ## 0.1.0
 
-### Changed
-
-- Renamed cooling presets to profiles and removed the “Target” label above fan speed sliders. The menu now shows live RPM beside the fan icon, with Left and Right labels for individual fans.
-- Quick start opens on first launch and returns if setup is unfinished. On Macs with fans, local builds now offer helper installation directly in the guide.
-- CI previews now download as a ZIP containing the local disk image and its SHA-256 checksum.
-- The helper checks the watchdog signature before starting it and again at launch, before allowing manual control.
-- Quick start now confirms when fan control is available and shows profiles in a separate step. The practice curve uses a smooth slider that rounds to whole degrees.
-
 ### Added
 
+- A self-signed community ZIP for Apple silicon Macs. Apple has not notarized this build and macOS may block it.
+- Automatic Sparkle updates and a Homebrew cask that uses the same ZIP. The first helper installation needs administrator approval. Compatible updates from the same signer reuse the installed helper.
 - English, French and Simplified Chinese in the dashboard, setup guide and menu bar. Change the language in Settings and restart Eirlo.
 - A diagnostics preview in About with manual copying and no automatic upload.
 - Localization checks for both app bundles. Local test builds no longer offer live updates.
@@ -25,3 +19,11 @@
 - Automated checks of public release downloads, the published update feed and Sparkle signatures.
 - Stable version tags now prepare an unpublished GitHub release draft with a verified local DMG, matching source, a CycloneDX SBOM, checksums and generated notes.
 - Manual release rehearsals, scheduled simulated quality checks, dependency and workflow audits, and a single required CI check.
+
+### Changed
+
+- Renamed cooling presets to profiles and removed the “Target” label above fan speed sliders. The menu now shows live RPM beside the fan icon, with Left and Right labels for individual fans.
+- Quick start opens on first launch and returns if setup is unfinished. On Macs with fans, local builds now offer helper installation directly in the guide.
+- CI previews now download as a ZIP containing the local disk image and its SHA-256 checksum.
+- The helper checks the watchdog signature before starting it and again at launch, before allowing manual control.
+- Quick start now confirms when fan control is available and shows profiles in a separate step. The practice curve uses a smooth slider that rounds to whole degrees.

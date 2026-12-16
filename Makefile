@@ -1,4 +1,4 @@
-.PHONY: help setup generate check-project check lint build test test-unit test-unit-coverage test-disasters test-real coverage package dmg package-release reinstall check-lines clean clean-generated
+.PHONY: help setup generate check-project check lint build test test-unit test-unit-coverage test-disasters test-real coverage package dmg package-release package-community reinstall check-lines clean clean-generated
 
 PACKAGE_DIR := .derived-package
 PACKAGE_APP := $(PACKAGE_DIR)/Build/Products/Release/Eirlo.app
@@ -23,6 +23,7 @@ help:
 		'make package         Build and verify an ad hoc ARM64 preview ZIP' \
 		'make dmg             Create a verified local DMG (no Developer ID, no notarization)' \
 		'make reinstall       Rebuild, quit, and replace the installed local preview and helper' \
+		'make package-community Stage a self-signed community ZIP' \
 		'make package-release Stage the signed, notarized release (see docs/development/releasing.md)' \
 		'make clean-generated Remove local build and test output'
 
@@ -112,6 +113,9 @@ package: generate
 
 dmg: package
 	./Scripts/package-dmg.sh "$(PACKAGE_APP)" "$(PACKAGE_DIR)"
+
+package-community:
+	./Scripts/package-release.sh --community
 
 package-release:
 	./Scripts/package-release.sh

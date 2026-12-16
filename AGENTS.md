@@ -31,7 +31,7 @@ Choose the smallest relevant check from [the testing strategy](docs/development/
 
 - **Docs:** review the diff and run `ruby Scripts/check-docs.rb`. **Scripts or workflows:** run `make lint` and exercise the changed path.
 - **Swift:** `make build` for compilation; `make test-unit` for simulated XCTest. **Localized UI:** after building, run `python3 Scripts/check-localizations.py .derived`.
-- **UI interaction:** only test the changed interaction or one explicitly requested. Substitute a method from [EirloUITests](EirloUITests/EirloUITests.swift) in `xcodebuild test -scheme Eirlo -destination 'platform=macOS' -only-testing:EirloUITests/EirloUITests/METHOD`. Diagnose failures before relaunching. Reserve `make test` and unfiltered coverage or Xcode test runs for full validation with UI testing in scope.
+- **UI interaction:** only test the changed interaction or one explicitly requested. Substitute a method from [EirloUITests](EirloUITests/EirloUITests.swift) in `xcodebuild test -scheme Eirlo -destination 'platform=macOS' -only-testing:EirloUITests/EirloUITests/METHOD`. Diagnose failures before relaunching. Do not run UI tests just because you are preparing a release. Run `make test` or unfiltered Xcode tests only when the full UI suite is explicitly requested. Never overlap UI tests with `make test-disasters`.
 - **Recovery:** run `make test-disasters` with fake SMC in a logged-in macOS session. See [recovery scenarios](docs/disaster-recovery.md).
 
 ## Maintenance and handoff

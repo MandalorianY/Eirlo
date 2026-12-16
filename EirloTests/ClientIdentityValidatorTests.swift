@@ -39,6 +39,19 @@ final class ClientIdentityValidatorTests: XCTestCase {
         XCTAssertNil(ClientIdentityValidator.localRequirement(cdhash: appHash, debugCertificate: "invalid"))
     }
 
+    func testCommunityUpdatesRequirePinnedSignerAndEirloIdentifier() throws {
+        let requirement = ClientIdentityValidator.communityRequirement
+        XCTAssertEqual(requirement, """
+            identifier "io.pelagia.eirlo" and certificate leaf = H"a15bdcff6e09d0f7ccf5b1415f1774f7fdf146a0"
+            """)
+        assertValidRequirement(requirement)
+        var parsed: SecRequirement?
+        XCTAssertEqual(SecRequirementCreateWithString(requirement as CFString, [], &parsed), errSecSuccess)
+        var code: SecCode?
+        XCTAssertEqual(SecCodeCopySelf([], &code), errSecSuccess)
+        XCTAssertNotEqual(SecCodeCheckValidity(try XCTUnwrap(code), [], try XCTUnwrap(parsed)), errSecSuccess)
+    }
+
     func testExecutablePreflightRequiresExactCodeDirectoryHash() throws {
         let url = try XCTUnwrap(Bundle.main.executableURL)
         var code: SecStaticCode?

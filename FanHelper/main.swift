@@ -29,13 +29,23 @@ if arguments.count == 1 {
     ).run()
 }
 
-guard (4...5).contains(arguments.count), arguments[1] == "--local-client",
+guard (4...5).contains(arguments.count),
       let userID = uid_t(arguments[2]), userID != 0,
-      let requirement = ClientIdentityValidator.localRequirement(
+      let localRequirement = ClientIdentityValidator.localRequirement(
           cdhash: arguments[3],
           debugCertificate: arguments.count == 5 ? arguments[4] : nil
       )
 else {
+    exit(EX_USAGE)
+}
+
+let requirement: String
+switch arguments[1] {
+case "--local-client":
+    requirement = localRequirement
+case "--community-client" where arguments.count == 4:
+    requirement = ClientIdentityValidator.communityRequirement
+default:
     exit(EX_USAGE)
 }
 

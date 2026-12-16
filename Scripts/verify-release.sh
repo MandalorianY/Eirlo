@@ -47,13 +47,23 @@ if [[ $# == 0 ]]; then
     xcrun swift Scripts/verify-update.swift "$feed" "$stage/$archive" "$url/$archive"
 fi
 
+# Authenticate community downloads before passing untrusted ZIP bytes to ditto.
+if [[ $# == 2 ]] && grep -Fxq "$version" Scripts/community-versions.txt; then
+    fetch "$url/appcast.xml" "$stage/release-feed"
+    xcrun swift Scripts/verify-update.swift "$stage/release-feed" "$stage/$archive" "$url/$archive"
+fi
+
 ditto -x -k "$stage/$archive" "$stage/unpacked"
 app="$stage/unpacked/Eirlo.app"
 info="$app/Contents/Info.plist"
-codesign --verify --deep --strict \
-    -R='anchor apple generic and identifier "io.pelagia.eirlo" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists' "$app"
-xcrun stapler validate "$app"
-syspolicy_check distribution "$app"
+if grep -Fxq "$version" Scripts/community-versions.txt; then
+    ./Scripts/verify-community.sh "$app"
+else
+    codesign --verify --deep --strict \
+        -R='anchor apple generic and identifier "io.pelagia.eirlo" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists' "$app"
+    xcrun stapler validate "$app"
+    syspolicy_check distribution "$app"
+fi
 test "$(plutil -extract CFBundleShortVersionString raw "$info")" = "$version"
 test "$(plutil -extract EirloUpdatesEnabled raw "$info")" = YES
 test "$(plutil -extract SUFeedURL raw "$info")" = "$site/appcast.xml"

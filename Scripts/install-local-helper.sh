@@ -228,6 +228,8 @@ fi
 if [[ ${1:-} == --allow-debug ]]; then
     [[ $# == 2 ]] || fail "Pass the signed Debug app to --allow-debug."
     verify_local_job
+    [[ $(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:1' "$plist") == --local-client ]] ||
+        fail "Debug authorization is only available for local previews."
     operator=$(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:2' "$plist")
     [[ ${SUDO_UID:-} == "$operator" ]] || fail "Run sudo from the account that installed Eirlo."
     app=$2
@@ -315,6 +317,11 @@ if [[ $# == 0 ]]; then
     chmod -R go-w "$app"
 fi
 codesign --verify --deep --strict -R='identifier "io.pelagia.eirlo"' -- "$app"
+client_mode=--local-client
+if [[ $(plutil -extract EirloCommunityBuild raw "$app/Contents/Info.plist" 2>/dev/null || true) == true ]]; then
+    codesign --verify --deep --strict -R='identifier "io.pelagia.eirlo" and certificate leaf = H"a15bdcff6e09d0f7ccf5b1415f1774f7fdf146a0"' -- "$app"
+    client_mode=--community-client
+fi
 cdhash=$(code_hash "$app")
 [[ $cdhash =~ ^[0-9a-f]{40}$ ]] || fail "Could not read the app's code signature hash."
 
@@ -331,7 +338,7 @@ cat > "$lock/daemon.plist" <<PLIST
     <key>ProgramArguments</key>
     <array>
         <string>$helper</string>
-        <string>--local-client</string>
+        <string>$client_mode</string>
         <string>$SUDO_UID</string>
         <string>$cdhash</string>
     </array>

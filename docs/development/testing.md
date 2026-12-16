@@ -125,7 +125,7 @@ Normal launches use `SystemHardwareGateway`. The test scheme and UI test
 launcher opt into `SimulatedHardwareGateway`. Release validation on additional
 Mac model families still requires all of these gates:
 
-1. Helper is signed, notarized for distribution, and installed using `SMAppService`.
+1. Verify the selected release path: Developer ID, notarization and `SMAppService`, or the [community signer and user-bound helper](releasing.md#community-releases-without-a-paid-apple-membership).
 2. XPC accepts only validated fan IDs, modes, and clamped RPM values.
 3. Watchdog restores automatic control after UI crash, helper timeout, logout,
    shutdown, uninstall, and sleep transitions.
