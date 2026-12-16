@@ -1,6 +1,6 @@
 # Releasing Eirlo
 
-Eirlo has no public binary release yet. Until a Developer ID is available, share the [source build instructions](README.md#quick-start) rather than advertising an unnotarized download.
+Eirlo has no public binary release yet. Until a Developer ID is available, share the [source build instructions](https://github.com/MandalorianY/Eirlo#quick-start) rather than advertising an unnotarized download.
 
 ## Local DMG without a Developer ID
 
@@ -17,11 +17,11 @@ A DMG is a container, not proof of publisher identity. A checksum detects change
 
 ## Draft a release from a tag
 
-The [tag workflow](.github/workflows/release.yml) needs no Apple credentials. Set both version fields in `project.yml` higher than previous stable releases, regenerate the project, and add a nonempty `## MAJOR.MINOR.PATCH` section to the changelog.
+The [tag workflow](https://github.com/MandalorianY/Eirlo/blob/main/.github/workflows/release.yml) needs no Apple credentials. Set both version fields in `project.yml` higher than previous stable releases, regenerate the project, and add a nonempty `## MAJOR.MINOR.PATCH` section to the changelog.
 
 **Rehearse first:** Actions → Draft release → Run workflow → main. This exercises the same build and packaging checks, retains the six files for one day, and never creates a tag, attestation or release.
 
-First commit the version, regenerated Xcode project, changelog and workflows to `main`. Wait for CI to pass. From a clean checkout, use the exact `MARKETING_VERSION` in [project.yml](project.yml), for example:
+First commit the version, regenerated Xcode project, changelog and workflows to `main`. Wait for CI to pass. From a clean checkout, use the exact `MARKETING_VERSION` in [project.yml](https://github.com/MandalorianY/Eirlo/blob/main/project.yml), for example:
 
 ```sh
 git fetch origin main --tags
@@ -49,19 +49,19 @@ Do not publish this draft as-is. It does not update Pages, Sparkle or Homebrew. 
 
 Publish only signed, notarized builds from `main` as `v<VERSION>`. GitHub Releases hosts the download, GitHub Pages serves the single signed Sparkle feed from `docs/appcast.xml`, and the Homebrew cask points to the same download. Do not tag local builds or publish an additional cask or feed.
 
-`make package` verifies an ad hoc ZIP for internal testing. Its update check is disabled. Only `make package-release` opts into the live feed. Never distribute the internal ZIP as a release. See [local setup and removal](CONTRIBUTING.md#optional-supervised-hardware-work).
+`make package` verifies an ad hoc ZIP for internal testing. Its update check is disabled. Only `make package-release` opts into the live feed. Never distribute the internal ZIP as a release. See [local setup and removal](hardware.md).
 
 ## One-time setup
 
-- Install your own **Developer ID Application** signing identity on the release Mac. Supply its team as `EIRLO_DEVELOPMENT_TEAM`; no personal team is committed to the project. Store notarization credentials using `xcrun notarytool store-credentials`. Keep the Sparkle private key in the Keychain and keep a secure backup. The default Keychain account is `io.pelagia.eirlo`; set `EIRLO_SPARKLE_ACCOUNT` locally to reuse a key stored under another account name. Its public key must match `SUPublicEDKey` in [Eirlo/Info.plist](Eirlo/Info.plist).
+- Install your own **Developer ID Application** signing identity on the release Mac. Supply its team as `EIRLO_DEVELOPMENT_TEAM`; no personal team is committed to the project. Store notarization credentials using `xcrun notarytool store-credentials`. Keep the Sparkle private key in the Keychain and keep a secure backup. The default Keychain account is `io.pelagia.eirlo`; set `EIRLO_SPARKLE_ACCOUNT` locally to reuse a key stored under another account name. Its public key must match `SUPublicEDKey` in [Eirlo/Info.plist](https://github.com/MandalorianY/Eirlo/blob/main/Eirlo/Info.plist).
 - Once public distribution is approved, enable GitHub Pages for this repository with **Deploy from a branch**, **main**, and **/docs**. Enable private vulnerability reporting under the repository security settings.
-- Keep the GitHub description, README opening and [project page](docs/index.md) in sync: “Eirlo is a lightweight macOS menu bar temperature monitor and fan controller for Apple silicon Macs, with cooling presets and custom fan curves.” Check that the setup and benchmark links work on the default branch.
+- Keep the GitHub description, README opening and [project page](../index.md) in sync: “Eirlo is a lightweight macOS menu bar temperature monitor and fan controller for Apple silicon Macs, with cooling presets and custom fan curves.” Check that the setup and benchmark links work on the default branch.
 - Before the first stable release, replace the pre-release setup notice with verified download instructions, retain the simulation steps for contributors.
 - Create the public `MandalorianY/homebrew-tap` repository when the first public release is ready. The generated cask goes in `Casks/eirlo.rb`.
 
 ## Prepare a release
 
-1. Set `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in [project.yml](project.yml), run `make generate`, and commit the changes. Every subsequent release needs a new version and a higher build number.
+1. Set `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in [project.yml](https://github.com/MandalorianY/Eirlo/blob/main/project.yml), run `make generate`, and commit the changes. Every subsequent release needs a new version and a higher build number.
 2. Run `make test`, `make test-disasters` and `make test-real`. Build the distributable on the signing Mac with the matching stable tag fetched and checked against the current commit on main.
 
    ```sh
@@ -88,7 +88,7 @@ The read-only **Verify public release** workflow runs for a public repository on
 ## Publish
 
 1. Confirm the draft tag points to the exact commit built on the signing Mac. Remove the ad hoc DMG, its checksum and the local-testing notice. Replace the draft source archive, SBOM and their checksums with the matching files from the signed build. Attach `Eirlo-<VERSION>.zip` and its `.sha256` file. Review the generated notes, add the hardware tested, then publish manually. Keep the source archive available alongside the binary for each release.
-2. Confirm the versioned ZIP URL works without authentication. Copy the generated `appcast.xml` to [docs/appcast.xml](docs/appcast.xml), commit it to `main`, and confirm the published feed shows the release. Before announcing it, compare the response from `https://mandaloriany.github.io/Eirlo/appcast.xml` byte for byte with the signed file and run **Check for Updates** in the notarized app. Keep versioned assets available because their URLs are embedded in the feed. If you need to withdraw a build, replace the feed with the previous signed feed and publish a fix under a new version and build number.
+2. Confirm the versioned ZIP URL works without authentication. Copy the generated `appcast.xml` to [docs/appcast.xml](../appcast.xml), commit it to `main`, and confirm the published feed shows the release. Before announcing it, compare the response from `https://mandaloriany.github.io/Eirlo/appcast.xml` byte for byte with the signed file and run **Check for Updates** in the notarized app. Keep versioned assets available because their URLs are embedded in the feed. If you need to withdraw a build, replace the feed with the previous signed feed and publish a fix under a new version and build number.
 3. Copy the generated `eirlo.rb` into the locally checked-out tap. Audit and smoke-test the cask before pushing. Test installation, upgrade, and uninstall on a supported Mac, including refusal while recovery is pending. Select **System** and quit before disabling background permission or uninstalling, then confirm the helper is no longer running.
 
    ```sh

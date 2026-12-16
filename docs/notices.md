@@ -1,6 +1,6 @@
 # Third-party notices
 
-Eirlo bundles [license notices for its runtime dependencies](Eirlo/Resources/ThirdPartyNotices.txt). Earlier revisions also included a SwiftUI skill from [SwiftUI Agent Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill). Its license follows.
+Eirlo bundles [license notices for its runtime dependencies](https://github.com/MandalorianY/Eirlo/blob/main/Eirlo/Resources/ThirdPartyNotices.txt). Earlier revisions also included a SwiftUI skill from [SwiftUI Agent Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill). Its license follows.
 
 ```text
 MIT License
