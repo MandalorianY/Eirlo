@@ -46,11 +46,17 @@ final class HelperProcessWatchdog: @unchecked Sendable {
                 }
             }
             let process = Process()
-            process.executableURL = executableURL.deletingLastPathComponent()
+            let watchdogURL = executableURL.deletingLastPathComponent()
                 .appendingPathComponent("EirloWatchdog")
             process.arguments = arguments
             let watchdogCDHash = expectedCDHash
                 ?? Bundle.main.object(forInfoDictionaryKey: "EirloWatchdogCDHash") as? String
+            // Reject a mismatched file before spawning. Keep the launch requirement to
+            // protect against replacement between validation and execution.
+            guard let watchdogCDHash,
+                  ClientIdentityValidator.matchesExecutable(watchdogURL, cdhash: watchdogCDHash)
+            else { throw POSIXError(.EACCES) }
+            process.executableURL = watchdogURL
             process.launchRequirement = try watchdogSignature(watchdogCDHash)
             let input = FileHandle(fileDescriptor: sockets[1], closeOnDealloc: false)
             process.standardInput = input
