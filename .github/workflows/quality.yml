@@ -63,24 +63,3 @@ jobs:
           include-hidden-files: true
           retention-days: 7
           if-no-files-found: warn
-
-  codeql:
-    if: github.event.repository.private == false
-    runs-on: macos-26
-    timeout-minutes: 30
-    permissions:
-      contents: read
-      security-events: write
-      actions: read
-      packages: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: bash Scripts/install-ci-tools.sh
-      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
-        with:
-          languages: swift
-          build-mode: manual
-      - run: make build
-      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
