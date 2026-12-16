@@ -30,8 +30,9 @@ Do not disable macOS security checks.
 
 On a clean test Mac, copy Eirlo to Applications and eject this disk.
 Do not replace an existing Eirlo installation with this build.
-This is a real monitoring build, not a simulator. No helper installer
-is provided here. Live app updates are disabled.
+This build uses real hardware. Launch Eirlo from Applications.
+On a Mac with fans, choose Install Helper in Quick start to request
+administrator approval. Live updates are disabled.
 NOTE
 
 hdiutil create -quiet -volname "Eirlo Local" -fs HFS+ -format UDZO \
@@ -41,6 +42,7 @@ hdiutil attach -quiet -readonly -nobrowse -noautoopen -mountpoint "$mount" "$sta
 mounted=true
 test "$(readlink "$mount/Applications")" = /Applications
 cmp "$stage/payload/Read Me.txt" "$mount/Read Me.txt"
+cmp Scripts/install-local-helper.sh "$mount/Eirlo.app/Contents/Resources/install-local-helper.sh"
 codesign --verify --deep --strict "$mount/Eirlo.app"
 diff -qr --no-dereference "$stage/payload/Eirlo.app" "$mount/Eirlo.app"
 hdiutil detach -quiet "$mount"
