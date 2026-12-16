@@ -1,0 +1,71 @@
+#!/bin/bash
+set -euo pipefail
+
+export PATH="$PWD/.derived-ci-tools/bin:$PATH:/opt/homebrew/bin:/usr/local/bin"
+export EIRLO_REAL_HARDWARE_TESTS=0
+# Nested Git commands (including SwiftPM) must resolve their own repositories.
+for name in $(git rev-parse --local-env-vars); do unset "$name"; done
+
+fail() { echo "Eirlo pre-push: $*" >&2; exit 1; }
+verify_checkout() {
+    local state
+    state=$(git status --porcelain --untracked-files=normal)
+    [[ -z "$state" ]] || fail "Commit or set aside local changes before pushing."
+    [[ $(git rev-parse HEAD) == "$candidate" ]] || fail "HEAD changed; retry the push."
+}
+
+candidate=
+full=0
+tags=()
+while read -r local_ref oid remote_ref remote_oid; do
+    [[ "$oid" =~ ^0+$ ]] && continue
+    candidate=$(git rev-parse --verify HEAD)
+    [[ $(git rev-parse --verify "$oid^{commit}") == "$candidate" ]] ||
+        fail "Check out $local_ref and push it separately; only HEAD can be tested."
+    case "$remote_ref" in
+        refs/tags/v*) tags+=("${remote_ref#refs/tags/}"); full=1 ;;
+        refs/heads/main) full=1 ;;
+        refs/heads/*)
+            # Check both the outgoing delta and the entire PR, not just its last commit.
+            for base in "$remote_oid..HEAD" "refs/remotes/$1/main...HEAD"; do
+                if [[ "$remote_oid" =~ ^0+$ ]] || ! git diff --quiet "$base" -- \
+                    ':(exclude,top,glob)*.md' ':(exclude,glob)docs/**/*.md' \
+                    ':(exclude,glob)docs/screenshots/*.png'; then
+                    full=1
+                fi
+            done ;;
+        *) full=1 ;;
+    esac
+done
+[[ -n "$candidate" ]] || exit 0
+exec </dev/null
+verify_checkout
+for tool in gitleaks zizmor; do
+    command -v "$tool" >/dev/null || fail "Missing $tool; run brew install $tool."
+done
+for tag in "${tags[@]+"${tags[@]}"}"; do python3 Scripts/release_policy.py "$tag"; done
+gitleaks git --redact --log-opts=--all
+zizmor --offline --min-severity high .github/workflows
+
+cache=$(git rev-parse --git-path eirlo-pre-push)
+if [[ ${EIRLO_FORCE_CHECKS:-0} != 1 && -f "$cache" && $(cat "$cache") == "$candidate" ]]; then
+    echo "Reusing full local checks for $candidate"
+elif [[ $full == 0 ]]; then
+    make lint
+    ruby Scripts/check-docs.rb
+else
+    : > "$cache"
+    make check
+    export PATH="$PWD/.derived-ci-tools/xcodegen/bin:$PATH"
+    make check-project
+    make test-disasters
+    make dmg
+    (cd .derived-package && shasum -a 256 -c Eirlo-preview-arm64.zip.sha256 Eirlo-local-arm64.dmg.sha256)
+    python3 Scripts/check-packages.py
+    python3 Scripts/check-budgets.py
+    ./Scripts/test-update-verification.sh
+    verify_checkout
+    echo "$candidate" > "$cache"
+fi
+verify_checkout
+echo "Local pre-push checks passed: $candidate"

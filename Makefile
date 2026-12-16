@@ -1,4 +1,4 @@
-.PHONY: help generate check-project check lint build test test-unit test-unit-coverage test-disasters test-real coverage package dmg package-release reinstall check-lines clean clean-generated
+.PHONY: help setup generate check-project check lint build test test-unit test-unit-coverage test-disasters test-real coverage package dmg package-release reinstall check-lines clean clean-generated
 
 PACKAGE_DIR := .derived-package
 PACKAGE_APP := $(PACKAGE_DIR)/Build/Products/Release/Eirlo.app
@@ -9,6 +9,7 @@ PACKAGE_FLAGS := -disableAutomaticPackageResolution $(if $(EIRLO_SPM_DIR),-clone
 
 help:
 	@printf '%s\n' \
+		'make setup           Enable local pre-push checks' \
 		'make build           Build the Debug app' \
 		'make test-unit       Run simulated XCTest cases without UI automation' \
 		'make test-unit-coverage  Run simulated unit tests and enforce file coverage' \
@@ -33,6 +34,17 @@ check-project: generate
 	plutil -lint Dashboard-Info.plist Eirlo/Info.plist FanHelper/*.plist
 	xmllint --noout --nonet docs/appcast.xml Eirlo.xcodeproj/xcshareddata/xcschemes/*.xcscheme
 
+setup:
+	@test -x .githooks/pre-push
+	@set -e; hooks=$$(git config --get core.hooksPath || :); \
+	if [ "$$hooks" != .githooks ]; then \
+		if git config --get core.hooksPath >/dev/null || [ -n "$$(find "$$(git rev-parse --git-path hooks)" ! -type d ! -name '*.sample' -print 2>/dev/null)" ]; then \
+			echo "Existing Git hooks detected; integrate .githooks/pre-push manually." >&2; exit 1; \
+		fi; \
+		git config --local core.hooksPath .githooks; \
+	fi
+	@echo "Eirlo pre-push checks enabled."
+
 check: lint
 	ruby Scripts/check-docs.rb
 	bash Scripts/install-ci-tools.sh .derived-ci-tools
@@ -44,7 +56,7 @@ lint: check-lines
 	python3 -m py_compile Scripts/*.py
 	python3 -m unittest discover -s Scripts -p 'test_*.py'
 	python3 Scripts/check-localizations.py
-	@set -e; for script in Scripts/*.sh; do \
+	@set -e; for script in .githooks/pre-push Scripts/*.sh; do \
 		case "$$(head -n 1 "$$script")" in \
 			*'/bash') bash -n "$$script"; shellcheck "$$script" ;; \
 			*'/zsh') zsh -n "$$script" ;; \
