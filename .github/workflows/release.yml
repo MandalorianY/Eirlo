@@ -104,7 +104,7 @@ jobs:
           fi
           gh release create "$tag" --draft --verify-tag --target "$sha" \
             --title "Eirlo $version" --generate-notes \
-            --notes "**Not notarized.** This Apple silicon DMG is ad hoc signed, not Developer ID signed. macOS may block it. For local testing only on macOS 26 or later. This build reads real sensors; it includes no privileged installer and has live updates disabled. Do not replace an existing helper-managed installation. Built from $sha." \
+            --notes "**Not notarized.** This Apple silicon DMG is ad hoc signed, not Developer ID signed. macOS may block it. For local testing only on macOS 26 or later. This build reads real sensors and has live updates disabled. On Macs with fans, Quick Start requires helper setup. Selecting Install Helper requests administrator approval. Do not replace an existing helper-managed installation. Built from $sha." \
             "${files[@]}"
           # The published release endpoint cannot read a draft by tag. Use its ID.
           id=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" |
