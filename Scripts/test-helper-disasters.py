@@ -471,10 +471,15 @@ def rejected_watchdog_signature():
         shutil.copy2(original_watchdog, WATCHDOG)
         run("/usr/bin/codesign", "--force", "--sign", "-", "--identifier",
             "io.pelagia.eirlo.recovery-test.wrong-watchdog", str(WATCHDOG))
+        assert code_hash(WATCHDOG) != code_hash(BUILT_WATCHDOG), "Test watchdog still has the trusted hash"
         with Disaster("rejected-watchdog-signature") as test:
             client = test.client()
-            assert test.command(client, "manual 0 4200").startswith("FAIL")
-            assert test.restored(), "An untrusted watchdog allowed manual fan control"
+            before = read_plist(test.directory / "hardware.plist")
+            response = test.command(client, "manual 0 4200")
+            assert test.restored(), f"Untrusted watchdog allowed manual control: {response!r}"
+            assert read_plist(test.directory / "hardware.plist") == before, "Unexpected hardware changes"
+            assert response.startswith("FAIL "), f"Expected explicit watchdog rejection, got {response!r}"
+            assert test.command(client, "ping") == "OK", "Helper disconnected instead of rejecting watchdog"
     finally:
         original_watchdog.replace(WATCHDOG)
 

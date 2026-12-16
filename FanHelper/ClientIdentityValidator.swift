@@ -39,6 +39,17 @@ enum ClientIdentityValidator {
             """
     }
 
+    static func matchesExecutable(_ url: URL, cdhash: String) -> Bool {
+        guard let text = localRequirement(cdhash: cdhash) else { return false }
+        var requirement: SecRequirement?
+        var code: SecStaticCode?
+        guard SecRequirementCreateWithString(text as CFString, [], &requirement) == errSecSuccess,
+              let requirement,
+              SecStaticCodeCreateWithPath(url as CFURL, [], &code) == errSecSuccess, let code
+        else { return false }
+        return SecStaticCodeCheckValidity(code, [], requirement) == errSecSuccess
+    }
+
     static func isHash(_ value: String) -> Bool {
         value.utf8.count == 40 && value.utf8.allSatisfy {
             (48...57).contains($0) || (97...102).contains($0)

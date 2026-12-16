@@ -39,6 +39,23 @@ final class ClientIdentityValidatorTests: XCTestCase {
         XCTAssertNil(ClientIdentityValidator.localRequirement(cdhash: appHash, debugCertificate: "invalid"))
     }
 
+    func testExecutablePreflightRequiresExactCodeDirectoryHash() throws {
+        let url = try XCTUnwrap(Bundle.main.executableURL)
+        var code: SecStaticCode?
+        XCTAssertEqual(SecStaticCodeCreateWithPath(url as CFURL, [], &code), errSecSuccess)
+        var info: CFDictionary?
+        let flags = SecCSFlags(rawValue: kSecCSSigningInformation)
+        XCTAssertEqual(SecCodeCopySigningInformation(try XCTUnwrap(code), flags, &info), errSecSuccess)
+        let fields = try XCTUnwrap(info as? [String: Any])
+        let hash = try XCTUnwrap(fields[kSecCodeInfoUnique as String] as? Data)
+            .map { String(format: "%02x", $0) }.joined()
+
+        XCTAssertTrue(ClientIdentityValidator.matchesExecutable(url, cdhash: hash))
+        XCTAssertFalse(ClientIdentityValidator.matchesExecutable(url, cdhash: String(repeating: "0", count: 40)))
+        XCTAssertFalse(ClientIdentityValidator.matchesExecutable(url, cdhash: "invalid"))
+        XCTAssertFalse(ClientIdentityValidator.matchesExecutable(url.appendingPathComponent("missing"), cdhash: hash))
+    }
+
     private func assertValidRequirement(
         _ text: String, file: StaticString = #filePath, line: UInt = #line
     ) {
