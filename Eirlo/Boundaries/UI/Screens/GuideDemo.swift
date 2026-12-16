@@ -36,7 +36,7 @@ struct GuideDemo: View {
         switch scene {
         case .menu: "Menu bar preview"
         case .approval: "System Settings example"
-        case .installer: "Preview ZIP contents"
+        case .installer: "Helper installation"
         case .presets: "Profile example"
         }
     }
@@ -173,20 +173,18 @@ struct GuideDemo: View {
     }
 
     private var installer: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Eirlo preview", systemImage: "folder.fill").font(.headline)
-            Divider()
-            Label("Install Eirlo.command", systemImage: "terminal.fill")
-                .padding(6)
-                .background(.tint.opacity(revealed ? 0.18 : 0), in: .rect(cornerRadius: 6))
+        VStack(spacing: 14) {
+            EirloAppIcon(size: 54)
+            Label("Eirlo Fan Helper", systemImage: "lock.shield")
+                .font(.headline)
+            Text("Install Helper")
+                .padding(.horizontal, 16)
+                .padding(.vertical, 6)
+                .background(.tint.opacity(revealed ? 0.24 : 0.10), in: Capsule())
                 .overlay(alignment: .trailing) { pointer }
-            HStack(spacing: 6) {
-                EirloAppIcon(size: 26)
-                Text("Eirlo.app")
-            }
         }
         .padding(16)
-        .frame(width: 270)
+        .frame(width: 290)
         .demoSurface()
     }
 

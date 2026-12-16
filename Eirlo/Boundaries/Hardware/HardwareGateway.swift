@@ -117,7 +117,7 @@ enum HardwareControlAccess: Equatable, Sendable, Codable {
     case localHelperUnavailable
 
     var isEnabled: Bool { self == .enabled }
-    var offersSetup: Bool { !isEnabled && self != .localHelperUnavailable }
+    var offersSetup: Bool { !isEnabled }
 }
 
 enum HardwareGatewayError: Error, Equatable {

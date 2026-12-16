@@ -45,7 +45,7 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
         let isMenuBarOnlyUITesting = CommandLine.arguments.contains("--uitesting-menu-bar-only")
         #if DEBUG
         if isUITesting && !CommandLine.arguments.contains("--uitesting-quick-start") {
-            AppPreferences.store.set(true, forKey: AppPreferenceKey.hasOpenedDashboard)
+            AppPreferences.store.set(true, forKey: AppPreferenceKey.hasCompletedQuickStart)
         }
         #endif
         if isUITesting {
@@ -109,15 +109,14 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
                 guard let self, !isTerminating else { return }
                 menuBarController?.showTelemetry()
                 AppLog.lifecycle.notice("Initial telemetry ready sensors=\(controller.telemetry.sensors.count)")
-                if isUITesting && !isMenuBarOnlyUITesting {
-                    openDashboard()
-                } else if !isUITesting,
-                          ProcessInfo.processInfo.environment["EIRLO_USE_SIMULATION"] != "1",
-                          !AppPreferences.store.bool(forKey: AppPreferenceKey.hasOpenedDashboard) {
-                    openDashboard()
-                }
+                let opensTestWindow = isUITesting && !CommandLine.arguments.contains("--uitesting-quick-start")
+                let shouldOpen = dashboardProcess?.needsQuickStart == true || opensTestWindow
+                if !isMenuBarOnlyUITesting && shouldOpen { openDashboard(isUserInitiated: true) }
                 if controller.controlAccess.isEnabled {
                     await controller.installBackgroundService()
+                    if !shouldOpen && !isMenuBarOnlyUITesting && dashboardProcess?.needsQuickStart == true {
+                        openDashboard(isUserInitiated: true)
+                    }
                 }
             }
             await controller.handleSystemThermalCondition(

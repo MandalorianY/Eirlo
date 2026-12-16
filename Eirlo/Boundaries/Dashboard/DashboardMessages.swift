@@ -76,6 +76,7 @@ enum DashboardAction: Codable {
     case language(AppLanguage)
     case checkForUpdates
     case preference(DashboardPreferenceChange)
+    case completedQuickStart
     case presented(UUID)
     case quit
 }

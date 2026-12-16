@@ -85,11 +85,6 @@ private struct OverviewControlAccess: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .cardSurface()
-        } else if controller.telemetry.hasFans, controller.controlAccess == .localHelperUnavailable {
-            Label(HardwareControlAccess.localHelperMessage, systemImage: "fan")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         } else if !controller.telemetry.hasFans,
                   controller.issue == .fanTelemetryUnavailable || !controller.telemetry.sensors.isEmpty {
             Label(
