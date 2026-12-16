@@ -23,6 +23,12 @@ Fork the repository, create a focused branch from main and describe the problem 
 
 Keep commits focused. Describe user-visible changes in [the changelog](CHANGELOG.md). Link related issues in the PR and explain rollback for helper or persistence changes. Maintainers review green CI and any remaining hardware checks before merging.
 
+## Pre-push checks
+
+Install `brew install actionlint jq shellcheck gitleaks zizmor`, then run `make setup` once per clone. This enables [the hook](.githooks/pre-push) locally without replacing custom hooks. To disable it, run `git config --local --unset core.hooksPath`.
+
+Push from a clean checkout in a logged-in macOS session. Only push the checked-out commit. The hook scans for secrets and workflow issues, runs `make check`, verifies project generation, tests fake-hardware recovery and checks packages and updates. Existing docs-only branches can skip the build. Successful full checks are reused for the same commit; use `EIRLO_FORCE_CHECKS=1 git push` to rerun them. Run relevant UI tests separately. For release tags, wait for hosted CI to pass on that exact main commit first.
+
 ## Choosing tests
 
 For documentation, check links and the diff. For code, run `make test-unit` or the affected XCTest cases. For helper recovery changes also run `make test-disasters` in a logged-in macOS session. It uses isolated user launchd jobs and fake SMC data; see [recovery scenarios](docs/disaster-recovery.md). Run UI tests only for changed interactions, using the filters in [AGENTS.md](AGENTS.md).
