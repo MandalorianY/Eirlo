@@ -1,3 +1,4 @@
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,14 @@ class CheckTests(unittest.TestCase):
     def test_partial_run(self):
         cases = [{"nodeIdentifier": "A/testOne()", "result": "Passed"}]
         self.assertTrue(check({"A/testOne", "A/testTwo"}, cases))
+
+    def test_recovery_client_replies(self):
+        disaster = runpy.run_path("Scripts/test-helper-disasters.py")["Disaster"]
+        fixture = "print(input(), input(), flush=True)"
+        with subprocess.Popen([sys.executable, "-c", fixture], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, text=True) as client:
+            disaster.send(client, "first")
+            self.assertEqual(disaster.command(client, "second"), "first second")
 
     def test_recovery_refuses_disabled_assertions(self):
         # Load the module without running main or starting any fixture.
