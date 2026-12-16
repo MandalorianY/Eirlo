@@ -2516,6 +2516,28 @@
         }
       }
     },
+    "Eirlo can control your fans. You don’t need to change anything in System Settings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo can control your fans. You don’t need to change anything in System Settings."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo peut contrôler les ventilateurs. Vous n’avez rien à modifier dans Réglages Système."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo 可以控制风扇。你无需更改“系统设置”中的任何选项。"
+          }
+        }
+      }
+    },
     "Eirlo’s fan control helper is unavailable." : {
       "localizations" : {
         "en" : {
@@ -3458,28 +3480,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在“概览”中选择“均衡”，风扇转速会随温度自动调整。选择“系统”可将控制权交还给 macOS。"
-          }
-        }
-      }
-    },
-    "In System Settings → General → Login Items & Extensions, look for Eirlo under %@. Open at Login is a separate setting." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In System Settings → General → Login Items & Extensions, look for Eirlo under %@. Open at Login is a separate setting."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans Réglages Système → Général → Ouverture et extensions, cherchez Eirlo dans « %@ ». L’option « Ouvrir avec la session » est indépendante."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前往“系统设置”→“通用”→“登录项与扩展”，在“%@”中找到 Eirlo。“登录时打开”是另一项设置。"
           }
         }
       }
@@ -5951,28 +5951,6 @@
         }
       }
     },
-    "Show presets" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show presets"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voir les préréglages"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看预设"
-          }
-        }
-      }
-    },
     "Show setup guide" : {
       "localizations" : {
         "en" : {
@@ -7225,28 +7203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在“系统设置”中授权"
-          }
-        }
-      }
-    },
-    "Where do I allow background activity?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where do I allow background activity?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Où autoriser l’activité en arrière-plan ?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在哪里允许后台活动？"
           }
         }
       }
