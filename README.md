@@ -8,6 +8,16 @@ Eirlo is a lightweight macOS menu bar temperature monitor and fan controller for
 
 ![Eirlo dashboard showing simulated fan speeds, cooling presets and temperature sensors](docs/screenshots/overview.png)
 
+## Low background footprint
+
+Even with **Balanced** actively checking temperatures, the menu bar process averaged less than **0.1% of one CPU core**.
+
+| Memory (average) | CPU (average) | Disk reads / writes |
+| ---: | ---: | ---: |
+| 28.25 MiB | 0.082% of one core | 0 / 0 bytes |
+
+One 61.2-second sample on an M4 MacBook Pro, with the dashboard and menu closed and live menu bar temperatures off. Excludes the helper and watchdog. [Method](docs/development/performance.md#balanced-in-the-background) · [Raw data](docs/balanced-background.csv)
+
 ## Quick start
 
 There’s no stable download yet. You can try the dashboard and menu bar with simulated readings without installing a helper or changing fan speeds. You’ll need an Apple silicon Mac running macOS 26 or later, Xcode 26 or newer, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
@@ -28,7 +38,7 @@ To read real temperatures, quit the simulator and run `open .derived/Build/Produ
 Fan control is experimental. It requires a supported fan and an approved helper. If you use it, select **System** and confirm the handoff before quitting or uninstalling.
 
 - [User guide](docs/guide.md) — presets, custom curves, permissions and removal
-- [Mac compatibility](docs/compatibility.md) and [background resource use](docs/development/performance.md#balanced-in-the-background)
+- [Mac compatibility](docs/compatibility.md) and [project website](https://mandaloriany.github.io/Eirlo/)
 - [Privacy](docs/privacy.md) and [private security reporting](SECURITY.md)
 
 ## Get involved
