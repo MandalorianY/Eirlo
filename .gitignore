@@ -56,6 +56,15 @@ __pycache__/
 venv/
 skills-lock.json
 .agents/*
+# Only reviewed skills belong in the repository.
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/eirlo-fan-control/
+!.agents/skills/impeccable/
+!.agents/skills/open-source-maintainer/
+!.agents/skills/swiftui-expert-skill/
+!.agents/skills/SOURCES.md
+.agents/skills/impeccable/scripts/bin/
 
 # Editor-local settings and temporary files
 .idea/
