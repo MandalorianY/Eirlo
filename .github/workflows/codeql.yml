@@ -18,10 +18,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  analyze:
-    name: Analyze (${{ matrix.language }})
+  scope:
     if: github.event.repository.private == false
-    runs-on: ${{ matrix.runner || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      scans: ${{ steps.select.outputs.scans }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: select
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          scans=$(python3 Scripts/codeql_scope.py "$BASE_SHA")
+          echo "scans=$scans" >> "$GITHUB_OUTPUT"
+          echo "CodeQL languages: $(jq -r 'map(.language) | join(", ") | if . == "" then "none" else . end' <<< "$scans")" >> "$GITHUB_STEP_SUMMARY"
+
+  analyze:
+    needs: scope
+    if: needs.scope.outputs.scans != '[]'
+    name: Analyze (${{ matrix.language }})
+    runs-on: ${{ matrix.language == 'swift' && 'macos-26' || 'ubuntu-24.04' }}
     timeout-minutes: 40
     permissions:
       contents: read
@@ -31,19 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - language: swift
-            runner: macos-26
-            mode: manual
-          - language: c-cpp
-          - language: python
-          - language: ruby
-          - language: actions
-          # The extractor skips hidden directories during repository discovery.
-          - language: javascript-typescript
-            config: |
-              paths:
-                - .agents/skills/impeccable/scripts
+        include: ${{ fromJSON(needs.scope.outputs.scans) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
