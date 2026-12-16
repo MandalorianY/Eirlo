@@ -4,6 +4,7 @@
 
 ### Changed
 
+- CI previews now download as a ZIP containing the local disk image and its SHA-256 checksum.
 - The helper checks the watchdog signature before starting it and again at launch, before allowing manual control.
 - Quick start now confirms when fan control is available and shows presets in a separate step. The practice curve uses a smooth slider that rounds to whole degrees.
 

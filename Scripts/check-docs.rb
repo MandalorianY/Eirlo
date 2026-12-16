@@ -59,3 +59,11 @@ js = jobs.find { |j| j['language'] == 'javascript-typescript' }
 paths = YAML.safe_load(js&.fetch('config', nil) || '{}').fetch('paths', [])
 abort 'Missing JavaScript scan path' unless paths.any? { |path| !Dir[File.join(path, '**/*.js')].empty? }
 puts 'Checked CodeQL manual build and JavaScript source discovery.'
+
+# gh run download expects a ZIP container, not a raw DMG served from the ZIP endpoint.
+steps = YAML.safe_load(File.read('.github/workflows/ci.yml')).dig('jobs', 'macos', 'steps')
+preview = steps.find { |step| step.dig('with', 'name') == 'Eirlo-local-arm64' }
+options = preview&.fetch('with', {}) || {}
+files = options.fetch('path', '').lines.map(&:strip)
+abort 'Expected a zipped preview DMG and checksum' unless options.fetch('archive', true) == true &&
+  %w[.derived-package/Eirlo-local-arm64.dmg .derived-package/Eirlo-local-arm64.dmg.sha256].all? { |file| files.include?(file) }

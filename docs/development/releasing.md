@@ -54,10 +54,10 @@ Publish only signed, notarized builds from `main` as `v<VERSION>`. GitHub Releas
 ## One-time setup
 
 - Install your own **Developer ID Application** signing identity on the release Mac. Supply its team as `EIRLO_DEVELOPMENT_TEAM`; no personal team is committed to the project. Store notarization credentials using `xcrun notarytool store-credentials`. Keep the Sparkle private key in the Keychain and keep a secure backup. The default Keychain account is `io.pelagia.eirlo`; set `EIRLO_SPARKLE_ACCOUNT` locally to reuse a key stored under another account name. Its public key must match `SUPublicEDKey` in [Eirlo/Info.plist](https://github.com/MandalorianY/Eirlo/blob/main/Eirlo/Info.plist).
-- Once public distribution is approved, enable GitHub Pages for this repository with **Deploy from a branch**, **main**, and **/docs**. Enable private vulnerability reporting under the repository security settings.
+- The [project website](https://mandaloriany.github.io/Eirlo/) uses GitHub Pages with **Deploy from a branch**, **main**, and **/docs**. Keep the feed empty until the first signed release.
 - Keep the GitHub description, README opening and [project page](../index.md) in sync: “Eirlo is a lightweight macOS menu bar temperature monitor and fan controller for Apple silicon Macs, with cooling presets and custom fan curves.” Check that the setup and benchmark links work on the default branch.
 - Before the first stable release, replace the pre-release setup notice with verified download instructions, retain the simulation steps for contributors.
-- Create the public `MandalorianY/homebrew-tap` repository when the first public release is ready. The generated cask goes in `Casks/eirlo.rb`.
+- Use the existing [Homebrew tap](https://github.com/MandalorianY/homebrew-tap). Only publish `Casks/eirlo.rb` after the notarized ZIP is available and verified.
 
 ## Prepare a release
 
