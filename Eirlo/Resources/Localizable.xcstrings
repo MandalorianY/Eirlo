@@ -2449,6 +2449,28 @@
         }
       }
     },
+    "Eirlo needs permission to finish updating its fan control helper." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo needs permission to finish updating its fan control helper."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo a besoin de votre autorisation pour terminer la mise à jour de l’utilitaire de contrôle des ventilateurs."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo 需要您的授权才能完成风扇控制辅助工具的更新。"
+          }
+        }
+      }
+    },
     "Eirlo needs permission to install its fan control helper." : {
       "localizations" : {
         "en" : {

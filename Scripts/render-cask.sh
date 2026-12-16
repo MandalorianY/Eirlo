@@ -27,10 +27,10 @@ cask "eirlo" do
 
   app "Eirlo.app"
 
-  uninstall quit: "io.pelagia.eirlo",
+  uninstall quit:   "io.pelagia.eirlo",
             script: {
               executable: "/bin/sh",
-              args:       ["-c", <<~'SH'.chomp],
+              args:       ["-c", <<~SH.chomp],
                 if /usr/bin/pgrep -q -x Eirlo; then
                   echo "Eirlo is still running. Quit it before removing or replacing it." >&2
                   exit 1

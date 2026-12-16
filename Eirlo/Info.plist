@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>EirloHelperProtocol</key>
+	<integer>1</integer>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -31,7 +33,7 @@
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 	<key>SUEnableAutomaticChecks</key>
-	<false/>
+	<true/>
 	<key>SUEnableSystemProfiling</key>
 	<false/>
 	<key>SURequireSignedFeed</key>
@@ -43,7 +45,7 @@
 	<key>SUFeedURL</key>
 	<string>$(EIRLO_UPDATE_FEED_URL)</string>
 	<key>SUPublicEDKey</key>
-	<string>FQ5fhm1vOlZPT/nU5f7a6BZ/iyu/4UzPvVaZN7iL1ao=</string>
+	<string>CNN44OmPhMJAfTLcn2HM6T6BI03JRkCsil8sDPd71iY=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 </dict>

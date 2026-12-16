@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>EirloHelperProtocol</key>
+    <string>1</string>
     <key>CFBundleIdentifier</key>
     <string>io.pelagia.eirlo.smcfanhelper</string>
     <key>CFBundleName</key>
@@ -9,6 +11,6 @@
     <key>CFBundleShortVersionString</key>
     <string>0.2.0</string>
     <key>CFBundleVersion</key>
-    <string>2</string>
+    <string>3</string>
 </dict>
 </plist>

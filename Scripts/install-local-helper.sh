@@ -205,8 +205,82 @@ replace_local_installation() {
     fail "Could not update Eirlo. Restored the previous installation."
 }
 
+# Community releases sign the enclosing app, which seals the nested binaries.
+verify_community_app() {
+    local bundle=$1
+    codesign --verify --deep --strict -R='identifier "io.pelagia.eirlo" and certificate leaf = H"a15bdcff6e09d0f7ccf5b1415f1774f7fdf146a0"' -- "$bundle"
+    [[ $(plutil -extract EirloCommunityBuild raw "$bundle/Contents/Info.plist") == true ]] ||
+        fail "Expected an Eirlo community release."
+}
+
+probe_updated_helper() {
+    launchctl asuser "$SUDO_UID" sudo -u "#$SUDO_UID" -- \
+        "$installed_app/Contents/MacOS/Eirlo" --check-update-connection
+}
+
+replace_helper_only() {
+    stop_idle_job
+    if ! mv "$helper_directory" "$lock/previous-bin"; then
+        launchctl bootstrap system "$plist"
+        fail "Could not move the previous helper."
+    fi
+    # Retain both copies for recovery if any rollback operation fails.
+    trap - EXIT
+    if mv "$lock/bin" "$helper_directory"; then
+        if launchctl bootstrap system "$plist" && probe_updated_helper; then
+            trap 'rm -rf "$lock"' EXIT
+            return 0
+        fi
+        stop_idle_job
+    fi
+    if [[ -d $helper_directory ]]; then
+        mv "$helper_directory" "$lock/failed-bin"
+    fi
+    mv "$lock/previous-bin" "$helper_directory"
+    launchctl bootstrap system "$plist"
+    trap 'rm -rf "$lock"' EXIT
+    fail "Could not load the new helper. Restored the previous helper."
+}
+
+upgrade_community_helper() {
+    local staged=$1 current=$EIRLO_UPDATE_FROM candidate=$EIRLO_UPDATE_TO watchdog_hash app_hash
+    verify_local_job
+    verify_local_operator
+    [[ ! -L $plist && -d $helper_directory && ! -L $helper_directory &&
+        $(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:1' "$plist") == --community-client ]] ||
+        fail "Expected an installed community helper."
+    [[ $current =~ ^[1-9][0-9]{0,8}$ && $candidate =~ ^[1-9][0-9]{0,8}$ ]] ||
+        fail "Invalid helper build number."
+    (( candidate > current )) || fail "Refusing to downgrade the helper."
+    [[ ! -L $staged/Contents && ! -L $staged/Contents/MacOS &&
+        ! -L $staged/Contents/MacOS/EirloFanHelper && ! -L $staged/Contents/MacOS/EirloWatchdog ]] ||
+        fail "Expected embedded helper binaries, not symbolic links."
+    verify_community_app "$staged"
+    app_hash=$(code_hash "$staged")
+    [[ $app_hash =~ ^[0-9a-f]{40}$ && $(code_hash "$installed_app") == "$app_hash" ]] ||
+        fail "The installed app changed during the update."
+    [[ $(plutil -extract EirloHelperProtocol raw "$staged/Contents/Info.plist") == 1 ]] ||
+        fail "Unsupported app protocol."
+    stage_helper "$staged"
+    watchdog_hash=$(code_hash "$lock/bin/EirloWatchdog")
+    [[ $watchdog_hash =~ ^[0-9a-f]{40}$ ]] || fail "Missing watchdog signature."
+    # Recheck both actual binaries, not just version hints from the unprivileged process.
+    codesign --verify --strict -R="identifier \"$service\" and info[CFBundleVersion] = \"$current\"" "$helper"
+    codesign --verify --strict -R="info[CFBundleVersion] = \"$candidate\" and info[EirloHelperProtocol] = \"1\" and info[EirloWatchdogCDHash] = \"$watchdog_hash\"" "$lock/bin/EirloFanHelper"
+    if launchctl print "system/$service" >/dev/null 2>&1; then
+        fail "A conflicting fan helper is loaded."
+    fi
+    replace_helper_only
+}
+
 [[ ! -e $conflicting_plist && ! -L $conflicting_plist ]] ||
     fail "Remove the conflicting fan helper with its original installer first."
+
+if [[ -n ${EIRLO_UPDATE_FROM:-} ]]; then
+    [[ $# == 1 && -n ${EIRLO_UPDATE_TO:-} ]] || fail "Incomplete app update."
+    upgrade_community_helper "$1"
+    exit
+fi
 
 if [[ ${1:-} == --approve ]]; then
     verify_local_job
@@ -228,6 +302,8 @@ fi
 if [[ ${1:-} == --allow-debug ]]; then
     [[ $# == 2 ]] || fail "Pass the signed Debug app to --allow-debug."
     verify_local_job
+    [[ $(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:1' "$plist") == --local-client ]] ||
+        fail "Debug authorization is only available for local previews."
     operator=$(/usr/libexec/PlistBuddy -c 'Print :ProgramArguments:2' "$plist")
     [[ ${SUDO_UID:-} == "$operator" ]] || fail "Run sudo from the account that installed Eirlo."
     app=$2
@@ -315,6 +391,11 @@ if [[ $# == 0 ]]; then
     chmod -R go-w "$app"
 fi
 codesign --verify --deep --strict -R='identifier "io.pelagia.eirlo"' -- "$app"
+client_mode=--local-client
+if [[ $(plutil -extract EirloCommunityBuild raw "$app/Contents/Info.plist" 2>/dev/null || true) == true ]]; then
+    verify_community_app "$app"
+    client_mode=--community-client
+fi
 cdhash=$(code_hash "$app")
 [[ $cdhash =~ ^[0-9a-f]{40}$ ]] || fail "Could not read the app's code signature hash."
 
@@ -331,7 +412,7 @@ cat > "$lock/daemon.plist" <<PLIST
     <key>ProgramArguments</key>
     <array>
         <string>$helper</string>
-        <string>--local-client</string>
+        <string>$client_mode</string>
         <string>$SUDO_UID</string>
         <string>$cdhash</string>
     </array>

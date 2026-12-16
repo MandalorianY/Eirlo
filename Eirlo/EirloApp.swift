@@ -4,6 +4,23 @@ import AppKit
 @MainActor
 struct EirloApp {
     static func main() {
+        #if !EIRLO_DASHBOARD_PROCESS
+        // The installer runs this short-lived probe as the original user, never as root.
+        if CommandLine.arguments.dropFirst().elementsEqual(["--check-update-connection"]) {
+            guard getuid() != 0 else { exit(EXIT_FAILURE) }
+            Task {
+                let client = EirloFanXPCClient()
+                do {
+                    try await client.checkAvailability()
+                    client.disconnect()
+                    exit(EXIT_SUCCESS)
+                } catch {
+                    exit(EXIT_FAILURE)
+                }
+            }
+            dispatchMain()
+        }
+        #endif
         #if DEBUG && !EIRLO_DASHBOARD_PROCESS
         // Simulation has a separate preferences suite. Mirror its language for this
         // process only, before AppKit loads the menu or resolves localized strings.

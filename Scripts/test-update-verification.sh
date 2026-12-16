@@ -25,6 +25,10 @@ info="$app/Contents/Info.plist"
 version=$(plutil -extract CFBundleShortVersionString raw "$info")
 plutil -replace SUPublicEDKey -string "$(plutil -extract SUPublicEDKey raw Eirlo/Info.plist)" "$info"
 codesign -f -s - "$app"
+if "$root/Scripts/verify-community.sh" "$app" >/dev/null 2>&1; then
+    echo "Accepted an ad hoc build as a community release" >&2
+    exit 1
+fi
 mkdir release
 archive="release/Eirlo-$version.zip"
 ditto -c -k --keepParent "$app" "$archive"

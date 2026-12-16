@@ -88,18 +88,14 @@ final class ApplicationSettingsController {
             return
         }
         AppLog.settings.notice("User requested an update check")
-        if !hasStartedUpdater {
-            // Sparkle's saved setting takes precedence over the Info.plist default.
-            let updater = updaterController.updater
-            if updater.automaticallyChecksForUpdates {
-                updater.automaticallyChecksForUpdates = false
-            }
-            updaterController.startUpdater()
-            guard updater.canCheckForUpdates else { return }
-            hasStartedUpdater = true
-            observeUpdaterState()
-        }
         updaterController.checkForUpdates(nil)
+    }
+
+    func startUpdateChecks() {
+        guard canCheckForUpdates, !hasStartedUpdater else { return }
+        hasStartedUpdater = true
+        updaterController.startUpdater()
+        observeUpdaterState()
     }
 
     func observeUpdateSession(_ onChange: @escaping @MainActor () -> Void) {

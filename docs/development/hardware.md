@@ -33,3 +33,13 @@ The helper checks the account that ran `sudo` and the app's code signature hash.
 ## Remove the local helper
 
 To remove it or install a new build, select **System**, confirm the handoff, quit Eirlo, wait for the helper to exit, and run `sudo ./Scripts/install-local-helper.sh --remove`. If you previously used the signed release helper, disable it in **System Settings → General → Login Items & Extensions** before installing the local helper.
+
+## Verify a unified community update
+
+Use two community builds signed by the same publisher. With System control confirmed, update Eirlo in Applications through Sparkle, Homebrew or a DMG and launch it. Test each case:
+
+- Same helper build: no authorization prompt. Verify access to the existing helper.
+- New helper build: approve the macOS prompt. Confirm that the helper and watchdog changed together, the launch daemon configuration stayed intact and Eirlo regained access.
+- Cancel authorization: confirm the old compatible helper still works. Relaunch Eirlo to retry.
+
+If startup or the XPC check fails, the installer attempts to restore the previous pair. If rollback cannot safely complete, retain the installation lock directory for recovery. Confirm System control before ending the session.

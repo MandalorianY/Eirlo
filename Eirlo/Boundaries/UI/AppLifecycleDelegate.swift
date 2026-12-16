@@ -52,6 +52,7 @@ final class AppLifecycleDelegate: NSObject, NSApplicationDelegate, NSWindowDeleg
             NSApplication.shared.setActivationPolicy(.accessory)
         }
         applicationSettings.observeUpdateSession { [weak self] in self?.updateDockPresence() }
+        applicationSettings.startUpdateChecks()
         menuBarController = NativeMenuBarController(
             controller: controller,
             applicationSettings: applicationSettings,

@@ -6,7 +6,8 @@ import ServiceManagement
 @MainActor
 final class SystemHardwareGateway: HardwareGateway {
     let sourceDescription = "Apple SMC"
-    private static let isAdHocBuild: Bool = {
+    private static let usesLocalInstaller: Bool = {
+        if Bundle.main.object(forInfoDictionaryKey: "EirloCommunityBuild") as? Bool == true { return true }
         var code: SecStaticCode?
         var information: CFDictionary?
         guard SecStaticCodeCreateWithPath(Bundle.main.bundleURL as CFURL, [], &code) == errSecSuccess,
@@ -18,6 +19,7 @@ final class SystemHardwareGateway: HardwareGateway {
     }()
 
     private var installingLocalHelper = false
+    private var checkedUpdate = false
     private let helperService: SMAppService
     private let temperatureReader = SMCTemperatureReader()
     private let fanTelemetryReader = SMCFanTelemetryReader()
@@ -52,16 +54,13 @@ final class SystemHardwareGateway: HardwareGateway {
     }
 
     private var hasLocalHelper: Bool {
-        guard let localHelperPlistPath else { return false }
-        return FileManager.default.fileExists(atPath: localHelperPlistPath)
+        localHelperPlistPath.map { FileManager.default.fileExists(atPath: $0) } ?? false
     }
 
     private func registeredControlAccess() -> HardwareControlAccess {
-        if hasLocalHelper {
-            // The sudo installer bootstraps launchd directly. Use XPC to verify that job.
-            return .enabled
-        }
-        if Self.isAdHocBuild { return .localHelperUnavailable }
+        // The local installer bootstraps launchd directly. Verify that job over XPC.
+        if hasLocalHelper { return .enabled }
+        if Self.usesLocalInstaller { return .localHelperUnavailable }
         return switch helperService.status {
         case .enabled: .enabled
         case .notRegistered: .notRegistered
@@ -128,7 +127,7 @@ final class SystemHardwareGateway: HardwareGateway {
             disconnectHelperIfIdle()
         case .fixed(let targetRPM), .curve(let targetRPM):
             let mode = command.mode
-            guard controlAccess.isEnabled else {
+            guard controlAccess.isEnabled, !installingLocalHelper else {
                 AppLog.hardware.warning(
                     "Rejected fan command fan=\(id, privacy: .public) mode=\(mode.rawValue, privacy: .public) controlAccess=\(String(describing: self.controlAccess), privacy: .public)"
                 )
@@ -240,15 +239,28 @@ final class SystemHardwareGateway: HardwareGateway {
     func installBackgroundService() async throws {
         refreshControlAccess()
         if hasLocalHelper {
+            guard !installingLocalHelper else { return }
+            if !checkedUpdate && localHelperPlistPath == eirloLocalHelperPlistPath {
+                checkedUpdate = true
+                installingLocalHelper = true
+                defer { installingLocalHelper = false }
+                do {
+                    if let update = try await LocalHelperInstaller.pendingUpdate(),
+                       unconfirmedFanIDs.isEmpty, commandedModes.values.allSatisfy({ $0 == .automatic }),
+                       await isRecoveryJournalEmpty(), !Task.isCancelled {
+                        writer.disconnect()
+                        try await LocalHelperInstaller.install(update: update)
+                    }
+                } catch {
+                    // Cancellation or rollback can leave the previous compatible helper running.
+                    AppLog.hardware.warning("Eirlo update deferred; verifying the installed helper")
+                }
+            }
             try await verifyLocalHelper()
             return
         }
-        guard !Self.isAdHocBuild else { return }
-        let status = helperService.status
-        AppLog.hardware.notice(
-            "Installing fan helper status=\(String(describing: status), privacy: .public)"
-        )
-        switch status {
+        guard !Self.usesLocalInstaller else { return }
+        switch helperService.status {
         case .notRegistered, .notFound:
             try helperService.register()
         case .enabled:
@@ -284,7 +296,7 @@ final class SystemHardwareGateway: HardwareGateway {
 
     func requestControlAccess() async throws {
         guard !installingLocalHelper else { throw HardwareGatewayError.privilegedHelperRequired }
-        if Self.isAdHocBuild && !hasLocalHelper {
+        if Self.usesLocalInstaller && !hasLocalHelper {
             installingLocalHelper = true
             defer { installingLocalHelper = false }
             try await LocalHelperInstaller.install()
@@ -305,13 +317,9 @@ final class SystemHardwareGateway: HardwareGateway {
             }
             return
         }
-        guard !Self.isAdHocBuild else { return }
+        guard !Self.usesLocalInstaller else { return }
         refreshControlAccess()
-        let status = helperService.status
-        AppLog.hardware.notice(
-            "Requesting fan-control access status=\(String(describing: status), privacy: .public)"
-        )
-        switch status {
+        switch helperService.status {
         case .enabled:
             try await writer.checkAvailability()
             disconnectHelperIfIdle()
@@ -356,7 +364,6 @@ final class SystemHardwareGateway: HardwareGateway {
         }
         return index
     }
-
 }
 
 @MainActor

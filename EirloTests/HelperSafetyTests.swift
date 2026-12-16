@@ -2,6 +2,22 @@ import XCTest
 @testable import Eirlo
 
 final class HelperSafetyTests: XCTestCase {
+    func testCommunityAppUpdatesOnlyReplaceOlderCompatibleHelpers() throws {
+        let candidate: [String: Any] = ["CFBundleVersion": "3", "EirloHelperProtocol": "1"]
+        typealias Update = LocalHelperInstaller.Update
+        let plan = try XCTUnwrap(Update.plan(installed: ["CFBundleVersion": "2"], bundled: candidate))
+        XCTAssertEqual(plan, Update(installed: 2, bundled: 3))
+        XCTAssertNil(try Update.plan(installed: candidate, bundled: candidate))
+        XCTAssertNil(try Update.plan(installed: ["CFBundleVersion": "10", "EirloHelperProtocol": "1"], bundled: candidate))
+        XCTAssertThrowsError(try Update.plan(installed: ["CFBundleVersion": "2", "EirloHelperProtocol": "2"], bundled: candidate))
+        XCTAssertThrowsError(try Update.plan(installed: candidate, bundled: ["CFBundleVersion": "4"]))
+        XCTAssertThrowsError(try Update.plan(installed: [:], bundled: candidate))
+        let hash = Data(repeating: 1, count: 20)
+        let command = try XCTUnwrap(LocalHelperInstaller.command(hash: hash, user: 501, update: plan))
+        XCTAssertTrue(command.contains("EIRLO_UPDATE_FROM=2 EIRLO_UPDATE_TO=3"))
+        XCTAssertFalse(try XCTUnwrap(LocalHelperInstaller.command(hash: hash, user: 501)).contains("EIRLO_UPDATE_FROM"))
+    }
+
     private enum FirmwareFailure: Error { case rejected }
 
     func testSuccessfulTransportWriteDoesNotAcknowledgeUnchangedFirmwareMode() {

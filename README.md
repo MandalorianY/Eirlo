@@ -20,7 +20,7 @@ One 61.2-second sample on an M4 MacBook Pro, with the dashboard and menu closed 
 
 ## Quick start
 
-There’s no stable download yet. You can try the dashboard and menu bar with simulated readings without installing a helper or changing fan speeds. You’ll need an Apple silicon Mac running macOS 26 or later, Xcode 26 or newer, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+Community builds are self-signed, not notarized by Apple. macOS may block them. [Release and upgrade policy](docs/development/releasing.md#community-releases-without-a-paid-apple-membership). You can try the dashboard and menu bar with simulated readings without installing a helper or changing fan speeds. You’ll need an Apple silicon Mac running macOS 26 or later, Xcode 26 or newer, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```sh
 git clone https://github.com/MandalorianY/Eirlo.git
@@ -35,7 +35,7 @@ Click the fan icon in the menu bar and choose **Open Dashboard**. Simulation use
 
 To read real temperatures, quit the simulator and run `open .derived/Build/Products/Debug/Eirlo.app`. Leave **System** selected to let macOS manage cooling. Monitoring needs no helper, even on fanless Macs.
 
-Fan control is experimental. It requires a supported fan and an approved helper. If you use it, select **System** and confirm the handoff before quitting or uninstalling.
+Fan control is experimental. It requires a supported fan and an approved helper. Community builds update the helper with Eirlo. If a newer helper is included, macOS asks for administrator approval on the next launch. If you use it, select **System** and confirm the handoff before quitting or uninstalling.
 
 - [User guide](docs/guide.md) — presets, custom curves, permissions and removal
 - [Mac compatibility](docs/compatibility.md) and [project website](https://mandaloriany.github.io/Eirlo/)
