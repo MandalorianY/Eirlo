@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0
+
 ### Changed
 
 - Renamed cooling presets to profiles and removed the “Target” label above fan speed sliders. The menu now shows live RPM beside the fan icon, with Left and Right labels for individual fans.
@@ -10,16 +12,13 @@
 - The helper checks the watchdog signature before starting it and again at launch, before allowing manual control.
 - Quick start now confirms when fan control is available and shows profiles in a separate step. The practice curve uses a smooth slider that rounds to whole degrees.
 
-## 0.1.0
-
 ### Added
 
 - English, French and Simplified Chinese in the dashboard, setup guide and menu bar. Change the language in Settings and restart Eirlo.
 - A diagnostics preview in About with manual copying and no automatic upload.
 - Localization checks for both app bundles. Local test builds no longer offer live updates.
-- A skippable first-dashboard guide with animated setup instructions and a practice fan curve. Replay it in Settings → Quick start.
 - Menu bar monitoring and a dashboard for Apple silicon Macs running macOS 26 or later.
-- Cooling presets, custom fan curves and fixed speeds on supported models.
+- Cooling profiles, custom fan curves and fixed speeds on supported models.
 - A privileged helper and separate watchdog for recovery after interrupted fan control.
 - Simulated hardware, process recovery fixtures and ARM64 preview packaging.
 - Local disk image packaging with a SHA-256 checksum and read-only verification.
