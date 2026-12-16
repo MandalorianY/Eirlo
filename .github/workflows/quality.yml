@@ -34,7 +34,7 @@ jobs:
       - name: Full simulated suite and overall coverage
         if: github.event_name == 'schedule' || inputs.full
         run: make test
-      - name: Focused UI, keyboard and localization checks
+      - name: Smoke test setup, menu sliders and curve editing
         if: github.event_name == 'workflow_dispatch' && !inputs.full
         run: |
           mkdir -p .test-results

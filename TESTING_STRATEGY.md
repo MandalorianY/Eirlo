@@ -19,7 +19,7 @@ Coverage reference: [Determining how much code your tests cover](https://develop
 | Boundary: simulated hardware | Deterministic range invariants | Read snapshot → command → next snapshot | The test fan visibly moves toward the requested target | Polling cadence and history memory cap | Run without helper or physical fan access |
 | Boundary: real SMC and privileged helper | Pure fan-index, finite-RPM, range-clamp, and watchdog policies | Opt-in read-only probe checks the physical SMC inventory | A separately supervised write check proves the signed helper changes RPM and restores Auto | Sensor scan and XPC round-trip budgets before release | Physical thermal bench with independent temperature monitor |
 | Boundary: preset persistence | Codable formats | Isolated UserDefaults and in-memory repository round trips | Custom preset saves and deletes without affecting built-ins | 500-preset load/save budget before release | Missing and corrupt JSON fail closed to defaults |
-| Boundary: SwiftUI dashboard | View state remains in controller tests | UI test launches the full built app | Navigate Overview → Fan curves → Settings → About; edit and save a fan curve | XCTest calculation benchmark; Instruments before release | Keyboard navigation, VoiceOver, small window, light/dark mode |
+| Boundary: SwiftUI dashboard | View state remains in controller tests | UI test launches the full built app | Navigate Overview → Fan curves → Settings → About; edit and apply a fan curve | XCTest calculation benchmark; Instruments before release | Keyboard navigation, VoiceOver, small window, light/dark mode |
 | Boundary: menu-bar window | Menu state derives from controller | UI automation opens the actual status item | CPU/GPU temperatures, direct fan slider, and dashboard button exist | Idle CPU and memory sampling before release | Notch/limited menu-bar space, close/reopen dashboard |
 
 ## Automated suites
@@ -46,17 +46,19 @@ Coverage reference: [Determining how much code your tests cover](https://develop
   interpolation, source resolution, complete decisions, and bootstrap smoke.
 - `EnergyPolicyTests`: hidden System mode performs no polling, custom control
   retains safety monitoring, and helper writes are coalesced until heartbeat.
-- `EirloUITests`: keyboard navigation covers the core dashboard screens. The
-  curve editor flow saves a preset with Command-S, and the menu-bar preset
-  flow covers restoring a manual fan target. The helper startup test checks
-  menu temperatures and opening the dashboard from the menu bar. A separate
-  test covers firmware handoff. Navigation checks the temperature
-  block editor, and `TemperaturePreferencesTests` covers block bounds.
-  Screenshots are retained as `.xcresult` attachments. Debug UI runs use a
-  fresh presentation-preference suite to isolate the user's saved sensor
-  choices without changing their persistent preferences.
+- `EirloUITests`: keep one test per interaction that needs the running app.
+  The three smoke tests cover setup approval, shared and individual menu
+  sliders, and applying a multi-sensor curve. The full suite adds keyboard
+  navigation, pending firmware handoff, the French menu-to-dashboard flow
+  and Chinese onboarding and diagnostics. Debug runs use simulated hardware
+  and isolated presentation preferences.
 
-Run the normal suite and enforce coverage:
+Keep policy, bounds and persistence cases in XCTest rather than launching
+another app instance for each variation. Check appearance, slider overshoot,
+window resizing and preset colors manually before release. For a single
+interaction, use the [targeted command](AGENTS.md).
+
+Run all simulated tests and enforce coverage:
 
 ```sh
 make test
@@ -78,7 +80,7 @@ against that run’s `.xcresult`. The unit-only overall percentage is informatio
 the whole-app floor requires UI automation and is still enforced by `make test`.
 The XCTest reporter requires a matching result bundle and compares test identifiers with the zero-argument XCTest methods declared in the selected suite. Only `RealHardwareIntegrationTests` may skip, and those tests must never run hardware checks in simulation. Keep one XCTestCase class per test file. The focused run and its result checker both use `Scripts/ui-smoke.txt`.
 
-The weekly quality job runs the full simulated suite. The manual smoke run covers keyboard navigation, onboarding, localized labels, control geometry and screenshots for review. Failed CI runs retain results, any helper recovery report and allowlisted Eirlo crash metadata for seven days.
+The weekly quality job runs the full simulated suite. The manual quality workflow defaults to the three smoke tests. Failed CI runs retain results, any helper recovery report and allowlisted Eirlo crash metadata for seven days.
 
 `python3 Scripts/check-budgets.py` reads the most recent unit metrics and packaged files. It limits median CPU time, elapsed time and peak process memory for the three synthetic benchmarks, and caps the DMG at 12 MiB and the app at 30 MiB. These conservative ceilings are not measurements of battery use or the physical helper. Review runner variance before adjusting them.
 

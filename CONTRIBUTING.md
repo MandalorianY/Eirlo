@@ -46,7 +46,7 @@ Add user-facing text to [the shared string catalog](Eirlo/Resources/Localizable.
 - **security** checks all Git history with redaction and audits workflow security offline. Public PRs also get dependency review. The weekly run reports upstream changes without merging them.
 - **pages** validates local Markdown links, issue forms and action pins, then builds Pages without deployment and checks the appcast bytes.
 - **Eirlo CI** is the aggregate check to require in branch protection. It requires the preceding jobs and permits a skipped macOS job only for a confirmed docs-only PR.
-- **Simulated quality** runs weekly with full coverage and static analysis, and on demand with focused English, French and Chinese UI checks or the full suite. CodeQL runs for public repositories. No physical fan tests run in any workflow.
+- **Simulated quality** runs weekly with full coverage and static analysis, and on demand with three UI smoke tests (setup, menu sliders and curve editing) or the full suite. CodeQL runs for public repositories. No physical fan tests run in any workflow.
 
 The macOS job verifies the unpacked ZIP and read-only DMG without launching either. It also checks that the public update verifier rejects modified archives and feeds using a disposable test key. Ordinary pushes to `main` retain the local DMG for seven days. Release staging uses a separate one-day artifact. Compare `shasum -a 256 Eirlo-local-arm64.dmg` with the run summary to check integrity, not developer identity. The DMG has no installer script, no simulation mode and no live updates. It is not a public release. Never run a PR artifact’s installer with administrator privileges.
 
