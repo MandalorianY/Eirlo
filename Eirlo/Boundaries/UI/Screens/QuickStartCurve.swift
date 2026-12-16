@@ -83,7 +83,10 @@ struct QuickStartCurve: View {
                 }
             }
             .accessibilityHidden(true)
-            Slider(value: $temperature, in: range, step: 1) {
+            Slider(value: Binding(
+                get: { temperature },
+                set: { temperature = $0.rounded() }
+            ), in: range) {
                 Text("Simulated temperature")
             } onEditingChanged: { editing in
                 if editing { editingTemperature = true }
@@ -100,8 +103,6 @@ struct QuickStartCurve: View {
             .accessibilityIdentifier("guide.temperature")
             HStack {
                 Text(unit.formatted(range.lowerBound, includesUnit: true))
-                Spacer()
-                Text("Simulated temperature")
                 Spacer()
                 Text(unit.formatted(range.upperBound, includesUnit: true))
             }

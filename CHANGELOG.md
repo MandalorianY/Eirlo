@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Quick start now confirms when fan control is available and shows presets in a separate step. The practice curve uses a smooth slider that rounds to whole degrees.
+
 ## 0.1.0
 
 ### Added

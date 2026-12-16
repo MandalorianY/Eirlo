@@ -3,7 +3,7 @@ import SwiftUI
 struct QuickStartGuide: View {
     static let previewHeight: CGFloat = 234
 
-    private enum Step: Int { case menu = 1, setup, curve }
+    private enum Step { case menu, setup, presets, curve }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -13,7 +13,6 @@ struct QuickStartGuide: View {
     @State private var step: Step
     @State private var requestingAccess = false
     @State private var attemptedSetup = false
-    @State private var showingPermission = false
     @State private var exampleTemperature = 58.0
 
     init(startAtSetup: Bool = false) {
@@ -22,7 +21,11 @@ struct QuickStartGuide: View {
 
     private var hasFans: Bool { controller.telemetry.hasFans }
     private var access: HardwareControlAccess { controller.controlAccess }
-    private var lastStep: Step { hasFans ? .curve : .setup }
+    private var steps: [Step] {
+        guard hasFans else { return [.menu, .setup] }
+        return access.isEnabled ? [.menu, .setup, .presets, .curve] : [.menu, .setup, .curve]
+    }
+    private var position: Int { steps.firstIndex(of: step) ?? 1 }
     private var offersSetup: Bool {
         step == .setup && hasFans && access.offersSetup && controller.fanControlProgressTitle == nil
     }
@@ -33,11 +36,11 @@ struct QuickStartGuide: View {
                 EirloBrand()
                 Divider().frame(height: 16).padding(.horizontal, 4)
                 Text("Quick start").font(.headline)
-                Text("\(step.rawValue) of \(lastStep.rawValue)")
+                Text("\(position + 1) of \(steps.count)")
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Spacer()
-                if step != lastStep {
+                if step != steps.last {
                     Button(step == .menu ? "Skip guide" : "Close guide") { dismiss() }
                         .buttonStyle(.borderless)
                         .accessibilityIdentifier("guide.skip")
@@ -48,6 +51,7 @@ struct QuickStartGuide: View {
                 switch step {
                 case .menu: menu
                 case .setup: setup
+                case .presets: presets
                 case .curve: QuickStartCurve(temperature: $exampleTemperature)
                 }
             }
@@ -68,15 +72,15 @@ struct QuickStartGuide: View {
         .background(OverviewBackground())
         .onExitCommand { dismiss() }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: step)
-        .onChange(of: hasFans) {
-            if !hasFans && step == .curve { step = .setup }
+        .onChange(of: steps) {
+            if !steps.contains(step) { step = .setup }
         }
     }
 
     private var navigation: some View {
         HStack(spacing: 10) {
-            if step != .menu {
-                Button("Back") { step = step == .curve ? .setup : .menu }
+            if position > 0 {
+                Button("Back") { step = steps[position - 1] }
                     .accessibilityIdentifier("guide.back")
             }
             Spacer()
@@ -90,9 +94,9 @@ struct QuickStartGuide: View {
                     .disabled(requestingAccess || controller.criticalWarningMessage != nil)
                     .accessibilityIdentifier("guide.enableControl")
             } else {
-                Button(step == lastStep ? "Done" : "Next") {
-                    if step == lastStep { dismiss() }
-                    else { step = step == .menu ? .setup : .curve }
+                Button(step == steps.last ? "Done" : "Next") {
+                    if position + 1 >= steps.count { dismiss() }
+                    else { step = steps[position + 1] }
                 }
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("guide.next")
@@ -133,20 +137,23 @@ struct QuickStartGuide: View {
             GuideDemo(scene: .menu, showsTemperature: showsTemperature)
             FanControlProgress(title: progress)
         } else if access.isEnabled {
-            GuideHeading("Fan control is available", detail: showingPermission
-                         ? String(localized: "In System Settings → General → Login Items & Extensions, look for Eirlo under \(HardwareControlAccess.backgroundActivityTitle). Open at Login is a separate setting.")
-                         : String(localized: "In Overview, choose Balanced to adjust fan speed automatically as temperatures change. Choose System to return control to macOS."))
-            GuideDemo(scene: showingPermission ? .approval : .presets)
-            Button(showingPermission ? "Show presets" : "Where do I allow background activity?") {
-                showingPermission.toggle()
-            }
-            .accessibilityIdentifier("guide.permissionLocation")
+            GuideHeading("Fan control is available", detail: String(localized: "Eirlo can control your fans. You don’t need to change anything in System Settings."))
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(.green)
+                .frame(maxWidth: .infinity, minHeight: Self.previewHeight)
+                .accessibilityHidden(true)
         } else {
             GuideHeading("Fan control is optional", detail: approvalInstructions)
             GuideDemo(scene: .approval)
             Label(accessStatus, systemImage: "lock")
                 .accessibilityIdentifier("guide.accessStatus")
         }
+    }
+
+    @ViewBuilder private var presets: some View {
+        GuideHeading("Presets", detail: String(localized: "In Overview, choose Balanced to adjust fan speed automatically as temperatures change. Choose System to return control to macOS."))
+        GuideDemo(scene: .presets)
     }
 
     private var accessStatus: String {
