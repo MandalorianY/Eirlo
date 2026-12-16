@@ -883,68 +883,68 @@
         }
       }
     },
-    "Apply a preset to %@" : {
+    "Apply a profile to %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply a preset to %@"
+            "value" : "Apply a profile to %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : choisissez un préréglage"
+            "value" : "%@ : choisissez un profil"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为%@选择预设"
+            "value" : "为%@选择方案"
           }
         }
       }
     },
-    "Apply a preset to all fans" : {
+    "Apply a profile to all fans" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply a preset to all fans"
+            "value" : "Apply a profile to all fans"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appliquer un préréglage à tous les ventilateurs"
+            "value" : "Appliquer un profil à tous les ventilateurs"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将预设应用到所有风扇"
+            "value" : "将方案应用到所有风扇"
           }
         }
       }
     },
-    "Apply a preset to this fan" : {
+    "Apply a profile to this fan" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apply a preset to this fan"
+            "value" : "Apply a profile to this fan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appliquer un préréglage à ce ventilateur"
+            "value" : "Appliquer un profil à ce ventilateur"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将预设应用到此风扇"
+            "value" : "将方案应用到此风扇"
           }
         }
       }
@@ -1544,24 +1544,24 @@
         }
       }
     },
-    "Choose a preset to apply it immediately." : {
+    "Choose a profile to apply it immediately." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a preset to apply it immediately."
+            "value" : "Choose a profile to apply it immediately."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un préréglage pour l’appliquer immédiatement."
+            "value" : "Choisissez un profil pour l’appliquer immédiatement."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择预设即可立即应用。"
+            "value" : "选择方案即可立即应用。"
           }
         }
       }
@@ -1743,24 +1743,24 @@
         }
       }
     },
-    "Cooling preset" : {
+    "Cooling profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cooling preset"
+            "value" : "Cooling profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préréglage de ventilation"
+            "value" : "Profil de ventilation"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "散热预设"
+            "value" : "散热方案"
           }
         }
       }
@@ -2029,24 +2029,24 @@
         }
       }
     },
-    "Curve preset" : {
+    "Curve profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Curve preset"
+            "value" : "Curve profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préréglage de courbe"
+            "value" : "Profil de courbe"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "曲线预设"
+            "value" : "曲线方案"
           }
         }
       }
@@ -2118,46 +2118,46 @@
         }
       }
     },
-    "Delete %@ preset" : {
+    "Delete %@ profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete %@ preset"
+            "value" : "Delete %@ profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer le préréglage « %@ »"
+            "value" : "Supprimer le profil « %@ »"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除预设“%@”"
+            "value" : "删除方案“%@”"
           }
         }
       }
     },
-    "Delete saved preset" : {
+    "Delete saved profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete saved preset"
+            "value" : "Delete saved profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprimer un préréglage enregistré"
+            "value" : "Supprimer un profil enregistré"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "删除已保存的预设"
+            "value" : "删除已保存的方案"
           }
         }
       }
@@ -2383,6 +2383,28 @@
         }
       }
     },
+    "Eirlo can control your fans. You don’t need to change anything in System Settings." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo can control your fans. You don’t need to change anything in System Settings."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo peut contrôler les ventilateurs. Vous n’avez rien à modifier dans Réglages Système."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eirlo 可以控制风扇。你无需更改“系统设置”中的任何选项。"
+          }
+        }
+      }
+    },
     "Eirlo checks the CPU and GPU separately and uses whichever needs more cooling." : {
       "localizations" : {
         "en" : {
@@ -2516,28 +2538,6 @@
         }
       }
     },
-    "Eirlo can control your fans. You don’t need to change anything in System Settings." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo can control your fans. You don’t need to change anything in System Settings."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo peut contrôler les ventilateurs. Vous n’avez rien à modifier dans Réglages Système."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eirlo 可以控制风扇。你无需更改“系统设置”中的任何选项。"
-          }
-        }
-      }
-    },
     "Eirlo’s fan control helper is unavailable." : {
       "localizations" : {
         "en" : {
@@ -2604,24 +2604,24 @@
         }
       }
     },
-    "Enable fan control to use cooling presets, fixed speeds, and custom curves." : {
+    "Enable fan control to use cooling profiles, fixed speeds, and custom curves." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable fan control to use cooling presets, fixed speeds, and custom curves."
+            "value" : "Enable fan control to use cooling profiles, fixed speeds, and custom curves."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez le contrôle des ventilateurs pour utiliser les préréglages, définir une vitesse fixe ou créer vos propres courbes."
+            "value" : "Activez le contrôle des ventilateurs pour utiliser les profils, définir une vitesse fixe ou créer vos propres courbes."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启用风扇控制，即可使用散热预设、设定固定转速或自定义风扇曲线。"
+            "value" : "启用风扇控制，即可使用散热方案、设定固定转速或自定义风扇曲线。"
           }
         }
       }
@@ -3794,6 +3794,28 @@
         }
       }
     },
+    "Left" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gauche"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左侧"
+          }
+        }
+      }
+    },
     "Left fan" : {
       "localizations" : {
         "en" : {
@@ -3838,24 +3860,24 @@
         }
       }
     },
-    "Load a preset’s curves here. Apply your changes when you’re ready to use them." : {
+    "Load a profile’s curves here. Apply your changes when you’re ready to use them." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Load a preset’s curves here. Apply your changes when you’re ready to use them."
+            "value" : "Load a profile’s curves here. Apply your changes when you’re ready to use them."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chargez les courbes d’un préréglage, puis appliquez vos modifications pour les utiliser."
+            "value" : "Chargez les courbes d’un profil, puis appliquez vos modifications pour les utiliser."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将预设曲线载入编辑器。应用更改后，新的曲线才会生效。"
+            "value" : "将方案中的曲线载入编辑器。应用更改后，新的曲线才会生效。"
           }
         }
       }
@@ -4311,13 +4333,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour utiliser d’autres préréglages que « Système », activez le contrôle des ventilateurs dans « Vue d’ensemble »."
+            "value" : "Pour utiliser d’autres profils que « Système », activez le contrôle des ventilateurs dans « Vue d’ensemble »."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“概览”中启用风扇控制后，才能使用“系统”以外的预设。"
+            "value" : "在“概览”中启用风扇控制后，才能使用“系统”以外的方案。"
           }
         }
       }
@@ -4344,24 +4366,24 @@
         }
       }
     },
-    "Only the information below will be copied. No logs, serial numbers or preset names are included." : {
+    "Only the information below will be copied. No logs, serial numbers or profile names are included." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only the information below will be copied. No logs, serial numbers or preset names are included."
+            "value" : "Only the information below will be copied. No logs, serial numbers or profile names are included."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seules les informations ci-dessous seront copiées. Le rapport ne contient ni journaux, ni numéros de série, ni noms de préréglages."
+            "value" : "Seules les informations ci-dessous seront copiées. Le rapport ne contient ni journaux, ni numéros de série, ni noms de profils."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仅拷贝以下信息。报告不含日志、序列号或预设名称。"
+            "value" : "仅拷贝以下信息。报告不含日志、序列号或方案名称。"
           }
         }
       }
@@ -4653,116 +4675,6 @@
         }
       }
     },
-    "Preset" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preset"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préréglage"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设"
-          }
-        }
-      }
-    },
-    "Preset example" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preset example"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exemple de préréglage"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设示例"
-          }
-        }
-      }
-    },
-    "Preset name" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preset name"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nom du préréglage"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设名称"
-          }
-        }
-      }
-    },
-    "Preset: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preset: %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préréglage : %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设：%@"
-          }
-        }
-      }
-    },
-    "Presets" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Presets"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Préréglages"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预设"
-          }
-        }
-      }
-    },
     "Preview ZIP contents" : {
       "localizations" : {
         "en" : {
@@ -4781,6 +4693,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ZIP 压缩包内容"
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案"
+          }
+        }
+      }
+    },
+    "Profile example" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile example"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemple de profil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案示例"
+          }
+        }
+      }
+    },
+    "Profile name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du profil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案名称"
+          }
+        }
+      }
+    },
+    "Profile: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil : %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案：%@"
+          }
+        }
+      }
+    },
+    "Profiles" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profiles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profils"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "方案"
           }
         }
       }
@@ -5313,6 +5335,28 @@
         }
       }
     },
+    "Right" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Droite"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "右侧"
+          }
+        }
+      }
+    },
     "Right fan" : {
       "localizations" : {
         "en" : {
@@ -5401,68 +5445,68 @@
         }
       }
     },
-    "Save changes before switching presets?" : {
+    "Save changes before switching profiles?" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save changes before switching presets?"
+            "value" : "Save changes before switching profiles?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrer les modifications avant de changer de préréglage ?"
+            "value" : "Enregistrer les modifications avant de changer de profil ?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "切换预设前要保存更改吗？"
+            "value" : "切换方案前要保存更改吗？"
           }
         }
       }
     },
-    "Save curve as a preset" : {
+    "Save curve as a profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save curve as a preset"
+            "value" : "Save curve as a profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrer comme préréglage"
+            "value" : "Enregistrer comme profil"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将曲线存为预设"
+            "value" : "将曲线存为方案"
           }
         }
       }
     },
-    "Save preset" : {
+    "Save profile" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save preset"
+            "value" : "Save profile"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrer le préréglage"
+            "value" : "Enregistrer le profil"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保存预设"
+            "value" : "保存方案"
           }
         }
       }
@@ -6205,13 +6249,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préréglage de départ"
+            "value" : "Profil de départ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基于预设"
+            "value" : "基于方案"
           }
         }
       }
@@ -6389,28 +6433,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "由 macOS 控制"
-          }
-        }
-      }
-    },
-    "Target" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Target"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cible"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目标转速"
           }
         }
       }

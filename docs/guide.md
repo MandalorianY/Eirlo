@@ -8,12 +8,12 @@ The first time you open the dashboard, **Quick start** shows you the menu bar, o
 
 ## Control fans from the menu bar
 
-Use one slider for both fans or expand **Individual fan controls** to set each speed separately. Open **Preset** to switch cooling modes without opening the dashboard.
+Use one slider for both fans or expand **Individual fan controls** to set each speed separately. Open **Profile** to switch cooling modes without opening the dashboard.
 
 <p align="center">
   <img src="screenshots/menu.png" width="32%" alt="Shared speed slider for both fans">
   <img src="screenshots/individual.png" width="32%" alt="Separate speed sliders for each fan">
-  <img src="screenshots/presets.png" width="30%" alt="Preset menu with five cooling modes">
+  <img src="screenshots/presets.png" width="30%" alt="Profile menu with five cooling modes">
 </p>
 
 | Mode | What it does |

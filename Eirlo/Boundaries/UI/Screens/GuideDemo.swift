@@ -37,7 +37,7 @@ struct GuideDemo: View {
         case .menu: "Menu bar preview"
         case .approval: "System Settings example"
         case .installer: "Preview ZIP contents"
-        case .presets: "Preset example"
+        case .presets: "Profile example"
         }
     }
 

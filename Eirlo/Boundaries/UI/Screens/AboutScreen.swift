@@ -77,7 +77,7 @@ struct AboutScreen: View {
     private func reportPreview(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Diagnostics").font(.title2.bold())
-            Text("Only the information below will be copied. No logs, serial numbers or preset names are included.")
+            Text("Only the information below will be copied. No logs, serial numbers or profile names are included.")
                 .fixedSize(horizontal: false, vertical: true)
             Text(verbatim: text)
                 .font(.body.monospaced())

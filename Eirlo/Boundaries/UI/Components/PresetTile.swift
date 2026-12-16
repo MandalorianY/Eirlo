@@ -37,7 +37,7 @@ struct PresetTile: View {
                 }
                 .buttonStyle(.plain)
                 .help("Delete \(preset.displayName)")
-                .accessibilityLabel("Delete \(preset.displayName) preset")
+                .accessibilityLabel("Delete \(preset.displayName) profile")
                 .accessibilityIdentifier("preset.delete.\(preset.id.uuidString)")
             }
         }
