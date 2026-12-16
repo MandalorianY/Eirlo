@@ -104,11 +104,16 @@ class Disaster:
         assert self.command(client, "ping") == "OK"
         return client
 
-    def command(self, client, command, expect=True):
+    @staticmethod
+    def send(client: subprocess.Popen[str], command: str) -> None:
+        assert client.stdin is not None
         client.stdin.write(command + "\n")
         client.stdin.flush()
-        if not expect:
-            return None
+
+    @classmethod
+    def command(cls, client: subprocess.Popen[str], command: str) -> str:
+        cls.send(client, command)
+        assert client.stdout is not None
         assert select.select([client.stdout], [], [], 10)[0], "Client failed to reply"
         return client.stdout.readline().strip()
 
@@ -186,7 +191,7 @@ def blocked_io():
         test.manual(client)
         pid = test.pid
         test.arm("hang")
-        test.command(client, "manual 0 4500", expect=False)
+        test.send(client, "manual 0 4500")
         wait_for(lambda: (test.directory / "blocked").exists(), "SMC blocked while holding operation lock")
         test.disarm("hang")
         wait_for(lambda: test.pid != pid and test.restored(), "guard recovered hung SMC call")
@@ -247,6 +252,7 @@ def normal_idle(guard_stopped=False):
             test.signal(guard_pid, "STOP")
         else:
             assert test.command(client, "automatic 0") == "OK"
+        assert client.stdin is not None
         client.stdin.close()
         client.wait(timeout=3)
         wait_for(test.restored, "idle shutdown restored System control")
@@ -374,7 +380,7 @@ def persistent_startup_hang():
         client = test.client()
         test.manual(client)
         test.arm("hang")
-        test.command(client, "manual 0 4500", expect=False)
+        test.send(client, "manual 0 4500")
         for _ in range(2):
             pid = test.pid
             wait_for(lambda: test.pid != pid, "hung helper restarted")
@@ -401,7 +407,7 @@ def mid_write_stop(flag):
         client = test.client()
         pid = test.pid
         test.arm(flag)
-        test.command(client, "manual 0 4200", expect=False)
+        test.send(client, "manual 0 4200")
         wait_for(lambda: test.mode() == 1 and test.journal() == [0], "manual write journaled before reply")
         wait_for(lambda: test.pid != pid and test.restored(), "recovered an interrupted write without a reply")
 
@@ -422,7 +428,7 @@ def healthy_slow_io():
         client = test.client()
         pid = test.pid
         test.arm("delay")
-        test.command(client, "manual 0 4200", expect=False)
+        test.send(client, "manual 0 4200")
         wait_for(lambda: (test.directory / "blocked").exists(), "simulated slow hardware call")
         wait_for(lambda: test.mode() == 1 and test.journal() == [0], "slow operation completed", timeout=25)
         assert test.pid == pid, "A bounded slow operation must not be killed as a hang"
@@ -451,6 +457,7 @@ def rejected_identity():
         response = test.command(client, "manual 0 4200")
         if response == "":
             assert client.wait(timeout=3) != 0, "An unauthorized client exited successfully"
+            assert client.stderr is not None
             (test.directory / "rejection.txt").write_text(client.stderr.read())
         else:
             assert response.startswith("FAIL"), f"Untrusted client response: {response}"
@@ -478,8 +485,8 @@ def consecutive_slow_operations():
         pid = test.pid
         test.arm("delay-F0")
         test.arm("delay-F1")
-        test.command(first, "manual 0 4200", expect=False)
-        test.command(second, "manual 1 4200", expect=False)
+        test.send(first, "manual 0 4200")
+        test.send(second, "manual 1 4200")
         wait_for(lambda: test.mode(0) == test.mode(1) == 1, "both bounded slow operations completed")
         assert test.pid == pid, "Completed operations must renew health even when the lock stays busy"
 
