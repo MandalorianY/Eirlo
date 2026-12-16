@@ -19,7 +19,7 @@ temperatures were off. Unlike idle System mode, Balanced still checks temperatur
 | Disk reads / writes | 0 / 0 bytes |
 | Average resident set (RSS) | 34.59 MiB |
 
-[Download the 61 samples](docs/balanced-background.csv). Time, CPU and disk
+[Download the 61 samples](../balanced-background.csv). Time, CPU and disk
 counters are relative to the first sample. Divide the mean footprint in bytes
 by 1,048,576 to get MiB. For CPU percentage, add the final user and system
 CPU times, divide by elapsed time and multiply by 100.
@@ -31,7 +31,7 @@ not measured. These figures are not a total for all Eirlo processes.
 This was a short **informational** check on AC power, not a battery-life test
 or a release certification. The installed build was not verified against this
 branch. The harness used no extra warm-up. For the full 120-second warm-up
-and 900-second battery run, see the [benchmark protocol](BACKGROUND_BENCHMARK.md).
+and 900-second battery run, see the [benchmark protocol](benchmark.md).
 
 To repeat the short check with Balanced already running in the same state:
 
@@ -126,7 +126,7 @@ reports a Fair thermal state.
 ## Reproduce
 
 The current Apple-aligned protocol, scenario budgets, validity rules, and
-artifact definitions are documented in `BACKGROUND_BENCHMARK.md`.
+artifact definitions are documented in `benchmark.md`.
 
 Build and launch a Release configuration, prepare the requested state, close
 Eirlo's menu and dashboard, find its PID, then run:

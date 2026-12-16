@@ -23,7 +23,7 @@ help:
 		'make package         Build and verify an ad hoc ARM64 preview ZIP' \
 		'make dmg             Create a verified local DMG (no Developer ID, no notarization)' \
 		'make reinstall       Rebuild, quit, and replace the installed local preview and helper' \
-		'make package-release Stage the signed, notarized release (see RELEASING.md)' \
+		'make package-release Stage the signed, notarized release (see docs/development/releasing.md)' \
 		'make clean-generated Remove local build and test output'
 
 generate:
