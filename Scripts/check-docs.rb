@@ -1,3 +1,4 @@
+require 'json'
 require 'yaml'
 require 'uri'
 errors = []
@@ -52,7 +53,7 @@ scans = Dir['.github/workflows/*.yml'].flat_map do |file|
   end
 end
 abort 'Expected one CodeQL matrix' unless scans.size == 1
-jobs = scans.first.dig('strategy', 'matrix', 'include') || []
+jobs = JSON.parse(`python3 Scripts/codeql_scope.py`)
 abort 'Missing manual Swift analysis' unless jobs.any? { |j| j['language'] == 'swift' && j['mode'] == 'manual' }
 js = jobs.find { |j| j['language'] == 'javascript-typescript' }
 paths = YAML.safe_load(js&.fetch('config', nil) || '{}').fetch('paths', [])
