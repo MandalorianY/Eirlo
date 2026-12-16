@@ -1,3 +1,4 @@
+require 'json'
 require 'yaml'
 require 'uri'
 errors = []
@@ -44,3 +45,17 @@ Dir['.github/workflows/*.{yml,yaml}'].each do |workflow|
   end
 end
 puts 'All external actions are pinned.'
+
+# Default setup silently dropped Swift and JavaScript when auto-detection failed.
+scans = Dir['.github/workflows/*.yml'].flat_map do |file|
+  YAML.safe_load(File.read(file)).fetch('jobs').values.select do |job|
+    Array(job['steps']).any? { |step| step['uses'].to_s.start_with?('github/codeql-action/init@') }
+  end
+end
+abort 'Expected one CodeQL matrix' unless scans.size == 1
+jobs = JSON.parse(`python3 Scripts/codeql_scope.py`)
+abort 'Missing manual Swift analysis' unless jobs.any? { |j| j['language'] == 'swift' && j['mode'] == 'manual' }
+js = jobs.find { |j| j['language'] == 'javascript-typescript' }
+paths = YAML.safe_load(js&.fetch('config', nil) || '{}').fetch('paths', [])
+abort 'Missing JavaScript scan path' unless paths.any? { |path| !Dir[File.join(path, '**/*.js')].empty? }
+puts 'Checked CodeQL manual build and JavaScript source discovery.'

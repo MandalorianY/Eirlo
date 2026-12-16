@@ -49,7 +49,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Install workflow and shell linters
         env:
           ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
@@ -67,13 +67,13 @@ jobs:
           fi
       - name: Check workflows, scripts and Swift file sizes
         run: make lint
-      - name: Identify documentation-only pull requests
+      - name: Identify documentation-only changes
         id: scope
-        if: github.event_name == 'pull_request'
+        if: inputs.candidate == '' && (github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'merge_group')
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
-          # Diff the tested merge commit against its base. Missing history runs the full job.
+          # Compare the entire push or tested merge with its base. Missing history runs the full job.
           if git diff --quiet --no-renames "$BASE_SHA" HEAD -- . \
             ':(exclude,top,glob)*.md' ':(exclude,glob)docs/**/*.md' ':(exclude,glob)docs/screenshots/*.png'; then
             echo 'docs-only=true' >> "$GITHUB_OUTPUT"
