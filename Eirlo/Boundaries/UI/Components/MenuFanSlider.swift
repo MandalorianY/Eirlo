@@ -14,6 +14,16 @@ enum FanSpeedScope {
         }
     }
 
+    var menuTitle: String? {
+        guard case .fan(let fan) = self else { return nil }
+        switch fan.name {
+        case "Fan": return nil
+        case "Left fan": return String(localized: "Left")
+        case "Right fan": return String(localized: "Right")
+        default: return fan.displayName
+        }
+    }
+
     var sliderLabel: String {
         switch self {
         case .fan(let fan): String(localized: "\(fan.displayName) target speed")
@@ -131,7 +141,6 @@ struct FanSpeedSlider: View {
 
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Target")
                 Spacer()
                 if target.queued {
                     Text("Change queued")

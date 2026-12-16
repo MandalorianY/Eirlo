@@ -152,7 +152,7 @@ struct QuickStartGuide: View {
     }
 
     @ViewBuilder private var presets: some View {
-        GuideHeading("Presets", detail: String(localized: "In Overview, choose Balanced to adjust fan speed automatically as temperatures change. Choose System to return control to macOS."))
+        GuideHeading("Profiles", detail: String(localized: "In Overview, choose Balanced to adjust fan speed automatically as temperatures change. Choose System to return control to macOS."))
         GuideDemo(scene: .presets)
     }
 

@@ -69,7 +69,7 @@ private struct OverviewControlAccess: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(requiresApproval
                      ? HardwareControlAccess.approvalMessage
-                     : String(localized: "Enable fan control to use cooling presets, fixed speeds, and custom curves."))
+                     : String(localized: "Enable fan control to use cooling profiles, fixed speeds, and custom curves."))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -114,8 +114,8 @@ private struct OverviewPresetSection: View {
         VStack(alignment: .leading, spacing: 12) {
             OverviewSectionHeading(
                 title: String(localized: "Quick cooling"),
-                subtitle: fan.map { String(localized: "Apply a preset to \($0.displayName)") }
-                    ?? (fans.count == 1 ? String(localized: "Apply a preset to this fan") : String(localized: "Apply a preset to all fans"))
+                subtitle: fan.map { String(localized: "Apply a profile to \($0.displayName)") }
+                    ?? (fans.count == 1 ? String(localized: "Apply a profile to this fan") : String(localized: "Apply a profile to all fans"))
             )
             if fans.count > 1 {
                 fanScope
