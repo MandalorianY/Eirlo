@@ -11,7 +11,7 @@ make dmg
 (cd .derived-package && shasum -a 256 -c Eirlo-local-arm64.dmg.sha256)
 ```
 
-The DMG contains the ad hoc signed app, an Applications shortcut and a readme. The separate ZIP’s privileged installer script is intentionally omitted. Use a clean test Mac, not an existing helper-managed installation. This build reads real sensors and has no live updates. Use the Debug simulator for hardware-free testing.
+The DMG contains the ad hoc signed app, an Applications shortcut and a readme. The app bundles the local helper installer. Quick start requests administrator approval only after the user selects Install Helper. Use a clean test Mac, not an existing helper-managed installation. This build reads real sensors and has no live updates. Use the Debug simulator for hardware-free testing.
 
 A DMG is a container, not proof of publisher identity. A checksum detects changes but does not replace [Developer ID signing and notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution). macOS may block a downloaded copy. Do not instruct users to disable security checks. Keep the ad hoc image in the unpublished draft only, out of public releases, Homebrew and Sparkle.
 
