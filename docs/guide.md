@@ -2,7 +2,9 @@
 
 Start with the [simulator](https://github.com/MandalorianY/Eirlo#quick-start) to explore the controls without changing fan speeds. The screenshots below use simulated data, not recommended settings.
 
-The first time you open the dashboard, **Quick start** shows you the menu bar, optional fan control setup and a practice curve. Choose **Skip guide** or press Escape at any time. To replay it, open **Settings → Quick start**.
+**Quick start** opens automatically on first launch. On Macs with fans, setup starts with the helper if it isn’t ready. For a trusted local build, open Eirlo from Applications and choose **Install Helper**. macOS handles administrator approval. Canceling leaves setup unfinished; relaunch Eirlo to resume. Fanless Macs don’t need a helper.
+
+Choose **Done** at the end of the guide. To replay it later, open **Settings → Quick start**.
 
 **Language:** Eirlo follows macOS by default. In **Settings → Language**, choose **English**, **Français** or **简体中文**. Quit Eirlo from the menu bar and reopen it to apply the change. Closing just the dashboard won’t restart the menu bar.
 

@@ -64,7 +64,7 @@ final class EirloUITests: XCTestCase {
         let app = launchApp(arguments: ["-AppleLanguages", "(zh-Hans)", "--uitesting-quick-start"])
         defer { app.terminate() }
         XCTAssertTrue(app.staticTexts["在菜单栏中找到 Eirlo"].waitForExistence(timeout: 5))
-        app.descendants(matching: .any)["guide.skip"].click()
+        for _ in 0..<4 { app.buttons["guide.next"].click() }
         XCTAssertTrue(app.staticTexts["温度概览"].waitForExistence(timeout: 3))
         app.staticTexts["sidebar.settings"].click()
         XCTAssertTrue(app.staticTexts["语言"].waitForExistence(timeout: 3))
@@ -123,11 +123,44 @@ final class EirloUITests: XCTestCase {
         XCTAssertEqual(dashboard.activityIndicators.count, 1)
     }
 
+    func testFrenchQuickStartSkip() {
+        let app = launchApp(arguments: ["-AppleLanguages", "(fr)", "--uitesting-quick-start"])
+        defer { app.terminate() }
+        let skip = app.buttons["guide.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 5))
+        XCTAssertEqual(skip.label, "Passer")
+        skip.click()
+        XCTAssertTrue(app.buttons["guide.next"].waitForNonExistence(timeout: 3))
+    }
+
+    func testLocalHelperSetupCannotBeSkipped() {
+        let app = launchApp(arguments: ["--uitesting-quick-start", "--uitesting-local-helper-unavailable"])
+        defer { app.terminate() }
+        let next = app.buttons["guide.next"]
+        let install = app.buttons["guide.enableControl"]
+        XCTAssertTrue(install.waitForExistence(timeout: 7))
+        captureScreenshot(app.windows["dashboard"], name: "Required-helper-setup")
+        XCTAssertEqual(install.label, "Install Helper")
+        XCTAssertFalse(next.exists)
+        XCTAssertFalse(app.descendants(matching: .any)["guide.skip"].exists)
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(install.exists)
+        install.click()
+        XCTAssertTrue(install.wait(for: \.label, toEqual: "Open System Settings", timeout: 3))
+        XCTAssertFalse(next.exists)
+        install.click()
+        XCTAssertTrue(app.staticTexts["Fan control is available"].waitForExistence(timeout: 5))
+        XCTAssertTrue(next.isEnabled)
+        waitForHittable(next)
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(app.buttons["guide.replay"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["guide.skip"].exists)
+        app.typeKey(.escape, modifierFlags: [])
+        XCTAssertTrue(next.waitForNonExistence(timeout: 3))
+    }
+
     func testSetupGuideReflectsSimulatedApproval() {
         let app = launchApp(arguments: ["--uitesting-control-setup"])
-        let guide = app.buttons["overview.setupGuide"]
-        waitForHittable(guide)
-        guide.click()
         let enable = app.buttons["guide.enableControl"]
         XCTAssertTrue(enable.waitForExistence(timeout: 2))
         enable.click()
@@ -136,12 +169,13 @@ final class EirloUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Open System Settings"].exists)
         XCTAssertTrue(app.staticTexts["Eirlo can control your fans. You don’t need to change anything in System Settings."].exists)
         app.buttons["guide.next"].click()
-        let presets = app.buttons["guide.replay"]
-        XCTAssertTrue(presets.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Find Eirlo in the menu bar"].waitForExistence(timeout: 2))
         app.buttons["guide.back"].click()
         XCTAssertTrue(app.staticTexts["Fan control is available"].waitForExistence(timeout: 2))
         app.buttons["guide.next"].click()
-        XCTAssertTrue(presets.waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["Find Eirlo in the menu bar"].waitForExistence(timeout: 2))
+        app.buttons["guide.next"].click()
+        XCTAssertTrue(app.staticTexts["Profiles"].waitForExistence(timeout: 2))
         app.buttons["guide.next"].click()
         XCTAssertTrue(app.sliders["guide.temperature"].waitForExistence(timeout: 2))
         app.buttons["guide.next"].click()

@@ -18,7 +18,7 @@ enum AppPreferences {
 }
 
 enum AppPreferenceKey {
-    static let hasOpenedDashboard = "hasOpenedDashboard"
+    static let hasCompletedQuickStart = "hasCompletedQuickStart"
     static let temperatureUnit = "temperatureUnit"
     static let showsLiveMenuBarTemperature = "showsLiveMenuBarTemperature"
     static let menuBarTemperatureSource = "menuBarTemperatureSource"

@@ -22,7 +22,8 @@ extension HardwareControlAccess {
     }
 
     var setupActionTitle: String {
-        self == .requiresApproval ? String(localized: "Open System Settings") : String(localized: "Enable fan control")
+        if self == .localHelperUnavailable { return String(localized: "Install Helper") }
+        return self == .requiresApproval ? String(localized: "Open System Settings") : String(localized: "Enable fan control")
     }
 }
 

@@ -107,10 +107,13 @@ final class DashboardProcess {
         session.channel?.send(presentation(window, id: id))
     }
 
+    var needsQuickStart: Bool {
+        !AppPreferences.store.bool(forKey: AppPreferenceKey.hasCompletedQuickStart)
+            || (controller.telemetry.hasFans && !controller.controlAccess.isEnabled)
+    }
+
     private func presentation(_ window: DashboardWindow, id: UUID) -> DashboardMessage {
-        // Only the menu bar process owns the first-open flag. Mark it on .presented, not on launch.
-        let firstOpen = window == .overview && !AppPreferences.store.bool(forKey: AppPreferenceKey.hasOpenedDashboard)
-        return .show(window, requestID: id, showQuickStart: firstOpen)
+        .show(window, requestID: id, showQuickStart: window == .overview && needsQuickStart)
     }
 
     func stop() {
@@ -157,9 +160,6 @@ final class DashboardProcess {
         guard self.session === session else { return }
         if case .presented(let id) = request.action {
             session.hasPresented = true
-            if session.pendingWindows[.overview] == id {
-                AppPreferences.store.set(true, forKey: AppPreferenceKey.hasOpenedDashboard)
-            }
             session.pendingWindows = session.pendingWindows.filter { $0.value != id }
             return
         }
@@ -194,7 +194,12 @@ final class DashboardProcess {
         case .refresh:
             await controller.refresh()
         case .refreshControlAccess:
-            controller.refreshControlAccess()
+            if controller.controlAccess == .requiresApproval,
+               FileManager.default.fileExists(atPath: eirloLocalHelperPlistPath) {
+                await controller.installBackgroundService()
+            } else {
+                controller.refreshControlAccess()
+            }
         case .enableControl:
             await controller.requestControlAccess()
         case .preset(let id, let fanID):
@@ -227,6 +232,10 @@ final class DashboardProcess {
             settings.setLaunchesAtLogin(enabled)
         case .checkForUpdates:
             settings.checkForUpdates()
+        case .completedQuickStart:
+            if !controller.telemetry.hasFans || controller.controlAccess.isEnabled {
+                AppPreferences.store.set(true, forKey: AppPreferenceKey.hasCompletedQuickStart)
+            }
         case .quit:
             NSApplication.shared.terminate(nil)
         case .telemetry, .preference, .presented:
