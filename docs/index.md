@@ -20,10 +20,17 @@ Open **Fan curves**, select a point and choose a sensor. In simulation you can e
 
 Choose English, Français or 简体中文 in **Settings → Language**, then quit and reopen Eirlo. The menu bar and dashboard use the same language.
 
-[Compatibility](compatibility.md) · [Privacy](https://github.com/MandalorianY/Eirlo/blob/main/PRIVACY.md) · [Troubleshooting and removal](https://github.com/MandalorianY/Eirlo#compatibility-and-troubleshooting)
+[User guide](guide.md) · [Mac compatibility](compatibility.md) · [Privacy](privacy.md) · [Uninstall](guide.md#uninstall-eirlo)
 
 ## Background resource use
 
 With Balanced active and the interface closed, the menu bar app averaged **28.25 MiB of physical memory** and **0.082% of one CPU core** in a 61-second sample. Live menu bar temperatures were off. These figures exclude the helper and watchdog.
 
-[Benchmark method and measurements](https://github.com/MandalorianY/Eirlo/blob/main/PERFORMANCE.md#balanced-in-the-background)
+[Benchmark method and measurements](development/performance.md#balanced-in-the-background)
+
+## For contributors
+
+- [Development setup](https://github.com/MandalorianY/Eirlo/blob/main/CONTRIBUTING.md) and [architecture](development/architecture.md)
+- [Testing strategy](development/testing.md), [CI and packaging](development/ci.md) and [benchmark protocol](development/benchmark.md)
+- [Supervised hardware work](development/hardware.md) and [recovery scenarios](disaster-recovery.md)
+- [Release guide](development/releasing.md), [third-party notices](notices.md) and [code of conduct](CODE_OF_CONDUCT.md)

@@ -14,4 +14,4 @@ Eirlo reads temperatures and fan speeds on your Mac. Monitoring does not require
 - In signed distribution builds, **Check for Updates** uses Sparkle to request the update feed from GitHub Pages. Downloads come from GitHub Releases. Automatic checks and Sparkle system profiling are off. Local test builds disable update checks.
 - Opening GitHub links uses your browser. GitHub receives normal web request information, such as your IP address. Anything you post on a public issue may be visible to others.
 
-See [removal instructions](README.md#how-do-i-uninstall-eirlo) and [private security reporting](SECURITY.md).
+See [removal instructions](guide.md#uninstall-eirlo) and [private security reporting](https://github.com/MandalorianY/Eirlo/blob/main/SECURITY.md).

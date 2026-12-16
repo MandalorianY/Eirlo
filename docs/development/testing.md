@@ -38,7 +38,7 @@ Coverage reference: [Determining how much code your tests cover](https://develop
   signature, and restoration tests against the production helper service with
   fake SMC hardware. Run separately from UI tests on the same Mac: XCTest can
   attribute deliberate fixture crashes to the app under test.
-  See [failure analysis and limits](docs/disaster-recovery.md).
+  See [failure analysis and limits](../disaster-recovery.md).
 - `PersistenceIntegrationTests`: isolated UserDefaults round trips and corrupt-data fallback.
 - `RealHardwareIntegrationTests`: explicit, read-only physical Apple SMC inventory check.
 - `SafetyBranchTests`: invalid, missing, stale, future, and critical temperature branches.
@@ -56,7 +56,7 @@ Coverage reference: [Determining how much code your tests cover](https://develop
 Keep policy, bounds and persistence cases in XCTest rather than launching
 another app instance for each variation. Check appearance, slider overshoot,
 window resizing and preset colors manually before release. For a single
-interaction, use the [targeted command](AGENTS.md).
+interaction, use the [targeted command](https://github.com/MandalorianY/Eirlo/blob/main/AGENTS.md).
 
 Run all simulated tests and enforce coverage:
 

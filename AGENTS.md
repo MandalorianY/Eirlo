@@ -27,7 +27,7 @@ For cooling, helper or watchdog changes, follow [eirlo-fan-control](.agents/skil
 
 ## Verify the change
 
-Choose the smallest relevant check from [the testing strategy](TESTING_STRATEGY.md):
+Choose the smallest relevant check from [the testing strategy](docs/development/testing.md):
 
 - **Docs:** review the diff and run `ruby Scripts/check-docs.rb`. **Scripts or workflows:** run `make lint` and exercise the changed path.
 - **Swift:** `make build` for compilation; `make test-unit` for simulated XCTest. **Localized UI:** after building, run `python3 Scripts/check-localizations.py .derived`.
@@ -41,4 +41,4 @@ Load only the [bundled skills](.agents/skills/SOURCES.md) relevant to the task. 
 - `$open-source-maintainer`: triage, reviews, CI, dependencies and releases.
 - `$swiftui-expert-skill`: SwiftUI implementation and performance. `$impeccable`: visual design and interaction reviews; prefer native macOS guidance.
 
-Update the [changelog](CHANGELOG.md) for user-visible changes. Follow the [PR checklist](.github/pull_request_template.md): report checks, results and gaps; use redacted simulated screenshots for UI changes. Handle vulnerabilities [privately](SECURITY.md). Follow [RELEASING.md](RELEASING.md) for releases: tag only an exact green `main` commit. Keep ad hoc DMGs in unpublished drafts.
+Update the [changelog](CHANGELOG.md) for user-visible changes. Follow the [PR checklist](.github/pull_request_template.md): report checks, results and gaps; use redacted simulated screenshots for UI changes. Handle vulnerabilities [privately](SECURITY.md). Follow [the release guide](docs/development/releasing.md) for releases: tag only an exact green `main` commit. Keep ad hoc DMGs in unpublished drafts.
