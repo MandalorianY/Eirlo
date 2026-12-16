@@ -48,7 +48,7 @@ struct CurvesScreen: View {
             loadDrafts(chooseLayout: true)
             starterCurves = (sharedDraft, drafts)
         }
-        .alert("Save changes before switching presets?", isPresented: isSwitchingPreset, presenting: pendingPreset) { preset in
+        .alert("Save changes before switching profiles?", isPresented: isSwitchingPreset, presenting: pendingPreset) { preset in
             switchActions(for: preset)
         } message: { preset in
             switchMessage(for: preset)
@@ -65,7 +65,7 @@ struct CurvesScreen: View {
     @ViewBuilder
     private func switchActions(for preset: Preset) -> some View {
         if editablePreset == nil {
-            TextField("Preset name", text: $newPresetName)
+            TextField("Profile name", text: $newPresetName)
         }
         if hasSharedEdits && hasSeparateEdits {
             Button("Save Shared Curve") { saveDraftAndLoad(preset, separately: false) }
@@ -137,12 +137,12 @@ struct CurvesScreen: View {
                 } set: { _ in chooseStarter(preset) })
             }
         } label: {
-            Text(presetName ?? String(localized: "Presets"))
+            Text(presetName ?? String(localized: "Profiles"))
                 .lineLimit(1)
                 .frame(maxWidth: 220)
         }
-        .help("Load a preset’s curves here. Apply your changes when you’re ready to use them.")
-        .accessibilityLabel("Curve preset")
+        .help("Load a profile’s curves here. Apply your changes when you’re ready to use them.")
+        .accessibilityLabel("Curve profile")
         .accessibilityValue(presetName ?? "")
         .accessibilityIdentifier("curve.starter")
     }

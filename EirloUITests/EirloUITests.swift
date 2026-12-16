@@ -37,6 +37,9 @@ final class EirloUITests: XCTestCase {
         let open = app.menuItems["menubar.openDashboard"]
         XCTAssertTrue(open.waitForExistence(timeout: 3))
         XCTAssertEqual(open.title, "Ouvrir le tableau de bord")
+        XCTAssertFalse(app.staticTexts["Cible"].exists)
+        XCTAssertFalse(app.staticTexts["Ventilateur"].exists)
+        XCTAssertTrue(app.menuItems["menubar.preset"].title.hasPrefix("Profil"))
         XCTAssertFalse(app.menuItems["menubar.checkForUpdates"].isEnabled)
         open.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
         let dashboard = dashboardApp
@@ -239,7 +242,7 @@ final class EirloUITests: XCTestCase {
         let left = app.sliders["menubar.fan.fan-0.speed"]
         let right = app.sliders["menubar.fan.fan-1.speed"]
         waitForHittable(shared)
-        XCTAssertTrue(app.staticTexts["Both fans"].exists)
+        XCTAssertFalse(app.staticTexts["Both fans"].exists)
         XCTAssertFalse(left.exists)
         XCTAssertFalse(right.exists)
         captureScreenshot(app, name: "UX-menu-shared-fan-control")
@@ -249,6 +252,8 @@ final class EirloUITests: XCTestCase {
         disclosure.click()
         waitForHittable(left)
         waitForHittable(right)
+        XCTAssertTrue(app.staticTexts["Left"].exists)
+        XCTAssertTrue(app.staticTexts["Right"].exists)
         XCTAssertFalse(shared.exists)
         XCTAssertTrue(left.isEnabled)
         XCTAssertTrue(right.isEnabled)

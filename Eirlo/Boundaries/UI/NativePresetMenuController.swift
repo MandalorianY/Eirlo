@@ -8,9 +8,9 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
         let symbol: String
     }
 
-    let item = NSMenuItem(title: String(localized: "Preset"), action: nil, keyEquivalent: "")
+    let item = NSMenuItem(title: String(localized: "Profile"), action: nil, keyEquivalent: "")
     private let controller: DashboardController
-    private let presetMenu = NSMenu(title: String(localized: "Preset"))
+    private let presetMenu = NSMenu(title: String(localized: "Profile"))
     private var renderedPresetMenuEntries: [PresetMenuEntry] = []
 
     init(controller: DashboardController) {
@@ -95,7 +95,7 @@ final class NativePresetMenuController: NSObject, NSMenuDelegate {
 
     private func updatePresetSummary() {
         item.isHidden = controller.isPreparingFanControl || !controller.telemetry.hasFans
-        let presetTitle = String(localized: "Preset: \(controller.selectedPresetName)")
+        let presetTitle = String(localized: "Profile: \(controller.selectedPresetName)")
         item.title = presetTitle
         item.setAccessibilityLabel(presetTitle)
         item.image = menuImage(
