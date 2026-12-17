@@ -18,6 +18,20 @@ Even with **Balanced** actively checking temperatures, the menu bar process aver
 
 One 61.2-second sample on an M4 MacBook Pro, with the dashboard and menu closed and live menu bar temperatures off. Excludes the helper and watchdog. [Method](docs/development/performance.md#balanced-in-the-background) · [Raw data](docs/balanced-background.csv)
 
+## Fan controls
+
+From the menu bar, adjust both fans together, set each fan separately or switch presets.
+
+<p align="center">
+  <img src="docs/screenshots/menu.png" width="32%" alt="Shared speed slider for both fans">
+  <img src="docs/screenshots/individual.png" width="32%" alt="Separate speed sliders for each fan">
+  <img src="docs/screenshots/presets.png" width="30%" alt="Profile menu with five cooling modes">
+</p>
+
+In the dashboard, build a curve that changes fan speed with temperature.
+
+![Fan curve editor with nine color-coded points and the GPU threshold selected](docs/screenshots/curves.png)
+
 ## Quick start
 
 Community builds are self-signed, not notarized by Apple. macOS may block them. [Release and upgrade policy](docs/development/releasing.md#community-releases-without-a-paid-apple-membership). You can try the dashboard and menu bar with simulated readings without installing a helper or changing fan speeds. You’ll need an Apple silicon Mac running macOS 26 or later, Xcode 26 or newer, and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
